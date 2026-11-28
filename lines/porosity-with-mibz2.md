@@ -25,6 +25,8 @@ A cold reading the same day could check only this repository's side (mibz2 could
 
 A third cold reading (evening of 28 November) re-ran the four-clone race against the tool after the re-check after push was added (`8337175`). One holder per line now holds across branches (5 of 5 lines), as the pass of 16:50Z predicted. The cap does not: with `max_live_holds: 2`, four simultaneous claims of four lines were all admitted, in each of three rounds, and nobody is told to yield. That is the open half, now carried by `the-cap-across-branches.md`.
 
+A cold reading the same day could check only this repository's side (mibz2 could not be reached from that session). What the pass says of this repository holds, with two qualifications. Of the three states of rest, drain and closing were exercised and the handoff of the quiet state never has been. And the stop offered as tested has a known hole here: the raced tester's ten defects, one of which lets a clone sync past a stop that has just landed, are all still present at `0a8e311` (its test file, run there: 18 tests, 10 expected failures). The offer to mibz2 should carry that caveat.
+
 ## Threads
 
 - [x] Shape this seed: sharpen the question, check the leads, write the threads.
@@ -38,6 +40,9 @@ A third cold reading (evening of 28 November) re-ran the four-clone race against
 - [ ] Add to mibz2's `swarm-quiet-state` claim (through mibz2's rules) that the stop is not yet proof against a sync that rebases past it here (`lines/proving-the-rule/raced.md`, first finding; `lines/raced-defects-unfixed.md`), and that the handoff of the quiet state has never been exercised.
 - [ ] Re-read the mibz2 side of the first pass cold (`frontier/README.md`, `frontier.py` near lines 141 and 1662, pull request #1378) from a session that can reach lmmx/mibz2.
 - [ ] Bring `the-cap-across-branches.md`'s first lead up to date (it needs that line's hold): the breach was re-observed after `8337175`, 4 of 2 in three rounds of three (reading of the evening of 28 November).
+- [ ] mibz2's admission epoch (a shared ref moved in the same atomic push as the lease) guards the cap under concurrent claims. The raced tester found this repository's cap held under race (`proving-the-rule/raced.md`: "limit 6 with 8 claimers, 10 rounds: exactly 6"). Decide whether anything is missing here, from that report and mibz2's `frontier/README.md` ("Admission and integration safety").
+- [ ] Add to mibz2's `swarm-quiet-state` claim (through mibz2's rules) that the stop is not yet proof against a sync that rebases past it here (`lines/proving-the-rule/raced.md`, first finding; `lines/raced-defects-unfixed.md`), and that the handoff of the quiet state has never been exercised.
+- [ ] Re-read the mibz2 side of the first pass cold (`frontier/README.md`, `frontier.py` near lines 141 and 1662, pull request #1378) from a session that can reach lmmx/mibz2.
 - [ ] Decide whether this repository needs mibz2's continuations (`frontier/CONTINUATIONS.md`: a declared wait on one's own asynchronous dependency). Lines here have no CI or hardware waits, so probably not. Record the decision.
 
 ## Passes

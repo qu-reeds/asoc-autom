@@ -52,6 +52,8 @@ After one pass and one cold reading (2026-11-28). The reading confirmed every qu
 
 *After the cold reading of the third pass* (2026-11-28). Its quotation of Kreweras p. 29 and its use of steps (B)–(D) hold against the page images; `imposed.py 3` reruns exactly; a program on the strict side (`gside.py`) confirms the classification for v ⩽ 2 independently. One slip corrected: Kreweras's step (A) uses axiom II as well as axiom I, not axiom I alone.
 
+*After the fourth pass* (2026-11-28). `gside_fast.py 4` reaches v = 3 from the strict side: 1006 strict monotone transitive rules on four voters, the number `imposed.py 3` gave for rules with ties on three, so the phantom identity is observed at v = 3 as well as proved; the surjective ones are the four dictatorships and the three in which the real voters beat the phantom are the real dictatorships. Baer (1946) is located (DOI, pp. 77–93, open access) but not read.
+
 ## Threads
 
 - [x] Exact statements of both theorems, with the hypotheses the article leaves implicit.
@@ -59,7 +61,7 @@ After one pass and one cold reading (2026-11-28). The reading confirmed every qu
 - [ ] Read Monjardet's note of 1971 (fn-5): what does "uniqueness of the rule" mean there, and what has a Galois correspondence to do with it? Not reached online; needs `library` or Gallica.
 - [ ] Read Wilf (fn-1), pp. 307–309: is the spectral proof his, and does he state finiteness?
 - [x] A cold reading of the pass of 2026-11-28: check its quotations against Erdős–Rényi–Sós, Kreweras and Arrow, and rerun the two scripts.
-- [ ] Read Baer (1946), "Polarities in finite projective planes": confirm that it is about polarities with no absolute points, i.e. the symmetric mapping that the 1966 proof needs but does not name.
+- [ ] Read Baer (1946), "Polarities in finite projective planes" (located, open access at the AMS, which refuses automated requests; `sources/baer-1946.md`): confirm that it is about polarities with no absolute points, i.e. the symmetric mapping that the 1966 proof needs but does not name.
 - [ ] Read Arrow chapter VII on restricting admissible orderings (p. 29 points there), against the article's "uniqueness of the rule".
 - [x] Check Kreweras's count of conceivable rules, (ω!)^((ω!)^v), presumably 6^36 for ω = 3, v = 2 (p. 29), against the page image. (As printed; 6^36 has 29 digits, as Kreweras says.)
 - [ ] Settle the order of figures 1 and 2 against the Persée scan of page 47, and carry the result to `translation-notes`.
@@ -70,7 +72,8 @@ After one pass and one cold reading (2026-11-28). The reading confirmed every qu
 - [ ] Check whether Arrow's printed proof (first edition, chapter V) uses only strict individual profiles. (No longer load-bearing: the third pass derives the general-v result from Kreweras's printed proof. Still of interest for how Arrow's and Kreweras's settings differ.)
 - [x] Under the phantom identity, what is Arrow's "not imposed" for F on the strict side? Characterise it as a condition on G, and see whether Kreweras's theorem on v + 1 voters then yields point 1 directly, without the strict-domain step. (Third pass: the phantom is decisive for nothing; yes.)
 - [x] A cold reading of the third pass of 2026-11-28: check the characterisation's three steps, the use of Kreweras's steps (A)–(D) against pp. 29–31, and rerun `imposed.py 3`. (Holds; step (A) uses both axioms.)
-- [ ] Run `gside.py 4` (v = 3 from the strict side; 168³ triples, needs a faster transitivity test) or prove the counts 32, 117, 1006 as the number of strict monotone transitive rules on 2, 3, 4 voters.
+- [x] Run `gside.py 4` (v = 3 from the strict side; 168³ triples, needs a faster transitivity test). (Fourth pass: `gside_fast.py 4` gives 1006, four surjective dictatorships, three real ones.)
+- [ ] Prove, or find in the literature, a formula for the counts 32, 117, 1006 of strict monotone transitive rules on 2, 3, 4 voters with three proposals; `gside_fast.py 5` would give the next term but needs a faster inner loop (7581 monotone pair-rules).
 - [ ] Is the classification "unanimity never reversed under axiom II leaves the v dictatorships and the rule that ties everything" in the literature (weak Pareto with monotone independence over strict profiles)? Compare with the Wilson lead; it is not the same statement.
 - [ ] Section 4 of the pass gives three design readings (identity, model, analogy). Test the "model" one: is any field or step in this repository a collective ranking in disguise?
 - [ ] Where does the heading's phrase «&nbsp;indécision collective&nbsp;» come from? It is not in Kreweras or in the pages of Arrow read.
@@ -375,3 +378,23 @@ So the step the last reading took on trust, the strict-domain form of Arrow's th
 **What does not hold.** One sentence, not load-bearing. The pass says step (A) shows unanimity decisive «&nbsp;using axiom I alone through the surjectivity of f&nbsp;». As printed (p. 30, page image), (A) uses both axioms: if V were not decisive for ab, there is ρ₀ with E_ρ₀(ab) = V and b.f(ρ₀).a, so E_ρ₀(ba) = ∅; «&nbsp;N'importe quel état ρ étant tel que E_ρ(ba) ⊃ E_ρ₀(ba), l'axiome II entraîne que ∀ρ, b.f(ρ).a&nbsp;», which then contradicts axiom I. The pass's own step 3 states it correctly ("surjectivity and axiom II give step (A), as Kreweras shows"); only the summary of the proof is wrong. (The print reads «&nbsp;Si V n'était non-décisif&nbsp;», a double negative for «&nbsp;n'était pas décisif&nbsp;»; a slip of the original, not of the scan.)
 
 **What is missing.** The pass derives the classification for "every finite number of at least three proposals", but both programs, and Kreweras's own examples, use three; the argument does not depend on the number, so this is a proof without a computed check beyond ω = 3, not a gap. Whether the classification is known (weak Pareto with Kreweras's monotone independence over strict profiles, giving dictators and the null rule) remains open; it should be looked for under "null rule" or "weak Pareto" in Wilson (1972) and Malawski–Zhou (1994) (both unchecked leads, not read here). The register the pass gives (identities between finite sets of rules, under stated assumptions; anything said of this repository, analogy) is right.
+
+### 2026-11-28 | claude-code | pass
+
+**The strict side at four voters, and Baer located.** Two threads were taken: running the strict-side classification at n = 4 (v = 3 real voters and the phantom), which `gside.py` could not reach, and reading Baer (1946). The first is done; the second only got as far as a record of the paper.
+
+*Computed.* A new program, `lines/two-theorems-of-dictatorship/gside_fast.py`, enumerates the same objects as `gside.py` (strict rules on n voters, three proposals, each pair decided by a monotone function of the coalition preferring the first proposal, the result a ranking in every state of opinion) but shares no code with it. It does not test 168³ triples of pair-rules against every state. For a given rule on ab and a given rule on bc it collects, from the coalition triples (S_ab, S_ac, S_bc) that states realise, the coalitions on which the rule for ac is forced to 1 (to break a > b > c > a) and those on which it is forced to 0 (to break the reverse cycle), and counts the monotone functions meeting both. With three proposals a strict state and its triple of coalitions determine each other (a voter's ranking is fixed by its three pairwise preferences), so 6ⁿ triples are realised; the program prints this count as a check. It ran in about seven seconds:
+
+| n | monotone pair-rules | strict transitive monotone rules | surjective, all dictatorships | real voters beat the phantom on every pair |
+|---|---|---|---|---|
+| 2 | 6 | 32 | 2 (voters 0, 1) | 1 (voter 0) |
+| 3 | 20 | 117 | 3 | 2 (the real voters) |
+| 4 | 168 | 1006 | 4 (one per voter, the phantom included) | 3 (the dictatorships of the three real voters) |
+
+Commands: `python3 lines/two-theorems-of-dictatorship/gside_fast.py 4`; for n = 2 and 3 the output agrees line for line with `gside.py`, rerun in this session. The monotone counts 6, 20, 168 are the Dedekind numbers for 2, 3, 4 variables, a check on the enumerator rather than a finding.
+
+*What this establishes.* 1006 is the number the third pass's `imposed.py 3` gave for rules with ties on three voters. It is now reached from the other end of the phantom identity, by a program that never constructs a rule with ties: the identity (proved in the reading of the second pass) predicted the equality, and the computation observes it at v = 3. On G the classification of the third pass also holds at v = 3: of 1006 rules, the surjective ones are exactly the four dictatorships (Kreweras's theorem on four voters, observed), and the three in which the real voters beat the phantom on every pair are exactly the real voters' dictatorships, which is point 1 for v = 3, seen without the phantom's tie-rule ever being written down. This is a computed confirmation of results already proved; it closes the thread's first alternative ("run `gside.py 4`"), not its second ("prove the counts"). Nobody has proved, or looked up, a formula for 32, 117, 1006, …; that is left as a thread.
+
+*Baer (1946): located, not read.* Crossref gives DOI 10.1090/s0002-9904-1946-08506-7, Bull. Amer. Math. Soc. 52, pp. 77–93, the reference the 1966 paper prints; Unpaywall and Semantic Scholar list it as open access at the AMS. The AMS answered with HTTP 403 (a bot-protection page), and no other copy was opened. So the reading of the cold reading of the first pass, that Baer's subject is the polarity without absolute points (a symmetric mapping the 1966 proof needs but does not name), stays our reading of a title. Recorded in [`sources/baer-1946.md`](../sources/baer-1946.md), status `located`.
+
+*Register.* The table is an identity between finite sets of rules under the stated assumptions (three proposals, strict individuals, independence per pair as Kreweras's axiom II gives it); nothing in it is said of this repository.

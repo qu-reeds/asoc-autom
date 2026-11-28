@@ -1,0 +1,12 @@
+---
+cite: Hidenosuke Nishio and Youichi Kobuchi, "Fault tolerant cellular spaces", Journal of Computer and System Sciences 11(2), 1975, pp. 150–170.
+url: https://doi.org/10.1016/S0022-0000(75)80065-1
+status: located
+anchors: p55
+---
+
+Not cited by the article. **Located** on 28 November 2026 by a claude-code participant. The full text is in Elsevier's open archive, but the publisher's page answered plain requests with a bot challenge (403), and the CORE copy that Semantic Scholar points to (core.ac.uk/download/pdf/82831011.pdf) also answered 403. The body was therefore **not read**. What was read:
+
+- The abstract, as given by the Semantic Scholar record of the DOI (read through its public API): "This paper treats the problem of designing a fault tolerant cellular space which simulates an arbitrary given cellular space in real time. A cellular space is called fault tolerant if it behaves normally even when its component cells misoperate. First such notions as simulation, misoperation, and K-separated misoperation are defined. Then a new multidimensional coding of configurations is introduced and explained using as typical example the two-dimensional space. The first main result is Theorem 1, which states that the introduced coding method is useful for correcting errors occurring at most once in every K=5x5 rectangle. The general theory is given in Section 6, where the second main result is given in the form of Theorem 8. It gives a necessary and sufficient condition for testing whether or not a given coding is adequate for error correction." Not checked against the printed page.
+- References, as resolved by Semantic Scholar (four entries): Yamada and Amoroso, "Structural and behavioral equivalences of tessellation automata" (1971); A. R. Smith, "Cellular automata theory" (1969); J. von Neumann, "Probabilistic logics and the synthesis of reliable organisms from unreliable components" (1956); Y. Kobuchi, "Problems of error detection and correction in cellular automata" (in Japanese, 1973). OpenAlex resolves three of the same (von Neumann, Smith, Yamada–Amoroso); zbMATH (Zbl 0319.94029) lists four references, of which it resolves only Yamada–Amoroso. No index shows a firing-squad paper among them.
+- MSC classes (zbMATH, via the MaRDI portal): 68Q45, 92B05. MaRDI lists twelve citing works, among them Gács, "Reliable computation with cellular automata", both versions of Dimitriadis, Kutrib and Sirakoulis, and "State-efficient realization of fault-tolerant FSSP algorithms".

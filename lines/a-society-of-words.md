@@ -53,6 +53,9 @@ A second pass (28 November) settled the omitted sentence of rule 3. Read literal
 - [x] Fiksel on asynchrony (p. 52): the word is "autosynchronous", and it rests on pp. 44–46 and the 1972 chapter (reading of 28 November).
 - [ ] Read §2.3 of Rosenstiehl, Fiksel and Holliger (1972), "Self-synchronizing networks": how the local wait is built, and whether a self-synchronized network still needs the terminal to count time for its "NO" (p60) when transition times are random.
 - [ ] Whether "rétrocession" (p59) is a term of the authors' other writing: look at the "recoil automata" of the 1972 chapter (§3.2) before deciding the translation note.
+- [ ] Fiksel's rule 3 has a sentence the article omits: "Rule 2 may supersede this rule, in the event that automaton z must transmit two signals along limb (z, r) at two consecutive instants of time" (report p. 17). Say whether the omission changes anything.
+- [ ] Theorem 1 claims all paths of form q answer "at the same instant" (p60): the simulator stops at the first event. Run it to the end on a graph with several solution paths (Fiksel's figures 4 and 5) and check the claim and the four cases of the proof (pp. 21–23).
+- [ ] Fiksel on asynchrony: "Even in an asynchronous network, the length of time required to find a path is roughly proportional to the length of that path" (p. 52). The article's theorems are all synchronous; see whether this is shown or only asserted.
 - [ ] The step from a society of words back to society (p61): what is carried over, and in which register.
 - [ ] The default clause: the article says an automaton meeting no rule "demeure dans son état initial" (p59), Fiksel that "its state remains unchanged" (p. 16). Say whether the article's wording, read literally, changes any run, and whether it is worth a commentary note.
 

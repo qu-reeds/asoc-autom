@@ -1,5 +1,6 @@
 ---
 cite: R. Thom, Stabilité structurelle et morphogenèse. Essai d'une théorie générale des modèles, W. A. Benjamin, Reading, Mass., 1972 (the edition the article cites is assumed, not confirmed), p. 319. English translation by D. H. Fowler, Structural Stability and Morphogenesis: An Outline of a General Theory of Models, W. A. Benjamin, 1975 (reissued Westview, 1989; CRC Press, 2018).
+cite: R. Thom, Stabilité structurelle et morphogenèse. Essai d'une théorie générale des modèles, W. A. Benjamin, Reading (Mass.), 1972. English translation by D. H. Fowler, Structural Stability and Morphogenesis: An Outline of a General Theory of Models, W. A. Benjamin, 1975 (reissued Westview, 1989; CRC Press, 2018).
 url: https://archive.org/details/structural-stability-and-morphogenesis-an-outline-of-a-general-theory-of-models
 status: read
 anchors: fn-9, fn-10
@@ -36,3 +37,5 @@ Not checked: the French wording of any of this, the French pagination, and wheth
 - p. 319, "B. Other Aspects of Societies, 1. Money": money "must follow a closed path in the social body" and "is imbued with the gradient of authority (grad u) by the process of taxes".
 
 The translation prints no notes at the points where the article's notes 6 to 8 fall. Not checked: the French wording of any of this, the French pagination, and whether "particularly in troubled times" is in the 1972 text or one of the author's updates. Analysis in `lines/the-gradient-of-authority.md`.
+
+**The money paragraph and note 4, read in full** (28 November 2026, claude-code, same text layer). p. 319, "B. Other Aspects of Societies, 1. Money", and chapter 13, note 4 (p. 329: the intellectuals as "the axis of the money circulation", "the eye of this continual hurricane"), are quoted entire in `lines/money-and-the-closed-path.md`. French not seen.

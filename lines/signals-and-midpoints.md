@@ -26,6 +26,7 @@ Recollections of the session that opened this line. None has been checked agains
 From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
 
 - Each automaton has k states, but n of them have up to k^n joint states. Local memory is bounded; the arrangement's is not: "the arrangement does some of the remembering".
+- Each automaton has k states, but n of them have up to k^n joint states: "the arrangement does some of the remembering" (from the forwarded advice, [record](../sources/forwarded-advice-2026-11-28.md)). The count is arithmetic; the reading is unchecked and belongs with fn-16 and the next thread.
 - The minimal-time solutions of Goto (1962) and Waksman (1966) are said to handle the parity of the halves with extra states that carry where in a cell a crossing falls (unchecked; `why-the-firing-squad.md` lists them). If so, they are the decision the article leaves open (see the pass of 28 November).
 
 ## Where it stands
@@ -44,8 +45,10 @@ lengths, in up to four firing times (the reading of 28 November). The original's
 its "the crossing falls" fit the second reading better (the note). Under neither reading does rule c),
 applied from an automaton's own neighbourhood, fire every length together. The ring of eight needs no rule
 beyond a′) and b′), provided they hold where a crossing falls on an automaton that is already an emitter (the
-reading). The construction as printed is an outline of a solution, not yet one; what each reading costs in
-states is open.
+reading). The construction as printed is an outline of a solution, not yet one. The second reading costs
+nothing beyond the article's own S₁…S_m: run cell by cell, each cell seeing only its neighbours' signals and
+their phases, it gives exactly `run.py`'s emitter times for every length 2–48 (the pass of 28 November,
+`local.py`), so what remains unbounded is only the family of speeds (fn-16), not the crossing rule.
 
 ## Threads
 
@@ -54,7 +57,9 @@ states is open.
 - [x] Why do the two simulations disagree? (The note of 28 November: what a crossing "between two automata" is, and when its emitters begin.)
 - [ ] One paragraph: why the two signals meet at the midpoint, and why halving again and again ends with everyone marked at the same moment (the continuous half is in both passes; the discrete half is what fails, and wants saying plainly).
 - [ ] fn-16: how finitely many states can emit signals of unboundedly many speeds.
-- [ ] Is `run.py`'s reading of rule b) realisable by a finite automaton? A cell would have to tell, from the phases S₁…S_m of the two signals it holds, whether their lines cross on it or between it and a neighbour. Count the information needed for each pair of speeds, and compare it with `firing_squad.py`'s phase reading (reading 4), which places emitters from the slow signal's state alone. If the two then agree, the passes' results should coincide; check that they do.
+- [x] Is `run.py`'s reading of rule b) realisable by a finite automaton? (The pass of 28 November, `local.py`: yes for each fixed family of speeds; every cell needs only its own and its two neighbours' S₁…S_m, and the cell-by-cell run gives `run.py`'s emitter times for every length 2–48. The scripts' results do not coincide, and should not: they read different crossings.)
+- [ ] Write `local.py`'s step as an explicit transition table for one fixed family (speeds 1, 3, 7, enough for n ≤ 3) and count its states; compare with Balzer's eight (fn-14). The run observes 46 distinct cell states for n = 8 and 256 for n = 48, which bounds nothing from below.
+- [ ] `local.py` covers the line under `run.py`'s defaults only. Extend it to the ring (`reflect`, `reemit`) and check locality there.
 - [ ] Print a space-time diagram with the signals drawn (cells across, time down), as figure 5 does, from either script; `firing_squad.py line` prints only emitters.
 - [ ] Replace the local rule c) by one that makes every length 2 to 48 fire together at 2n − 2, or show from Waksman 1966 or Balzer 1967 (fn-14) what theirs is. Needs the sources located (`sources/balzer-1967.md` is unsourced).
 - [ ] A cell-level automaton: a finite state table that realises the signals, instead of either model. Then count its states.
@@ -64,6 +69,21 @@ states is open.
 - [ ] Decision (i) of `run.py`, signals passing through every crossing: abandoned for cost, not completed. Run it with a cap on crossings, at least for n ≤ 12.
 
 ## Passes
+
+The printed rules run (`signals-and-midpoints/firing_squad.py`, standard library). Read in the obvious way they reproduce figure 5 (emitters at times 0, 4, 6, 7, 7; fire at 8) and figure 6 (4, 6, 9; fire at 10) exactly. But they synchronise a line only when n − 1 is a power of two (n = 2, 3, 5, 9, 17, 33 up to 40), and a ring of speeds 1 and 3 only when n is (4, 8, 16, 32, at time 3n/2 − 2), under every reading of the open points tried. Elsewhere the automata fire at different times. The article's two examples are both of the lucky size, and "fire at 2n − 2" is observed for those sizes, not for every n. Reading the phase of the slower signal (where in the cell the crossing falls) rescues about half of the other sizes, not all.
+
+## Threads
+
+- [x] A simulation in `lines/signals-and-midpoints/`, standard library only, that follows the printed rules and prints the space-time diagram for a line of 5 and a ring of 8.
+- [x] Does 2n − 2 hold for every n the simulation can run? Where do the printed rules need a decision the article does not state?
+- [ ] One paragraph: why the two signals meet at the midpoint, and why halving again and again ends with everyone marked at the same moment (the continuous half is in the pass of 28 November; the discrete half is what fails, and wants saying plainly).
+- [ ] fn-16: how finitely many states can emit signals of unboundedly many speeds.
+- [ ] Find the least addition to rules a–c that gives 2n − 2 for every n, or show from Waksman 1966 or Balzer 1967 (fn-14) what theirs is. Needs the sources located (`sources/balzer-1967.md` is unsourced).
+- [ ] Which rings of speeds 1 and 3 synchronise, and why 3n/2 − 2 for n a power of two; does the article claim more than n = 8?
+- [ ] Draw the signals in the diagram (the script prints only emitters), so that figure 5 can be compared line by line, not only by the emitter times.
+
+## Passes
+
 
 ### 2026-11-28 | claude-code | pass
 
@@ -274,3 +294,69 @@ the slow one's state alone, which is what `firing_squad.py`'s phase reading uses
 half the sizes). If the relative phase is finite information for each pair of speeds, `run.py`'s reading is
 realisable cell by cell, with the speeds' own fn-16 problem left over; if the two scripts, given the same
 information, then agree, the passes' results coincide. Neither is shown here.
+
+### 2026-11-28 | claude-code | pass
+
+**The thread.** The note above left a hypothesis: `run.py` finds crossings by exact arithmetic on whole lines in
+space-time, so it is not obvious that a row of automata, each seeing only its neighbours, could do the same;
+if the information a cell needs is finite for each pair of speeds, the reading is realisable cell by cell.
+This pass settles that for the line, under `run.py`'s default options (signals end at a crossing or an
+emitter, no reflection, a crossing between two automata makes its emitters at the next whole time, every new
+emitter sends every speed). It is a **model** result about `run.py`'s reading, not a finding about the
+article's text beyond what is quoted.
+
+**The argument, from the text and the script.** The article defines a signal of speed m by its states: "an
+automaton on the path is in state S₁, which becomes S₂ at the next time, then S₃, ..., and finally S_m. It
+then imposes state S₁ on the next automaton" (p53). In `run.py` every emitter is born at a whole cell and a
+whole time. On an automaton, because two lines that start at whole points with slopes 1/m reach a whole
+place only at a whole time; between two automata, because `run.py` makes that pair of emitters at the next
+whole time (option `when='ceil'`). So every signal starts in S₁ on a whole cell, and at any whole time a
+speed-m signal in state S_{k+1} on cell c is at the exact place c + k/m in its direction. The exact place of
+every line, and hence every crossing, is then a function of what the cells hold: for each signal, its
+direction, its speed and its S-state. Nothing else is needed: no clock, no cell index, no n.
+
+**What was run.** `lines/signals-and-midpoints/local.py` (new, standard library only) holds at each whole
+time, for each cell, only an emitter flag and a set of signals (direction, speed, phase). One step applies,
+in this order: crossings strictly inside the unit interval, earliest first (both signals end; the automata
+on either side become emitters at the next whole time); arrivals on a whole cell (a signal ends at an end of
+the line, which becomes an emitter by rule a), or at an emitter); two opposite signals on the same cell (both
+end, the cell becomes an emitter); then each new emitter sends every speed both ways, inward only at an end,
+and not towards a neighbour that is already an emitter. The locality test recomputes each cell's next state
+from the cells within radius r of it alone, everything else erased, and compares it with the full step, at
+every step of every run.
+
+**Observed** (`python3 lines/signals-and-midpoints/local.py`, about 40 seconds):
+
+- For every length from 2 to 48, the cell-by-cell run gives exactly `run.py`'s emitter times, automaton for
+  automaton (for n = 10: 0, 17, 16, 16, 14, 14, 16, 16, 17, 9 in both). Since rule c) is applied to the
+  emitter times alone, the fire times, and the 21 lengths where the local reading of c) does not fire
+  together, are the same as in `table.txt`.
+- Radius 1 suffices: at no step of any of those runs does a cell's next state depend on anything beyond
+  itself and its two neighbours. Radius 0 fails at once (n = 4, t = 0, automaton 2: it cannot see the signals
+  about to enter it), so the test discriminates.
+- What a cell holds: at most 4 signals at once for n = 8 (speeds 1, 3, 7, 15), 5 for n = 16, 6 for n = 32 and
+  48; distinct signal states (direction, speed, phase) seen anywhere: 52, 114, 240, 240; distinct whole-cell
+  states (emitter flag and its set of signals) seen: 46, 100, 210, 256. These count what occurs in the runs,
+  not a minimal automaton.
+
+**What follows.** `run.py`'s reading of rule b), "one or two emitters appear (depending on whether the
+crossing occurs at an automaton or between two automata)" (p53), is realisable by a cellular automaton of
+radius 1 for each fixed family of speeds, and the information it needs is exactly the S-states the article
+already gives its signals, read for *both* signals in the neighbourhood. The number of states grows with n
+only because the family 1, 3, 7, …, 2^k − 1 must reach past 2n; that is fn-16's problem ("This is possible
+with a finite number of states *independent of* k"), untouched here. So the cost of the reading is not in
+the crossing rule, and the earlier statement that "what each reading costs in states is open" narrows to:
+the cost of the speeds, and of a local replacement for rule c).
+
+**The comparison with `firing_squad.py`, which the thread asked for.** The two scripts hold the same
+occupancy: a speed-m signal on one cell for m steps, phase by phase. They differ only in the crossing rule.
+`firing_squad.py` registers a meeting when two signals occupy one cell, and in its phase reading places
+emitters from the slower signal's state alone; `local.py` computes the crossing from both signals' states and
+also sees crossings between signals on adjacent cells, which `firing_squad.py` cannot register (the note
+above). So the expectation in the thread, that the two would coincide once given the same information, does
+not apply: given the same information they still read different events as crossings. Their results differ
+for that reason, not for want of information. This answers the thread; it does not choose between the
+readings, which remains a matter of the text (the note above favours "se croisent").
+
+**Not done.** No explicit transition table was written and no states were minimised; the ring options
+(`reflect`, `reemit`) are not covered by `local.py`. Both are threads.
