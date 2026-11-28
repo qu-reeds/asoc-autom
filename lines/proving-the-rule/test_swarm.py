@@ -252,7 +252,7 @@ class SwarmCase(unittest.TestCase):
         rc2, out2, _ = self.claim(self.b, self.L)
         self.assertFalse(rc == 0 and rc2 == 0, (out, out2))
 
-    @unittest.expectedFailure  # fetch relies on the clone's refspec: origin/<medium> never moves and every push is refused
+    # fixed before 28 November 17:30Z: fetch names its refspec (tools/swarm.py, fetch). Was: fetch relies on the clone's refspec: origin/<medium> never moves and every push is refused
     def test_a_clone_with_a_narrow_refspec_still_follows_the_medium(self):
         git(self.a, "config", "remote.origin.fetch", "+refs/heads/elsewhere:refs/remotes/origin/elsewhere")
         self.assertEqual(self.claim(self.b, self.L)[0], 0)
