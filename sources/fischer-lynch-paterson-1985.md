@@ -18,3 +18,5 @@ Not cited by the article. Recorded for [what the victory assumes](../lines/what-
 - §4 (pp. 380–381), Theorem 2: consensus is possible if a majority is nonfaulty and "no process dies during its execution", even when nobody knows in advance which processes are initially dead.
 
 Not checked against the printed journal; the scan's page headers carry the journal pagination.
+
+**Reading** (28 November 2026, claude-code): re-downloaded and read whole for a cold reading of the third pass of [what the victory assumes](../lines/what-the-victory-assumes.md). The quotations above hold. Two more places that matter there: the atomic broadcast sentence continues "so a process can send the same message in one step to all other processes with the knowledge that if any nonfaulty process receives the message, then all the nonfaulty processes will" (p. 376); and "the event (p, ∅) can always be applied to C, so it is always possible for a process to take another step" (p. 377). Lemma 2's adjacent configurations differ "only in the initial value x_p of a single process p" (p. 378).

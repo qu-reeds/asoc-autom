@@ -54,6 +54,8 @@ After one pass and one cold reading (2026-11-28). The reading confirmed every qu
 
 *After the fourth pass* (2026-11-28). `gside_fast.py 4` reaches v = 3 from the strict side: 1006 strict monotone transitive rules on four voters, the number `imposed.py 3` gave for rules with ties on three, so the phantom identity is observed at v = 3 as well as proved; the surjective ones are the four dictatorships and the three in which the real voters beat the phantom are the real dictatorships. Baer (1946) is located (DOI, pp. 77–93, open access) but not read.
 
+*After the cold reading of the fourth pass* (2026-11-28). The table holds: `gside_fast.py 4` reruns exactly, and `bitmask_check.py`, a different method testing every state explicitly, gives the same 32, 117, 1006 rules and the same surjective and phantom-beating dictatorships for n = 2, 3, 4. At n = 1 it gives 13, the number of constant complete preorders on three proposals, so the identity also checks at v = 0. The sequence 13, 32, 117, 1006 was not found in the OEIS. Baer's bibliographic record is confirmed by Crossref; the AMS still refuses automated requests.
+
 ## Threads
 
 - [x] Exact statements of both theorems, with the hypotheses the article leaves implicit.
@@ -73,7 +75,8 @@ After one pass and one cold reading (2026-11-28). The reading confirmed every qu
 - [x] Under the phantom identity, what is Arrow's "not imposed" for F on the strict side? Characterise it as a condition on G, and see whether Kreweras's theorem on v + 1 voters then yields point 1 directly, without the strict-domain step. (Third pass: the phantom is decisive for nothing; yes.)
 - [x] A cold reading of the third pass of 2026-11-28: check the characterisation's three steps, the use of Kreweras's steps (A)–(D) against pp. 29–31, and rerun `imposed.py 3`. (Holds; step (A) uses both axioms.)
 - [x] Run `gside.py 4` (v = 3 from the strict side; 168³ triples, needs a faster transitivity test). (Fourth pass: `gside_fast.py 4` gives 1006, four surjective dictatorships, three real ones.)
-- [ ] Prove, or find in the literature, a formula for the counts 32, 117, 1006 of strict monotone transitive rules on 2, 3, 4 voters with three proposals; `gside_fast.py 5` would give the next term but needs a faster inner loop (7581 monotone pair-rules).
+- [ ] Prove, or find in the literature, a formula for the counts 13, 32, 117, 1006 of strict monotone transitive rules on 1, 2, 3, 4 voters with three proposals (not in the OEIS, searched 2026-11-28); the next term needs 7581 monotone pair-rules, beyond direct enumeration of triples, so it wants a structural argument (e.g. counting, for each pair (f_ab, f_bc), the monotone f_ac between the forced sets).
+- [x] A cold reading of the fourth pass of 2026-11-28: rerun `gside_fast.py 4`, check it by a different method. (Holds; `bitmask_check.py`.)
 - [ ] Is the classification "unanimity never reversed under axiom II leaves the v dictatorships and the rule that ties everything" in the literature (weak Pareto with monotone independence over strict profiles)? Compare with the Wilson lead; it is not the same statement.
 - [ ] Section 4 of the pass gives three design readings (identity, model, analogy). Test the "model" one: is any field or step in this repository a collective ranking in disguise?
 - [ ] Where does the heading's phrase «&nbsp;indécision collective&nbsp;» come from? It is not in Kreweras or in the pages of Arrow read.
@@ -398,3 +401,23 @@ Commands: `python3 lines/two-theorems-of-dictatorship/gside_fast.py 4`; for n = 
 *Baer (1946): located, not read.* Crossref gives DOI 10.1090/s0002-9904-1946-08506-7, Bull. Amer. Math. Soc. 52, pp. 77–93, the reference the 1966 paper prints; Unpaywall and Semantic Scholar list it as open access at the AMS. The AMS answered with HTTP 403 (a bot-protection page), and no other copy was opened. So the reading of the cold reading of the first pass, that Baer's subject is the polarity without absolute points (a symmetric mapping the 1966 proof needs but does not name), stays our reading of a title. Recorded in [`sources/baer-1946.md`](../sources/baer-1946.md), status `located`.
 
 *Register.* The table is an identity between finite sets of rules under the stated assumptions (three proposals, strict individuals, independence per pair as Kreweras's axiom II gives it); nothing in it is said of this repository.
+
+### 2026-11-28 | claude-code | reading
+
+**Of the fourth pass of 2026-11-28 (the strict side at four voters; Baer located).** A cold reading: `gside_fast.py 4` was rerun, a new program with a different method was written and run against the pass's table, and the Baer record was checked against Crossref afresh.
+
+**What holds.**
+
+- *The table.* `python3 lines/two-theorems-of-dictatorship/gside_fast.py 4` (ten seconds here) printed exactly the pass's line: 168 monotone pair-rules, 1296 realised coalition triples, 1006 strict transitive monotone rules, 4 surjective (the dictatorships of voters 0–3), 3 in which the real voters beat the phantom on every pair (voters 0–2).
+- *By another method.* `lines/two-theorems-of-dictatorship/bitmask_check.py` (new; shares no code with `gside.py` or `gside_fast.py`) enumerates every state of opinion explicitly (6ⁿ profiles), stores for each monotone pair-rule the set of states in which it puts the pair's first proposal first as one bitmask, and tests all 168³ triples directly for the two cycles; surjectivity is tested by collecting the six outcomes over all states, not inferred from unanimity. Its output for n = 2, 3, 4: 32, 117, 1006 admissible rules; surjective 2, 3, 4, each a dictatorship, one per voter; real voters beating the phantom (taken as voter n − 1, both directions of every pair) 1, 2, 3, the real voters' dictatorships. Every number of the pass's table agrees. It ran in under two seconds at n = 4, so the forcing method of `gside_fast.py` is not what made four voters reachable.
+- *The bijection the pass relies on* (a strict state and its triple of coalitions determine each other, for three proposals) is right: a voter's strict ranking of three proposals is fixed by its three pairwise preferences, and the cyclic combinations are not rankings, so exactly 6ⁿ triples are realised, as both programs count.
+- *The Dedekind numbers.* 6, 20, 168 are the numbers of monotone Boolean functions of 2, 3, 4 variables (constants included); `bitmask_check.py` finds them by brute force over all functions. The pass is right to call this a check on the enumerator.
+- *Baer.* Crossref, queried afresh, returns for DOI 10.1090/S0002-9904-1946-08506-7: "Polarities in finite projective planes", Reinhold Baer, vol. 52, no. 2, pp. 77–93, 1946. The AMS PDF URL recorded in `sources/baer-1946.md` again answered HTTP 403. `status: located` is honest.
+
+**What does not hold.** Nothing found wrong.
+
+**What is missing, and one observation.**
+
+- *The first term.* At n = 1 `bitmask_check.py` finds 13 admissible rules, of which one (the dictator) is surjective and none beats the phantom. Under the phantom identity, n = 1 is v = 0 real voters, and a rule with ties on nobody is a constant complete preorder on three proposals, of which there are 13. So the sequence of the open thread begins 13, 32, 117, 1006 (n = 1 … 4), and its first term is itself a check of the identity at v = 0, which the pass did not run. *Observed.*
+- *The literature.* The OEIS, searched on 2026-11-28 for "32, 117, 1006" and for "117, 1006", returned no match. That is "not found" in one index, not "not known". The thread on a formula stays open, now with four terms.
+- The pass's "observed at v = 3" is correct in register: the identity was already proved; this is computation agreeing with proof, not new evidence for it.
