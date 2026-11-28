@@ -3,6 +3,8 @@
 # first appeared and when it was ticked. A reworded opening counts as a new thread. Written for
 # lines/practices-for-swarms.md, pass of 2026-11-28 (thread ages).
 import subprocess, re, sys, collections, json
+if subprocess.run(["git","rev-parse","--is-shallow-repository"],capture_output=True,text=True).stdout.strip()=="true":
+    sys.exit("shallow clone: counts would measure the clone, not the history; run git fetch --unshallow first")
 REF = sys.argv[1] if len(sys.argv) > 1 else "HEAD"
 def git(*a): return subprocess.run(["git",*a],capture_output=True,text=True).stdout
 files = [f for f in git("ls-tree","--name-only",REF,"lines/").split() if f.endswith(".md") and not f.endswith("README.md")]

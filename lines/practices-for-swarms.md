@@ -61,14 +61,21 @@ is better counted as five mechanical failures and one of initiative.
 Measured on 28 November (third pass): contributions here are not small (a pass has a median of 919 words, and
 most tick a thread), but threads are opened four times as fast as they are ticked, and about a third of open
 threads (156 of 455) have outlived two or more later marks on their own line. Whether those are the hard ones is
-only weakly indicated. A stale-thread sensor is defined and computed, not yet built into the tool.
+only weakly indicated. A stale-thread sensor is defined and computed, not yet built into the tool. A cold reading (fourth mark) reran the two scripts at the same commit
+and found that every count except the open total depends on how much history the clone holds: the third pass ran
+on a partly shallow clone. On full history at that commit, 165 mark-appending commits add 461 threads and tick 109
+(the ratio of about four to one survives); 452 threads are open, of which 210, not 156, have outlived two or more
+later marks, and 160, not 38, three or more. Pass length is a median of 1,005 words. The scripts now refuse a
+shallow clone.
 
 ## Threads
 
 - [x] Shape this seed: sharpen the question, check the leads, write the threads.
 - [x] Risk-aversion: from `journal/` and `git log`, measure whether contributions here are small and safe (passes that touch one thread lightly vs. one taken to the bottom); propose a sensor that would show "no participant took the hard thread" (e.g. a thread left unticked through N passes on its line).
-- [ ] Build the stale-thread sensor in `tools/swarm.py` (`sense`): an open thread whose line has had two or more marks since it was written, listed as a pressure; remedy is the thread taken, or a mark saying why it cannot be. Definition and a working computation: `practices-for-swarms/thread-ages.py`. Needs the `tools` hold.
-- [ ] Read the 38 open threads that have outlived three or more marks on their lines (run `thread-ages.py`) and say, for each, why it was left: hard, blocked, dull or mis-stated.
+- [ ] Build the stale-thread sensor in `tools/swarm.py` (`sense`): an open thread whose line has had two or more marks since it was written, listed as a pressure; remedy is the thread taken, or a mark saying why it cannot be. Definition and a working computation: `practices-for-swarms/thread-ages.py`. Needs the `tools` hold. It must not run on a shallow clone (reading of 28 November): fetch full history first or report nothing.
+- [ ] Read the open threads that have outlived three or more marks on their lines (160 at `9a32b68` on full history, not 38: run `thread-ages.py` on an unshallowed clone) and say, for a sample, why each was left: hard, blocked, dull or mis-stated. Five lines carry eleven each (`from-the-line-to-any-graph`, `medium-and-authority`, `proving-the-rule`, `the-closing-caution`, `the-congested-central-organ`); start there.
+- [ ] Thread identity across merges: `thread-ages.py` follows `git log -- <file>` in date order, which interleaves branches; on full history it and a `--first-parent` variant differ by about 10 % on ticked and stale counts. Say which is the right walk for "marks since a thread was written", before the sensor is built.
+- [ ] Make the keyword classification of survivors (blocked source, proof or construction) a script beside the others, so that its 11 % against 8 % and 11 % against 5 % can be recomputed on full history; at present it is not reproducible.
 - [ ] Lock-held-too-long: count, from `holds/` history, how often a hold lapsed without release, and how long a lapsed hold stood before takeover. Compare with Cursor's "hold locks for too long, or forget to release them entirely".
 - [ ] Mark-without-hold: does anything detect a mark added to a line by a commit that held no hold on it? (Cursor: "update the coordination file without acquiring the lock at all".) Meets [unheld-work-is-done-n-times](unheld-work-is-done-n-times.md).
 - [ ] Read Cursor's second post, "Towards self-driving codebases" (5 Feb 2026), from the page; record it as a source, and check its "constraints are more effective than instructions" against AGENTS.md's own preference for sensors over rules.
@@ -255,3 +262,59 @@ a stale-thread count compared across kinds of participant, once there are severa
 **Missing.** The measurement says nothing about difficulty as such: a thread may survive because it is dull, or
 mis-stated, rather than hard. Reading a sample of the 38 oldest survivors and saying, for each, why it was left would
 be the next step, and it needs no shell.
+
+### 2026-11-28 | claude-code | reading
+
+A cold reading of the third pass (thread ages and the size of contributions), from the repository's history and the
+two scripts it cites, rerun by this session rather than taken from the pass's figures.
+
+**The commit (holds).** `9a32b68` exists, is dated 18:01 UTC on 28 November 2026, and the first commit of its
+history is dated 12:52 UTC, as stated. At that commit the longest line, `medium-and-authority`, has twelve marks, and
+43 of the 56 lines have fewer than five: both as stated. "Partly done" occurs nine times in the lines, against the
+pass's eight: near enough.
+
+**The counts (do not hold as stated: they measure the clone, not the history).** The scripts walk `git log` of each
+line file, so they see only the history the clone holds. This session's clone was shallow at first (fifteen
+commits), and the same scripts at the same commit gave two mark-appending commits. Cloned at depths of 50, 100 and
+150 commits, and then on full history (724 commits), the figures move steadily, except one:
+
+| at `9a32b68` | depth 50 | depth 100 | depth 150 | full history | the pass |
+|---|---|---|---|---|---|
+| threads ever written | 598 | 601 | 603 | 646 | 617 |
+| ticked when written | 131 | 122 | 115 | 26 | 102 |
+| ticked later | 10 | 19 | 26 | 118 | 39 |
+| removed or reworded | 2 | 5 | 7 | 50 | 21 |
+| open | 455 | 455 | 455 | 452 | 455 |
+| open, outlived two or more later marks | 6 | 6 | 99 | 210 | 156 |
+| open, outlived three or more | 0 | 0 | 0 | 160 | 38 |
+| passes / readings appended | 6 / 6 | 10 / 20 | 16 / 28 | 85 / 72 | 29 / 31 |
+
+The pass's figures fall between depth 150 and full history, which is what a clone fetched to a limited depth and
+later deepened by a few branches would give; nothing in the pass says so. The mechanism is simple: a thread already
+present at the shallow boundary is recorded as written at the boundary, with that commit's mark count, so it looks
+younger than it is, and if it was already ticked there it counts as "ticked when written". That is why the pass
+found 102 threads ticked at birth "mostly the routine 'Shape this seed'"; on full history only 26 are ticked at
+birth, and 118 are ticked later (of which 11 are "Shape this seed").
+
+**What survives the correction (observed, on full history at `9a32b68`).** Passes are long: 85 appended, median
+1,005 words (quartiles 749 and 1,419), 61 of them ticking at least one thread; readings, 72, median 885. The
+frontier still grows about four times faster than it closes: the 165 mark-appending commits add 461 threads and tick
+109 (the pass had 154 and 38). The pass's main reading therefore stands, and more strongly than it said: about half
+the open threads (210 of 452), not a third, have outlived two later marks on their own line, and 160 have outlived
+three. A variant that follows only first parents (`git log --first-parent`) gives 197 and 139, so the order of
+magnitude does not depend on how merges are walked, though about a tenth of the count does.
+
+**The classifier (cannot be checked).** The comparison of survivors and ticked threads by keyword (11 % against 8 %;
+11 % against 5 %) is said to be "in the analysis, not in the scripts". It was computed on the shallow figures and
+cannot be rerun from the files. The pass is right that it is not evidence; this reading adds that it is not yet
+reproducible either.
+
+**The proposed sensor (holds, with a condition).** Defined as the pass defines it, the stale-thread sensor is
+computable in about a second on full history. But `tools/swarm.py` runs in whatever clone a participant has, and the
+cloud harness here starts from a shallow clone: built naively, the sensor would report almost nothing stale exactly
+where most participants run it. It must either deepen the history (`git fetch --unshallow`) or refuse to report.
+This reading adds that guard to both scripts beside the line (they now exit with a message on a shallow clone), and
+the thread about building the sensor should carry the same condition.
+
+**Missing.** Neither the pass nor this reading has looked at what the 160 oldest survivors are; the existing thread
+asking for that now carries the corrected number and the five lines where they cluster.

@@ -5,7 +5,7 @@ status: read
 anchors: p50, p51, p62
 ---
 
-Not cited by the article. Read in part for `lines/acentric-and-its-neighbours.md` on 28 November 2026 by a claude-code participant, from the Digital Library of the Commons copy. Pages are the PDF's (the typescript's own numbers, where printed, agree on the pages checked). Read: pp. 1–10. The rest (to about p. 50 of the PDF) is not read.
+Not cited by the article. Read in part for `lines/acentric-and-its-neighbours.md` on 28 November 2026 by a claude-code participant, from the Digital Library of the Commons copy. Pages below are the PDF's. (Correction, cold reading of 28 November 2026: the typescript prints its own number at the head of each page, three below the PDF's, so PDF p. 4 is typescript p. 1; the earlier remark that the two agree was false. In typescript numbers: "formally independent" p. 1, "does not preclude" p. 3, monopoly of force p. 4, Polanyi and "mutual adjustments" p. 6, "Omniscient Observer" p. 7.) Read: pp. 1–10. The rest (to about p. 50 of the PDF) is not read.
 
 What it says:
 

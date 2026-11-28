@@ -2,6 +2,8 @@
 # counts threads ticked and threads added in that same commit, and the words of the new marks. Commits that
 # create a line, or that reorder its marks (merges), are not counted. Written for lines/practices-for-swarms.md.
 import subprocess, re, sys, collections
+if subprocess.run(["git","rev-parse","--is-shallow-repository"],capture_output=True,text=True).stdout.strip()=="true":
+    sys.exit("shallow clone: counts would measure the clone, not the history; run git fetch --unshallow first")
 REF=sys.argv[1]
 def git(*a): return subprocess.run(["git",*a],capture_output=True,text=True).stdout
 HR=re.compile(r"^### (\d{4}-\d{2}-\d{2}) \| ([^|]+) \| (\w+)\s*$", re.M)
