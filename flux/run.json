@@ -1,6 +1,6 @@
 {
   "run": "flux-473b21de",
-  "state": "active",
+  "state": "draining",
   "started_at": "2026-11-28T20:28:00Z",
   "deadline": "2026-11-28T20:58:00Z",
   "custody_deadline": "2026-11-28T22:28:00Z",
@@ -13,10 +13,10 @@
   },
   "outcome_branch": "claude/flux-473b21de",
   "attempts": 30,
-  "started": 20,
+  "started": 30,
   "archived": 20,
-  "unarchived": 0,
+  "unarchived": 10,
   "blocked": 0,
-  "updated_at": "2026-11-28T20:42:41Z",
-  "reason": "active: 20/20 archived and integrated at 97c5405 by 20:43Z; feedback reviewed (frictions tracked or single reports left to ordinary work); admitting up to 10"
+  "updated_at": "2026-11-28T20:43:01Z",
+  "reason": "draining: allowance exhausted 20:42Z (30/30 charged, 30 started, 0 refused); 20 archived; 10 working; custody only"
 }
