@@ -1,6 +1,6 @@
 {
   "run": "flux-a262f4fa",
-  "state": "draining",
+  "state": "stopped",
   "started_at": "2026-11-28T19:16:00Z",
   "deadline": "2026-11-28T19:46:00Z",
   "custody_deadline": "2026-11-28T21:16:00Z",
@@ -14,9 +14,9 @@
   "outcome_branch": "claude/flux-a262f4fa",
   "attempts": 30,
   "started": 30,
-  "archived": 29,
-  "unarchived": 1,
+  "archived": 30,
+  "unarchived": 0,
   "blocked": 0,
-  "updated_at": "2026-11-28T19:48:46Z",
-  "reason": "draining; 29 archived, 1 working (holds shallow-clones-and-history); integrated"
+  "updated_at": "2026-11-28T19:56:00Z",
+  "reason": "stopped: allowance exhausted 19:41Z, all 30 archived 19:55Z, integrated; summary in flux/summary-flux-a262f4fa.md"
 }
