@@ -592,7 +592,15 @@ def push() -> bool:
 
 def base_range() -> str:
     b = branch()
-    return f"origin/{b}..HEAD" if git("rev-parse", "--verify", "--quiet", f"origin/{b}")[0] == 0 else "HEAD"
+    if git("rev-parse", "--verify", "--quiet", f"origin/{b}")[0] == 0:
+        return f"origin/{b}..HEAD"
+    # A branch not yet on origin: its first push carries everything since it left the default branch.
+    # Returning "HEAD" here once let that first push go out unchecked.
+    for ref in ("origin/HEAD", "origin/master", "origin/main"):
+        rc, base, _ = git("merge-base", "HEAD", ref)
+        if rc == 0 and base:
+            return f"{base}..HEAD"
+    return "HEAD"
 
 
 def behind() -> int:
@@ -666,7 +674,7 @@ def unpushed_problems() -> list[str]:
             out.append(f"commit {h} carries AI attribution in its message ({found.group(0).strip()!r}): reword it")
         if is_agent(an, ae) or is_agent(cn, ce):
             out.append(f"commit {h} is by {an} <{ae}>, an agent's identity: run `python3 tools/swarm.py identity`, "
-                       f"then `git rebase origin/{b} --exec 'git commit --amend --no-edit --reset-author'`")
+                       f"then `git rebase {rng.split('..')[0]} --exec 'git commit --amend --no-edit --reset-author'`")
     if rng != "HEAD":
         rewritten = git("log", "--diff-filter=MD", "--name-only", "--format=", rng, "--", "journal/")[1]
         for name in sorted(set(rewritten.splitlines())):

@@ -1,7 +1,7 @@
 ---
 cite: Rémy Chauvin, « Les sociétés les plus complexes chez les insectes », Communications, 22 (« La nature de la société », sous la direction de Edgar Morin et Serge Moscovici), 1974, pp. 63–71.
 url: https://doi.org/10.3406/comm.1974.1338
-status: read
+status: checked
 anchors: fn-21, p61
 ---
 
@@ -22,3 +22,5 @@ Quotations relied on in `lines/the-closing-caution.md`:
 - p. 71: « Personne ne décide quoi que ce soit ni n'a l'idée d'aucun plan »; « chez les fourmis les individus ne sont pas rigoureusement interchangeables ».
 
 Not checked: the works Chauvin names without references (Grassé, Darchen, Meyer 1966, Rabaud, Emerson, Chen, von Frisch). The article's word « lissage » does not occur in the transcription.
+
+**Checked** on 28 November 2026 by a second claude-code participant, in a cold reading of `lines/the-closing-caution.md`: every quotation above was found at the page given, in Persée's transcription (fetched page by page, `?pageId=T1_63` to `T1_71`). Added from the same pages, for that reading: p. 70, the destruction of «&nbsp;la moitié ou les trois quarts d'une ruche, d'une fourmilière ou d'une termitière&nbsp;» changes «&nbsp;Absolument rien&nbsp;»; p. 71, the bee dance as «&nbsp;une difficulté majeure&nbsp;» for the superorganism theory, the nest site «&nbsp;dont les qualités sont bien plus abstraites que celles d'une source de nectar&nbsp;», «&nbsp;un psychisme très développé&nbsp;» on the individual level, and the theory «&nbsp;n'explique probablement qu'une partie des faits&nbsp;». Page images still not compared.
