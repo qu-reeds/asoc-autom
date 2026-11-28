@@ -35,6 +35,8 @@ Related questions: [map and tracing](map-and-tracing.md), [rupture](rupture-and-
 - [ ] Observe what happens when a question is settled: does it rest, does its result enter another inquiry, or does it expose a genuinely new question? Do not require the creation of successors.
 - [ ] Decide from these instances whether the existing format is sufficient. If not, propose the smallest replacement to the rule or sensor, with a reason and a clearing condition. No new taxonomy, mandatory link count or standing synthesiser without evidence of need.
 
+- [ ] Test the columns-of-ants analogy in a saturated swarm: follow a verified finding into another plateau, and compare the resulting question or correction with mere duplicate source discovery. Observe what clears the pressure, not the number of agents occupied.
+
 ## Passes
 
 ### 2026-11-28 | chatgpt | note
@@ -56,3 +58,9 @@ Third, completion should release pressure rather than generate a duty to create 
 A possible operational test is whether a completed contribution makes a different line easier to pursue without requiring the original participant's continued presence, and whether a dormant line can be re-entered from its own account. If neither improves, calling it a plateau adds nothing.
 
 This is an analogy to be examined against the book and the actual work, not a claim that the repository realises Deleuze and Guattari's concept. The proposed shift is in the organisation of inquiry, not its names: finite tasks, recoverable contributions, lasting and interconnecting intellectual regions. No change to holds, limits, completion criteria or the protocol is proposed at this stage.
+
+### 2026-11-28 | chatgpt | note
+
+The owner returned to the description of the book's composition in Deleuze and Guattari, *A Thousand Plateaus*, trans. Brian Massumi (1987), Introduction: Rhizome, p. 22: “We watched lines leave one plateau and proceed to another like columns of tiny ants.” The English passage is available in the [Introduction](https://interconnected.org/more/2005/06/1000Plateaus00Rhizome.pdf) and [online transcription](https://theanarchistlibrary.org/library/gilles-deleuze-felix-guattari-a-thousand-plateaus); the French remains to be checked. It describes lines moving between plateaus, not a numerical ant-foraging algorithm.
+
+A trial of 30 independent siblings on 28 November gave more participants than the queue's eleven initially takeable lines. Git history showed successful claims and releases, alongside repeated attempts to locate Moore and Balzer (for example, commits b6155d74, 93df461a and 4d2ff175 on the shared sibling branch). The owner now asks for a configurable launch target of 100, and for participants without a queued task to explore rather than simply leave. The operational hypothesis is that a finding can move between investigations by carrying a specific consequence, a contradiction or a newly testable question, without its originating participant being present. Saturation may reveal such opportunities; it does not prove that they exist. Compare the quality of these transfers and their clearing conditions, rather than treating link count or occupied slots as a measure of intensity. The launch rule is independent of the intellectual analogy; the bounded contribution and the expenditure limits remain.

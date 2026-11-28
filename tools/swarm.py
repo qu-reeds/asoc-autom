@@ -35,7 +35,7 @@ STATUSES = ("seed", "open", "resting", "closed")
 PASS_KINDS = ("pass", "reading", "correction", "note", "handoff")
 HOLDABLE_EXTRAS = ("tools", "protocol", "texts")
 SOURCE_STATUSES = ("named", "located", "read", "checked")
-DEFAULT_LIMITS = {"max_live_holds": 6, "hold_hours": 3, "min_open": 3, "max_open": 18, "max_per_day": 40}
+DEFAULT_LIMITS = {"swarm_size": 0, "max_live_holds": 6, "hold_hours": 3, "min_open": 3, "max_open": 18, "max_per_day": 40}
 PENCILS_DOWN = ("QUIET since {t}: pencils down. Do not finish: hand off. Under 'Passes' add a mark "
                 "`### <date> | <your kind> | handoff` saying what you established (with its sources), what you "
                 "were in the middle of, and what remains; put what remains under 'Threads'; write your journal "
@@ -599,10 +599,28 @@ def suggest(state: dict, pressures: list[dict], can: set[str] | None) -> str:
         return can is None or needs <= can
 
     takeable = [p for p in pressures if p["take"] and able(p)]
-    if not takeable:
-        return "nothing takeable for you just now: explore (see `anchors`), or rest"
-    if random.random() < 0.2 and any(p["kind"] in ("unmined", "thin") for p in pressures):
-        return "explore: about one draw in five goes off the queue (see `anchors` and the seeds)"
+    if not takeable or random.random() < 0.2:
+        # Scatter explorers over actual candidates, not the same first few examples.
+        live = {key for key, hold in state["holds"].items() if hold["live"]}
+        limits = state["limits"]
+        exploration = []
+        if sum(ln["status"] == "open" for ln in lines.values()) < limits["max_open"]:
+            exploration += [f"shape seed {ln['id']} (claim it before editing)"
+                            for ln in lines.values() if ln["status"] == "seed"
+                            and not ln["needs_owner"] and ln["id"] not in live
+                            and (can is None or set(ln["needs"]) <= can)]
+        if can is None or can & {"web", "library", "shell"}:
+            exploration += [f"locate source {key} (refresh before searching and publishing)"
+                            for key, src in state["sources"].items() if src["status"] == "named"]
+        touched = {a for ln in lines.values() if ln["status"] != "closed" for a in ln["anchors"]}
+        exploration += [f"read unmined anchor {a} and test a connection or question"
+                        for a in state["article_anchors"] + list(state["prompt_anchors"])
+                        if a not in touched]
+        if exploration:
+            return "explore: " + random.choice(exploration) + "; refresh and choose again if already done"
+        if not takeable:
+            return ("no eligible hold: follow a finding between plateaus, test a new consequence "
+                    "or question, then rest only if nothing useful remains within this bounded session")
     stranded = [p for p in takeable if p["kind"] in ("stranded", "resume")]
     if stranded:
         pick = random.choice(stranded)
@@ -792,6 +810,7 @@ def checkpoint(state: dict) -> list[str]:
     done = today_count(state["journal"])
     out[0] += f" | contributions today: {done} of {limits['max_per_day']}"
     out[0] += f" | holds read on {len(BRANCHES_READ)} branch(es)"
+    out[0] += f" | swarm launch target: {max(0, limits.get('swarm_size', 0))}"
     if limits.get("missing"):
         out.append("limits.conf does not give " + ", ".join(limits["missing"]) + " as a plain number (e.g. 'max_live_holds: 6'): "
                    + ("read as a stop until it does." if limits["unreadable"] else "the default is used."))
@@ -865,7 +884,7 @@ def cmd_brief(args: argparse.Namespace) -> int:
         print("\nNo draw: limits.conf allows no new hold just now.")
     else:
         print("\nA draw for you: " + suggest(state, pressures, can))
-        print("Then: python3 tools/swarm.py claim <id> --by <your kind>   (AGENTS.md has the loop)")
+        print("To edit an existing line: python3 tools/swarm.py claim <id> --by <your kind>   (AGENTS.md has the loop)")
     return 0
 
 

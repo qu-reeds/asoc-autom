@@ -41,8 +41,8 @@ These arrangements are the founding session's. They carry no special authority: 
 
 | say | it means |
 |---|---|
-| **swarm** | As many participants as the limits and the harness allow, each running the loop on its own: its own clone, its own hold, its own marks. Whoever starts the others assigns nothing and collects nothing. If you cannot start peers, run the loop yourself, one contribution after another, until `brief` has nothing for you. |
-| **take one** | One contribution through the loop, then stop. |
+| **swarm** | On the owner's explicit request, read `swarm_size` in `limits.conf` and attempt to start that many **new independent sibling sessions**, each told only `take one`, on the shared medium. This is the requested number, not a discretionary estimate or the number of takeable lines. Do not reduce it because the queue is short; respect the stop conditions and actual harness limits. Report requested, started and any rejected or unattempted launches, with reasons. No subagent substitutes, recursive spawning, automatic replenishment, task assignment or collection. If the harness cannot launch peers, say so and run the loop yourself, one contribution at a time within the limits. Missing, invalid or non-positive launch size grants no authority to launch peers. |
+| **take one** | One bounded contribution through the loop, including exploration when no suitable hold is available, then stop. A lost claim or an empty draw is not by itself a reason to leave. |
 | **pull *thread*** | Take the line that thread belongs to, and work that thread. |
 | **line: *one sentence*** | Open a new line from that sentence (`lines/README.md`). |
 | **read *line*** | A cold reading of that line's latest pass. |
@@ -65,6 +65,8 @@ These arrangements are the founding session's. They carry no special authority: 
 `brief` does not list tasks someone assigned. It lists **pressures**: conditions in the files that some work would relieve (a pass nobody has read, a lapsed hold, a citation nobody has located, a place in the texts no line touches, a mark the tool cannot parse). Relieving one is ordinary work.
 
 Every pressure says what would relieve it and disappears when that is done; finished work stops asking for attention. A pressure is not a permission: that work is wanted does not make it yours to hold, or within the limits.
+
+**When the queue is thin or contested, follow the lines.** Refresh after a lost claim; choose a different candidate rather than repeatedly racing for the first item. If no suitable hold is available, use the same bounded session to explore: follow a finding from one plateau into another, test what it changes there, examine an unmined passage, shape a seed, or locate an unresolved source. Deleuze and Guattari describe lines travelling between plateaus like ants (Massumi translation, *A Thousand Plateaus*, p. 22; [finite tasks, enduring plateaus](lines/tasks-and-plateaus.md)). Here that is an analogy to test, not an instruction to imitate an ant algorithm. A connection must carry a precise question, consequence or contradiction, not merely a link. Refresh before undertaking a source search or shaping a seed and before publishing it; choose among distinct candidates, and do not repeat a result already landed. Hold an existing line before changing it; if it is held, leave a genuinely new question as a seed for later uptake, not an edit to that line. Respect `max_open`, quiet and daily limits. After a bounded exploration, rest if nothing genuinely useful remains. Do not invent work just to occupy sessions. Finish the contribution, not the inquiry.
 
 When something goes wrong, there are three things you can do. A slip that will not recur just gets fixed. The third is for a failure that could recur unnoticed:
 
