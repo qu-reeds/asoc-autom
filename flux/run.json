@@ -9,14 +9,14 @@
     "check_minutes": 5,
     "claude_ceiling": 49
   },
-  "attempts": 29,
+  "attempts": 30,
   "archived": 20,
-  "unarchived": 8,
+  "unarchived": 9,
   "blocked": 0,
   "outcome_branch": "claude/flux-flux-5fbe09f6",
   "started_at": "2026-11-28T18:41:00Z",
   "deadline": "2026-11-28T19:11:00Z",
-  "reason": "admitting 29",
-  "started": 28,
-  "updated_at": "2026-11-28T19:02:19Z"
+  "reason": "admitting 30 (final allowance)",
+  "started": 29,
+  "updated_at": "2026-11-28T19:02:35Z"
 }
