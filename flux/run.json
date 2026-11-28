@@ -12,11 +12,11 @@
     "claude_ceiling": 49
   },
   "outcome_branch": "claude/flux-a262f4fa",
-  "attempts": 26,
-  "started": 25,
+  "attempts": 27,
+  "started": 26,
   "archived": 20,
-  "unarchived": 5,
+  "unarchived": 6,
   "blocked": 0,
-  "updated_at": "2026-11-28T19:39:49Z",
-  "reason": "admitting 26"
+  "updated_at": "2026-11-28T19:40:07Z",
+  "reason": "admitting 27"
 }
