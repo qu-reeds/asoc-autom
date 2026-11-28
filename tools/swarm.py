@@ -445,10 +445,11 @@ def load_sources() -> dict[str, dict]:
     for path in sorted((ROOT / "sources").glob("*.md")):
         if path.name == "README.md":
             continue
-        meta, _, problems = parse_marked(read(path))
+        meta, body, problems = parse_marked(read(path))
         if meta.get("status", "") not in SOURCE_STATUSES:
             problems.append(f"status is not one of {', '.join(SOURCE_STATUSES)}")
-        sources[path.stem] = {"status": meta.get("status", ""), "cite": meta.get("cite", ""), "problems": problems}
+        sources[path.stem] = {"status": meta.get("status", ""), "cite": meta.get("cite", ""), "problems": problems,
+                              "searches": len(SEARCH_RECORD.findall(body))}
     return sources
 
 
@@ -456,10 +457,18 @@ def source_key(hold_id: str) -> str:
     return hold_id[len(SOURCE_HOLD_PREFIX):] if hold_id.startswith(SOURCE_HOLD_PREFIX) else ""
 
 
-def available_source_keys(state: dict) -> list[str]:
-    """Standalone discovery candidates, excluding already held or located sources."""
+# A recorded unsuccessful search: a bold run naming a search and its result, e.g.
+# "**Bounded search, 28 November 2026 (claude-code): not located.**" (sources/README.md).
+SEARCH_RECORD = re.compile(r"\*\*[^*\n]*\b(?:search|query)\b[^*\n]*\bnot (?:located|found)\b[^*\n]*\*\*", re.I)
+
+
+def available_source_keys(state: dict, searched: bool = False) -> list[str]:
+    """Standalone discovery candidates, excluding already held or located sources. A named source
+    whose file records an unsuccessful search is set apart (searched=True lists those instead):
+    its next step is the one the file names, not another draw (sources/README.md)."""
     return [key for key, src in state["sources"].items()
             if src["status"] == "named" and re.fullmatch(r"[a-z0-9][a-z0-9-]*", key)
+            and bool(src.get("searches")) == searched
             and not state["holds"].get(SOURCE_HOLD_PREFIX + key, {}).get("live")]
 
 
@@ -589,12 +598,21 @@ def sense(state: dict) -> list[dict]:
             add("settle", ln["id"], "read, and no open threads: mark it resting, or add the thread it still owes")
     named = available_source_keys(state)
     named_set = set(named)
+    searched = available_source_keys(state, searched=True)
     for ln in lines.values():
         for key in ln["sources"]:
             if key not in sources:
                 add("unsourced", ln["id"], f"cites sources/{key}.md, which does not exist")
             elif key in named_set:
                 add("unsourced", ln["id"], f"leans on sources/{key}.md, which nobody has yet located or read")
+            elif key in searched:
+                add("unsourced", ln["id"], f"leans on sources/{key}.md, searched for and not found: "
+                    "say in the line what rests on it alone")
+    if searched:
+        add("unsourced", f"{len(searched)} source(s)", "searched, not found: " + ", ".join(
+            f"{k} ({sources[k]['searches']}x)" for k in searched[:10]) + (" ..." if len(searched) > 10 else "")
+            + ". Not drawn: read the file's last search and take only the next step it names, under the source "
+            "hold; do not repeat a search already recorded")
     if named:
         add("unsourced", f"{len(named)} source(s)", "only named, not yet located: " + ", ".join(named[:10])
             + (" ..." if len(named) > 10 else "") + ". Claim source--<key> before standalone discovery; record where, "
