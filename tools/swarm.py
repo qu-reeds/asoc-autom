@@ -341,6 +341,9 @@ def load_holds(cross: bool = True) -> dict[str, dict]:
     return across_branches(holds) if cross else holds
 
 
+BRANCHES_READ: list[str] = []
+
+
 def across_branches(holds: dict[str, dict]) -> dict[str, dict]:
     """Read the holds on every branch origin has, not only the medium's (lines/medium-and-authority).
     A harness that confines a session to its own branch makes each branch a medium of its own, and a
@@ -350,6 +353,7 @@ def across_branches(holds: dict[str, dict]) -> dict[str, dict]:
     is held elsewhere: it counts as live here, and two sessions left on one line are a contest."""
     refs = [r for r in git("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin")[1].split()
             if r not in ("origin", "origin/HEAD")]
+    BRANCHES_READ[:] = refs
     trees: dict[str, dict[str, dict]] = {"HEAD": {k: h for k, h in holds.items() if h["session"]}}
     for r in refs:
         found: dict[str, dict] = {}
@@ -387,7 +391,11 @@ def across_branches(holds: dict[str, dict]) -> dict[str, dict]:
         for hold_id, meta in trees[r].items():
             session, until = meta.get("session", ""), unstamp(meta.get("until", ""))
             mine = holds.get(hold_id)
-            if not session or until is None or until <= t or (mine and mine["session"] == session):
+            if not session or until is None or until <= t:
+                continue
+            if mine and mine["session"] == session:  # the same hold: a renewal elsewhere counts
+                if not mine.get("released_on") and until > (unstamp(mine["until"]) or t):
+                    mine["until"], mine["live"] = meta["until"], True
                 continue
             if superseded(hold_id, r, session):
                 continue
@@ -783,6 +791,7 @@ def checkpoint(state: dict) -> list[str]:
     out = [f"medium: origin/{branch()} | live holds: {len(live)} of {limits['max_live_holds']} ({who})"]
     done = today_count(state["journal"])
     out[0] += f" | contributions today: {done} of {limits['max_per_day']}"
+    out[0] += f" | holds read on {len(BRANCHES_READ)} branch(es)"
     if limits.get("missing"):
         out.append("limits.conf does not give " + ", ".join(limits["missing"]) + " as a plain number (e.g. 'max_live_holds: 6'): "
                    + ("read as a stop until it does." if limits["unreadable"] else "the default is used."))
