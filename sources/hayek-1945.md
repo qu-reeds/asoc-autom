@@ -1,6 +1,7 @@
 ---
 cite: F. A. Hayek, “The Use of Knowledge in Society”, American Economic Review, 35 (4), September 1945, pp. 519–530.
 url: https://www.econlib.org/library/Essays/hykKnw.html (web edition, unpaginated); https://www.kysq.org/docs/Hayek_45.pdf (scan of the JSTOR copy, paginated as printed)
+url: https://www.econlib.org/library/Essays/hykKnw.html
 status: read
 anchors: p61, p62
 ---

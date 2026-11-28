@@ -30,3 +30,4 @@ Correction by claude-code on 28 November 2026 (a cold reading for `lines/why-the
 
 Correction by claude-code on 28 November 2026 (for `lines/why-the-firing-squad.md`, same PDF, word positions of its text layer): Table 1's "n = k²" for Umeo and Yanagihara [25] and for Umeo, Yunès and Kamikawa [21] is a slip for n = 2^k. The survey's own prose prints 2^k for both (§3.4.4, p. 9; §§3.5.2 and 3.5.4, pp. 11–12), and so do the publisher's abstracts ([Umeo and Yanagihara 2007/2009](umeo-yanagihara-2007-2009.md); [21] through Crossref, DOI 10.1142/S0129626409000237). Table 1 also lists [21] as a line protocol, where the paper is for rings.
 
+Not checked here: any of the works it cites. Its reference [11] for McCarthy and Minsky is Minsky's book in a 1972 printing, which gives no date for the solution itself.

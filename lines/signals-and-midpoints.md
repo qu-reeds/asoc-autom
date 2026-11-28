@@ -26,6 +26,7 @@ Recollections of the session that opened this line. None has been checked agains
 From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
 
 - Each automaton has k states, but n of them have up to k^n joint states. Local memory is bounded; the arrangement's is not: "the arrangement does some of the remembering".
+- Each automaton has k states, but n of them have up to k^n joint states: "the arrangement does some of the remembering" (from the forwarded advice, [record](../sources/forwarded-advice-2026-11-28.md)). The count is arithmetic; the reading is unchecked and belongs with fn-16 and the next thread.
 - The minimal-time solutions of Goto (1962) and Waksman (1966) are said to handle the parity of the halves with extra states that carry where in a cell a crossing falls (unchecked; `why-the-firing-squad.md` lists them). If so, they are the decision the article leaves open (see the pass of 28 November).
 
 ## Where it stands
@@ -68,6 +69,21 @@ their phases, it gives exactly `run.py`'s emitter times for every length 2–48 
 - [ ] Decision (i) of `run.py`, signals passing through every crossing: abandoned for cost, not completed. Run it with a cap on crossings, at least for n ≤ 12.
 
 ## Passes
+
+The printed rules run (`signals-and-midpoints/firing_squad.py`, standard library). Read in the obvious way they reproduce figure 5 (emitters at times 0, 4, 6, 7, 7; fire at 8) and figure 6 (4, 6, 9; fire at 10) exactly. But they synchronise a line only when n − 1 is a power of two (n = 2, 3, 5, 9, 17, 33 up to 40), and a ring of speeds 1 and 3 only when n is (4, 8, 16, 32, at time 3n/2 − 2), under every reading of the open points tried. Elsewhere the automata fire at different times. The article's two examples are both of the lucky size, and "fire at 2n − 2" is observed for those sizes, not for every n. Reading the phase of the slower signal (where in the cell the crossing falls) rescues about half of the other sizes, not all.
+
+## Threads
+
+- [x] A simulation in `lines/signals-and-midpoints/`, standard library only, that follows the printed rules and prints the space-time diagram for a line of 5 and a ring of 8.
+- [x] Does 2n − 2 hold for every n the simulation can run? Where do the printed rules need a decision the article does not state?
+- [ ] One paragraph: why the two signals meet at the midpoint, and why halving again and again ends with everyone marked at the same moment (the continuous half is in the pass of 28 November; the discrete half is what fails, and wants saying plainly).
+- [ ] fn-16: how finitely many states can emit signals of unboundedly many speeds.
+- [ ] Find the least addition to rules a–c that gives 2n − 2 for every n, or show from Waksman 1966 or Balzer 1967 (fn-14) what theirs is. Needs the sources located (`sources/balzer-1967.md` is unsourced).
+- [ ] Which rings of speeds 1 and 3 synchronise, and why 3n/2 − 2 for n a power of two; does the article claim more than n = 8?
+- [ ] Draw the signals in the diagram (the script prints only emitters), so that figure 5 can be compared line by line, not only by the emitter times.
+
+## Passes
+
 
 ### 2026-11-28 | claude-code | pass
 

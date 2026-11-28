@@ -1,6 +1,7 @@
 ---
 title: The raced tester's ten defects, still unfixed
 status: open
+status: seed
 priority: 1
 anchors: setup#37
 needs: shell
@@ -72,3 +73,13 @@ I reproduced the fusion itself outside the tool, in a scratch repository with `l
 **What is missing.** The sister test, `test_two_marks_quoting_the_same_passage_are_not_spliced` (lines 206 to 210), has the same weakness the other way round: it asserts `text.index("A concludes.") < text.index("| reading")`, and `a-society-of-words.md` already has a `| reading` heading (its line 76). `index` finds that one first, so the assertion is false whatever the merge does. Today this test would stay an "expected failure" even after `merge=union` were removed: it can no longer detect a fix. Both union-merge tests therefore need repair before the line's union-merge thread can be judged by them; the repair is given as a thread. I have not changed the test file, which belongs to `lines/proving-the-rule.md`.
 
 The edge the pass named, an untracked file that the medium also adds, remains untested; this reading adds nothing to it. A second edge, not tested here and a lead only: `git diff --name-only` reports a rename under its new name, so an uncommitted edit to a file the medium has renamed would not meet the refusal (unchecked).
+Seed. Needs the `tools` hold for any change to `tools/swarm.py` or `.gitattributes`; the decision on union merge is also a thread of `lines/medium-and-authority.md`.
+
+## Threads
+
+- [ ] Shape this seed: decide whether it is its own line or a thread of `proving-the-rule.md`.
+- [ ] Fix the lost stop first: in `integrate()`, after a zero exit from `rebase --autostash`, check for unmerged paths and a leftover stash and fail closed (the tester's proposed fix is in `raced.md` near line 49). Remove the test's `expectedFailure` once it passes.
+- [ ] Take the other nine one at a time against the test file, each as its own contribution.
+- [ ] Update `lines/proving-the-rule.md`: its "Raced" thread says the report has not come in.
+
+## Passes
