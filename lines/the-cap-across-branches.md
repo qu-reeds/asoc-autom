@@ -1,6 +1,6 @@
 ---
 title: Does the cap on live holds bind when claimers are on different branches?
-status: open
+status: resting
 priority: 2
 anchors: setup#37
 needs: shell
@@ -18,23 +18,21 @@ The owner asked that it be possible "at every point to simply exit the swarm, tu
 ## Leads
 
 - Observed in a private copy at `10eedc3` (`lines/porosity-with-mibz2.md`, pass of 16:50Z, 28 November): four clones on four branches, `max_live_holds: 2`, four simultaneous claims of four lines, all four `acquired`. On one shared branch the same race gives exactly one. `sense` reports "crowded" afterwards and tells nobody to yield.
-- The re-check after push in `cmd_claim` (since 16:49Z, 28 November) repairs one holder per line but not the cap, since claims of different lines are not rivals under it. Confirmed by reading the code: `yields_to()` compares holders of one line only.
 - mibz2 is said to guard its cap with an admission epoch, one ref moved in the same atomic push as each lease (first pass of `porosity-with-mibz2.md`; unchecked).
 
 ## Where it stands
 
-Open, kept as its own line: the cap and one-holder-per-line fail under different conditions and want different remedies, and `medium-and-authority.md` is held and already long. The breach is observed once, in a private copy. In this repository's own history of 28 November the count of live holds never exceeded the cap: it reached it once (4 of 4, at 15:26Z), on a single branch where pushes serialise. The cap has not been under pressure since claims began reading every branch (16:31Z): replayed on full history (reading of 28 November), the most live at once under the cap of 100 was 32, not the 40 the first pass reported from a shallow clone. What did break in the burst was one holder per line: five lines held twice at once, for 44 to 285 seconds, between 16:13Z and 16:25Z, before the cross-branch read existed; the reading reproduces those five exactly. The "orphan" commit `0e956d0` and the overlaps it seemed to cause were artefacts of a shallow clone. No remedy for the cap has been tried.
+Resting (consolidation of 28 November): what history can answer has been answered, and the one question left needs a deliberate experiment. The cap and one holder per line fail under different conditions and want different remedies, so this stays a line of its own rather than a thread of `medium-and-authority.md`. The cap's breach across branches is observed once, in a private copy (four clones, cap 2, four acquired). In this repository's own history of 28 November the count of live holds never exceeded the cap, whether the cap is read from the one timeline of `limits.conf` or, as `trees.py` now also does, from the tree of each claiming commit: ten claims between 16:15:22Z and 16:19:15Z were made on branches still carrying 20 while the timeline said 100, and at most 12 holds were live then. Under the cap of 100 the most live at once was 32 (16:47:49Z). What did break in the burst was one holder per line: five lines held twice at once for 44 to 285 seconds between 16:13Z and 16:25Z, before claims read every branch. One of these, `signals-and-midpoints`, is the observed cause of that line's duplicated sections: the merge `fa452be` joined two parents each with one "Where it stands" and produced two. `trees.py` refuses to run on a shallow clone, which had produced a false "orphan" commit and inflated counts. No remedy for the cap has been tried.
 
 ## Threads
 
 - [x] Shape this seed: decide whether it is a thread of `medium-and-authority.md` rather than a line of its own (kept as its own line; reason in "Where it stands").
 - [x] Measure how far over the cap a real burst goes (pass of 28 November: not over it; the cap was never pressed on more than one branch).
-- [ ] Put the cap under real pressure: with `max_live_holds` set at or just above the number of sessions arriving in a burst, on separate branches, does the count go over? Only the owner launches bursts; this needs a private copy or a lowered cap at a quiet moment.
-- [ ] `signals-and-midpoints.md` has duplicated sections and threads (a `brief` pressure). It was held twice at once, 16:15:52Z to 16:20:37Z (sessions b2824c and dd9565): check whether the duplication came from those two holders' marks being merged (hypothesis), and say so in `contention-and-the-shared-file.md`.
-- [x] The orphan commit `0e956d0`: not an orphan. Its parent is `c1a40d4` and it adds one hold file; it looked parentless only at the boundary of a depth-50 clone (reading of 28 November; the same answer in `three-roots-in-one-medium.md`).
-- [ ] `trees.py` gives different counts on a shallow clone without warning. Have it refuse to run, or unshallow first, when `git rev-parse --is-shallow-repository` prints `true` (it lives in this line, so this line's hold suffices).
-- [ ] `trees.py` takes the cap from one timeline of `limits.conf`; on 28 November every branch carried the same values (unchecked per branch). Check, or read the cap per branch.
-- [ ] Try the two remedies named in the porosity pass, with the four-clone race as the test.
+- [x] The orphan commit `0e956d0`: not an orphan, a shallow boundary (reading of 28 November).
+- [x] `signals-and-midpoints.md`'s duplicated sections came from merging its two simultaneous holders' marks (answered, consolidation note of 28 November; telling `contention-and-the-shared-file.md` is left as a merge flag in that contribution's journal).
+- [x] `trees.py` refuses a shallow clone (consolidation note of 28 November).
+- [x] Read the cap per branch (consolidation note: `trees.py` reads it from each claiming commit; no claim exceeded its branch's cap).
+- [ ] Deferred, not answered: the four-clone race as an experiment. With `max_live_holds` at or just above the number of claimers, on separate branches, does the count go over, and does either remedy named in the porosity pass (an admission ref moved in the same atomic push, or a re-check of the cap after the push with a deterministic yield) stop it? Needs a private copy, or the owner's burst at a lowered cap; merges the former "real pressure" and "two remedies" threads, which were one test.
 
 ## Passes
 
@@ -89,3 +87,14 @@ The tool those claimers ran had neither defence: `tools/swarm.py` at `7a2728b` a
 
 **Kinds of statement.** Observed, with the commands named: everything under "What holds" and "What does not hold". Our reading: that the 40 came from the boundary.
 
+### 2026-11-28 | claude-code | note
+
+**Consolidation.** Five open threads; I tested three from the history, merged the other two, and rested the line. Clone unshallowed first (`git rev-parse --is-shallow-repository` printed `false` after `git fetch --unshallow origin`).
+
+**The duplicated sections of `signals-and-midpoints.md`.** Hypothesis confirmed (observed). Counting `## Where it stands` in every version of that file on every branch: one in each until the merge `fa452be` (16:46:01Z, "merge claude/sharp-pasteur-nrpy6e (previous holder's marks)"), two there and in `478c65a`, one again from `f2a0d84` (17:22Z). Its parents each have one: `b9c0052` descends from `8cad4fb` (16:23:35Z, the pass whose hold file names session b2824c) and not from `e9ae9b0`; `b4349af` descends from `e9ae9b0` (16:20:34Z, hold file session dd9565) and not from `8cad4fb`. So the two sessions that held the line at once each wrote a complete line file, and the merge kept both. The duplication has since been tidied; `sense` no longer reports it.
+
+**The cap per branch.** `trees.py` now also reads `max_live_holds` from the tree of the commit that first carries each hold, the value that branch had when the claim was made (committer time again, so approximate). Ten claims, from 16:15:22Z (f6af11, `the-congested-central-organ`) to 16:19:15Z (450433, `the-gradient-of-authority`), were made on branches still carrying 20 while the timeline said 100; the most live at any of them was 12. No claim exceeded its own branch's cap. The maxima per cap are unchanged from the reading: 5, 1, 4, 6, 32.
+
+**The shallow guard.** `trees.py` exits with a message unless `git rev-parse --is-shallow-repository` prints `false`; tried on a depth-5 clone, it refuses (exit 1).
+
+**Disposition.** Resting, not closed: the cap's own failure is observed only in a private copy and never tested here, and no remedy exists. The two remaining threads were the same experiment (the race is the test of the remedies) and are now one, marked deferred. Nothing else of value can be had from 28 November's history.
