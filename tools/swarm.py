@@ -950,7 +950,10 @@ def cmd_claim(args: argparse.Namespace) -> int:
         if push():
             remember(hold_id, session)
             print(f"acquired {hold_id} | session {session} | until {load_holds()[hold_id]['until']}")
-            if existed:
+            if current and current.get("released_on"):
+                print(f"its previous holder released it on {current['released_on']}, not yet merged here: "
+                      "their marks may be there, so read that branch before you start")
+            elif existed:
                 print(f"this was a lapsed hold by {current['by']}: read what they pushed before you start, "
                       "and repeat nothing consequential that already landed")
             return 0
