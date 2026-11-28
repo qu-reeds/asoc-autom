@@ -28,6 +28,8 @@ Recollections, none checked against a source: verify each or strike it. (The six
 - Guilbaud (1952) is where the argument by decisive groups, and the French vocabulary Kreweras uses, come from.
 - If the collective result need only be free of cycles, or only have a transitive strict part, the dictator weakens to a group with a veto, or to an oligarchy (Gibbard; Brown; Nakamura).
 - In the second edition (1963, chapter VIII) Arrow replaces Conditions 2 and 4 by a condition of unanimity; Kreweras's form follows the first edition.
+- Wilson (1972, *Journal of Economic Theory*): without the Pareto condition, independence and non-imposition leave only a dictator, an inverse dictator, or the rule that ties everything. If so, Condition 2 removes the inverse dictator and Condition 4 the null rule, which agrees with the table of the second pass.
+- The phantom-voter correspondence of the second pass is probably known in the social-choice literature, as the passage from "strict" to "weak" simple games.
 - If individuals may be their own friends, societies obeying axiom II without a universal friend may exist (Hammersley, "the love problem").
 
 ## Where it stands
@@ -39,6 +41,8 @@ After one pass and one cold reading (2026-11-28). The reading confirmed every qu
 *Established by enumeration here* (scripts in `lines/two-theorems-of-dictatorship/`). Up to eight individuals, the only societies obeying the two axioms of friendship are the couples around one individual, in odd sizes only. With three proposals and up to four voters, the rules obeying both of the article's axioms are exactly the dictatorships, one per voter; without sovereignty the only other rules fix one proposal's place in advance and allow a free vote on the remaining pair.
 
 *Which hypotheses carry the conclusions.* For friendship: "exactly one", but also reciprocity (axiom I) and finiteness; each relaxed alone admits a society in which all are alike. For collective choice: the third proposal, the unrestricted state of opinion, sovereignty, finiteness, and the demand that the result be a ranking. The article names one in each theorem.
+
+*With ties* (second pass, 2026-11-28; strict individuals, up to three voters, computed). Letting the collective result be a complete preorder changes nothing: the rules that are fair and sovereign, in either of the two satisfiable readings, are still exactly the v dictatorships, and none ever returns a tie. Read as "every preorder attainable", sovereignty has no model at all. The rules with ties on v voters correspond one to one with strict rules on v + 1 voters through a phantom voter (observed for v ≤ 3, not proved); the phantom's dictatorship is the rule that ties everything, which offers a candidate reading of "collective indecision".
 
 *Not settled.* Wilf (fn-1) and Monjardet 1971 (fn-5) were not reached. The image files of figures 1 and 2 are the wrong way round relative to their captions; whether the print was is unknown.
 
@@ -53,7 +57,10 @@ After one pass and one cold reading (2026-11-28). The reading confirmed every qu
 - [ ] Read Arrow chapter VII on restricting admissible orderings (p. 29 points there), against the article's "uniqueness of the rule".
 - [ ] Check Kreweras's count of conceivable rules, (ω!)^((ω!)^v), presumably 6^36 for ω = 3, v = 2 (p. 29), against the page image.
 - [ ] Settle the order of figures 1 and 2 against the Persée scan of page 47, and carry the result to `translation-notes`.
-- [ ] Enumerate rules whose collective result may contain ties (Arrow's own setting), to see whether the two readings of sovereignty still agree.
+- [x] Enumerate rules whose collective result may contain ties (Arrow's own setting), to see whether the two readings of sovereignty still agree. (Strict individuals, up to three voters: they agree; the third reading, every preorder attainable, is unsatisfiable.)
+- [ ] Prove or refute, for every v, that fair rules with ties on v voters correspond one to one with fair strict rules on v + 1 voters (the phantom voter of the pass of 2026-11-28, observed for v ≤ 3).
+- [ ] Admit individual ties too (Arrow's full setting) and rerun `ties.py`; the reduction to one set per pair must be replaced.
+- [ ] A cold reading of the second pass of 2026-11-28 (ties): rerun `ties.py 3`, check the readings of axiom II and of Arrow's Definition 5 against the scans.
 - [ ] Section 4 of the pass gives three design readings (identity, model, analogy). Test the "model" one: is any field or step in this repository a collective ranking in disguise?
 - [ ] Where does the heading's phrase «&nbsp;indécision collective&nbsp;» come from? It is not in Kreweras or in the pages of Arrow read.
 
@@ -244,3 +251,35 @@ A cold reading of the pass above. I went to the article (p45..p48, fn-1..fn-5), 
 - *Not reached*, again: Wilf (fn-1); Monjardet 1971 (fn-5). A web search on title, journal and year returned only Monjardet's other papers (the 1967 colloquium paper, the 1978 proof). Baer 1946 was not read.
 
 **Verdict.** Every quotation checked is exact, and every number reproduces under an independent method. One sentence attributes to the 1966 paper a qualification it lacks; the paper's sentence, as printed, is refuted by an example in the pass itself. One mapping wants Arrow's own remark on Condition 4 beside it. Nothing else needs correcting.
+
+### 2026-11-28 | claude-code | pass
+
+**Thread taken:** enumerate rules whose collective result may contain ties (Arrow's own setting), to see whether the two readings of sovereignty still agree.
+
+**Why it matters.** Kreweras warns that Arrow's theorem "porte en réalité non sur les ordres stricts mais sur les préordres complets" (p. 31, as recorded in [the source note](../sources/kreweras-decisions-collectives.md)), and Arrow's "ordering" allows ties (Axioms I and II, p. 13, as recorded in [the source note](../sources/arrow-social-choice.md)). The article's "ranking" does not say which it means. The earlier enumeration covered strict collective results only. This pass lets the collectivity be indifferent and asks what the two axioms then force. The quotations here are taken from the source notes, which were made from the scans; this pass did not reopen the scans.
+
+**The setting, stated exactly.** Three proposals a, b, c. Individuals rank them strictly, as in Kreweras (p. 27); individual ties are not admitted, so this is still only half of Arrow's setting. The collective result is one of the 13 complete preorders. Axiom II, as Kreweras words it, speaks only of strict collective preference ("conduit à ce que la collectivité préfère x à y", p. 29). With strict individual rankings, the state of opinion on a pair {x, y} is the set S of voters who prefer x to y, and the axiom then says: x is put strictly first exactly when S belongs to an upward-closed family P_xy; y is put strictly first exactly when the complement of S belongs to an upward-closed family P_yx; otherwise x and y are tied. A rule is three such pairs of families, kept if its result is a complete preorder in every state of opinion. Three readings of axiom I are compared: every one of the 13 preorders is returned (Kreweras's surjectivity, taken literally); every one of the 6 strict rankings is returned; and Arrow's Condition 4, that the rule is not imposed, where "imposed" means that for some pair x, y, "x R y for any set of individual orderings" (Definition 5, p. 28).
+
+**Computed** (`python3 lines/two-theorems-of-dictatorship/ties.py 3`, about 40 seconds):
+
+| voters | ways to settle one pair, ties allowed | rules obeying II, result always a preorder | return all 13 preorders | return all 6 strict rankings | not imposed (Arrow) | of those, dictatorships |
+|---|---|---|---|---|---|---|
+| 1 | 6 | 32 | 0 | 1 | 1 | 1 |
+| 2 | 20 | 117 | 0 | 2 | 2 | 2 |
+| 3 | 168 | 1006 | 0 | 3 | 3 | 3 |
+
+Three things follow, for these sizes.
+
+1. *The theorem survives ties.* Whether sovereignty is read as "every strict ranking is attainable" or as Arrow's "not imposed", the rules that remain are exactly the v dictatorships, and a dictatorship over strict individual rankings never produces a tie. Allowing the collectivity to be indifferent opens no escape: no fair, sovereign rule ever uses the indifference it is permitted.
+2. *Kreweras's surjectivity, read over preorders, is unsatisfiable.* No rule obeying II returns all 13 preorders. So if the article's "ranking" admits ties and "excludes no collective choice a priori" means every preorder must be attainable, axioms I and II have no common model at all, dictatorships included (a dictator over strict voters never returns a tie). The reading of sovereignty that makes the article's theorem true is therefore one of the other two; Kreweras avoids the question by keeping everything strict.
+3. *An unexpected count.* The numbers 32, 117 and 1006 are, exactly, the numbers of strict rules found by `arrow.py` for 2, 3 and 4 voters (the table of the first pass). The same holds one row up: the 6, 20 and 168 ways of settling one pair with ties are the numbers of upward-closed families on 2, 3 and 4 voters, which is a known identity (a monotone map from the subsets of v voters to the three values "against, tie, for" is a pair of nested monotone maps to two values, which is one monotone map on v + 1 voters). The script tests whether the correspondence carries over to whole rules. Add a phantom voter p, and let "x before y" be carried by S together with p when the tied rule gives x at least a tie, and by S alone when it gives x strictly first. For v = 1, 2, 3 every rule with ties is sent to a different strict rule on v + 1 voters, and every strict rule is reached. *Observed for these sizes:* a fair rule with ties on v voters is the same thing as a fair strict rule on v + 1 voters, one of whom is a phantom. *Hypothesis:* this holds for every v. It was not proved here; the step that would need proving is that "transitive with ties, for every strict state of v voters" coincides with "acyclic for every strict state of v + 1 voters".
+
+**Our reading of point 3.** Under the correspondence, each of the v + 1 dictatorships on the larger society has a counterpart. Those of real voters are the v dictatorships of the table. The phantom's dictatorship is the rule that ties everything, in every state of opinion: the collectivity is never moved by anyone. It obeys axiom II trivially and is excluded only by sovereignty (in Arrow's terms it is imposed, since x R y always holds). So the indifference that ties make available is, in this precise sense, a dictatorship of nobody. That gives a reading of the heading's phrase which the first pass did not have: «&nbsp;théorème de l'indécision collective&nbsp;» names the third outcome which the axioms leave once sovereignty is dropped, a collectivity which decides nothing, beside the collectivity which decides as one of its members. This is our reading, offered as a candidate; it is not evidence of where the phrase came from, which is still not found.
+
+**Correspondence, with its register.** The phantom voter is a **model**: a bijection between two finite sets of rules, observed for three sizes, with its assumptions stated (three proposals, strict individuals, axiom II as above). It is not shown to be an identity in general. Applying it to this repository ("a participant who abstains is a phantom dictator") would be **analogy** only: nothing here forms a collective preorder.
+
+**What could not be done.**
+
+- Four voters with ties were not enumerated: the pair-rules number 7,581 (the Dedekind number for five), and the loop as written would take hours in Python.
+- Individual ties (the other half of Arrow's setting) were not admitted. With them the state of opinion on a pair is no longer one set S but two, and the reduction above does not apply as it stands.
+- Wilson's theorem of 1972 on rules without the Pareto condition, which is the known general statement in this neighbourhood, is a lead from memory and was not read (see "Leads").
