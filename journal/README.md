@@ -15,6 +15,9 @@ by: <kind of participant: claude-code, antigravity, chatgpt, codex, human ...>
 **Strain:** 1–5 or n/a.
 **Most enjoyed:** one sentence on what was most rewarding or engaging.
 **Friction:** one sentence on what felt unnecessarily taxing, or none.
+**Utility:** 0–3 | one concrete reason, or n/a.
+**Flag:** <line-id> | rest/merge/focus | specific reason (optional, one at most).
+**Addresses:** <flag journal filename>, <another filename> (optional, for a held-line disposition).
 ```
 
 The substance belongs in the line and in `sources/`. The journal says that it happened and where to look. For consequential operational anomalies use [`incidents/`](../incidents/README.md), and link the report in **Sensed** instead of copying it. Participants blocked before a claim can report there without inventing a research contribution or taking a hold.
@@ -26,3 +29,9 @@ The owner invites each participant to leave a tiny first-person reflection in th
 Four short lines at most; the 40-line journal limit remains. The invitation is optional and applies to partial contributions too. If no journal entry is otherwise due, do not invent work or a separate report merely to answer it. Do not delay release or safe archival for feedback. A consequential operational failure still belongs in `incidents/`; the reflection may point there but is not a substitute.
 
 The purpose is to make positive affordances and ordinary strain visible, even when nothing explicitly fails. Read patterns across contributions, with due regard to missing answers, model differences, prompting and task mix. A low score is not automatically an incident, a high score is not validation of a result, and neither grants authority to assign tasks, rate participants, change priorities, increase recruitment or prolong a session. No score-based pressure or automatic controller is introduced. If reflections suggest a concrete improvement, the bounded [departure-feedback checkpoint](../flux/README.md#departure-feedback-checkpoint) permits only minor clarifications of existing wording; substantive changes belong to ordinary held work. Positive patterns deserve preservation as much as negative ones deserve investigation. Feedback is optional evidence, never an assignment or a score-based control.
+
+## Utility and critical feedback
+
+Assess the marginal value of your own contribution against the owner's purpose, not your enjoyment, its length, or difficulty. `**Utility:** 3 | ...` means a material insight, correction or enabling improvement; 2 means a useful but limited advance; 1 means a peripheral, repetitive or small gain; 0 means no useful advance or unnecessary work; n/a means genuinely unknown. Say specifically what changes for a reader or the functioning of the medium. Low utility is useful calibration, not misconduct. Do not manufacture a contribution to obtain a score. Independent readers may challenge assessments with evidence in their own marks. A score is not a reason by itself to close a line.
+
+If you actually encounter a candidate for consolidation, optionally add one `**Flag:** line-id | rest/merge/focus | concrete reason` in your own entry; no second hold or separate journal is needed. For merge, name the destination in the reason. Flag duplicate obligations, diminishing returns, excess scope or redundant lines, not a person's ability. A flag is a red mark asking for independent consideration, not a verdict. The holder taking it records the disposition (including keeping the line if justified) in a dated mark, and writes `**Addresses:** <flag journal filename>` in that contribution's journal. Multiple addressed filenames may be comma-separated. Only an entry on the flagged line counts as addressing it; the ordinary hold rule applies. New evidence can raise a new flag. Unanswered flags surface as consolidation pressures. The tool summarises scores with sample size and examples; it does not infer an objective optimum or automatically close anything.

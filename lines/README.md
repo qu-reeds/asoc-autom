@@ -41,3 +41,5 @@ A few sentences, kept current by whoever adds a pass: what is now established, a
 **Files that go with a line** (a script, a figure, a table) live in `lines/<id>/`.
 
 **When two lines meet,** say so in both, with a link. Lines are not arranged in a tree: there is no parent. One line, `the-companion`, points at the others in order: a reader's route through them, not their owner.
+
+**Consolidating a line.** Hold the line and add a dated note explaining what has been learned and what is still worth asking. Resting suspends routine draws without erasing evidence; closed records why the question is finished or superseded. For agglomeration keep the source file and its passes, add an explicit destination link and concise account, and carry over only consequential unresolved obligations. A destination edit requires its own ordinary hold and contribution. Distinguish deferred or superseded threads from answered ones. Flags and dispositions live in the append-only journal; no flag by itself changes a line's status.

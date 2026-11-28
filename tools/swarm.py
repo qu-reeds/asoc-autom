@@ -305,7 +305,9 @@ def load_lines(known_anchors: set[str]) -> dict[str, dict]:
             "needs_owner": meta.get("needs_owner", "").strip(),
             "anchors": anchors,
             "passes": passes,
-            "threads": len(re.findall(r"^\s*[-*] \[ \]", body, re.M)),
+            "threads": len(re.findall(r"^\s*[-*] \[ \]", 
+                                      re.split(r"^## ", body.split("## Threads", 1)[-1], maxsplit=1, flags=re.M)[0]
+                                      if "## Threads" in body else "", re.M)),
             "sources": sorted(set(re.findall(r"sources/([\w.-]+?)\.md", body))),
             "problems": problems,
         }
@@ -483,6 +485,58 @@ def located_on_branch(key: str) -> str:
     return ""
 
 
+def journal_field(body: str, key: str) -> str:
+    """Read one unambiguous, single-line assessment field; never infer a missing value."""
+    found = re.findall(r"^\*\*" + re.escape(key) + r":\*\*[ \t]*(.+)$", body, re.M)
+    return found[0].strip() if len(found) == 1 else ""
+
+
+def utility_feedback(state: dict) -> tuple[dict, dict]:
+    """Self-assessments are evidence, not quality grades. Explicit flags carry work."""
+    lines = state["lines"]
+    scores: dict[str, list[dict]] = {}
+    flags: dict[str, list[dict]] = {}
+    addressed = {(e["line"], name) for e in state["journal"]
+                 for name in e.get("addresses", [])}
+    for e in state["journal"]:
+        target = e["line"]
+        if target in lines and e.get("utility") is not None:
+            scores.setdefault(target, []).append(e)
+        flag = e.get("flag")
+        if not flag:
+            continue
+        target, action, reason = flag
+        if target in lines and lines[target]["status"] != "closed" and (target, e["name"]) not in addressed:
+            flags.setdefault(target, []).append({"name": e["name"], "action": action, "reason": reason})
+    return scores, flags
+
+
+def growth_state(state: dict) -> tuple[int, int, bool]:
+    """Measure outstanding active obligations, not cumulative historical text."""
+    active = [ln for ln in state["lines"].values() if ln["status"] == "open"]
+    threads = sum(ln["threads"] for ln in active)
+    target = max(1, state["limits"].get("max_open_threads", 120))
+    return threads, target, threads > target or len(active) > state["limits"]["max_open"]
+
+
+def utility_overview(state: dict) -> list[str]:
+    scores, flags = utility_feedback(state)
+    reports = [e for group in scores.values() for e in group]
+    threads, target, over = growth_state(state)
+    out = [f"Outstanding open threads: {threads} (pressure target {target}); "
+           + ("consolidation pressure is elevated." if over else "growth and consolidation can coexist."),
+           "Utility (self-assessed marginal contribution, not a grade): "
+           + (", ".join(f"{i}: {sum(e['utility'] == i for e in reports)}" for i in range(4))
+              if reports else "no reports yet")
+           + f"; {len(reports)} reports across {len(scores)} lines; {len(flags)} lines with unresolved flags."]
+    for label, group in (("Higher reported utility", [e for e in reports if e["utility"] == 3]),
+                         ("Lower reported utility", [e for e in reports if e["utility"] <= 1])):
+        for e in sorted(group, key=lambda x: x["name"], reverse=True)[:2]:
+            out.append(f"{label}: {e['line']} ({e['utility']}/3) — {e['utility_reason'][:110]} "
+                       f"[journal/{e['name']}]")
+    return out
+
+
 def load_journal() -> list[dict]:
     entries = []
     for path in sorted((ROOT / "journal").glob("*.md")):
@@ -491,7 +545,15 @@ def load_journal() -> list[dict]:
         text = read(path)
         meta, body, problems = parse_marked(text)
         first = next((ln.strip() for ln in body.splitlines() if ln.strip()), "")
+        rating = re.fullmatch(r"([0-3])\s*\|\s*(\S.*)", journal_field(body, "Utility"))
+        flag = re.fullmatch(r"([a-z0-9][a-z0-9-]*)\s*\|\s*(rest|merge|focus)\s*\|\s*(\S.*)",
+                            journal_field(body, "Flag"))
+        addresses = [x.strip() for x in journal_field(body, "Addresses").split(",")
+                     if re.fullmatch(r"[a-zA-Z0-9_.-]+\.md", x.strip())]
         entries.append({
+            "utility": int(rating[1]) if rating else None,
+            "utility_reason": rating[2] if rating else "",
+            "flag": flag.groups() if flag else None, "addresses": addresses,
             "name": path.name, "date": path.name[:10], "by": meta.get("by", "unknown"),
             "line": meta.get("line", ""), "first": first[:110], "length": len(text.splitlines()),
             "problems": problems,
@@ -587,6 +649,11 @@ def sense(state: dict) -> list[dict]:
     def add(kind: str, subject: str, why: str, take: bool = False, priority: int = 3) -> None:
         out.append({"kind": kind, "subject": subject, "why": why, "take": take, "priority": priority})
 
+    scores, flags = utility_feedback(state)
+    threads, target, over = growth_state(state)
+    if over:
+        add("sprawl", "active obligations", f"{threads} open threads (target {target}); "
+            "reduce or consolidate obligations before expanding the frontier. No automatic deletion.")
     # Observations are evidence, not tasks. Group by class so repeated failures are visible.
     incidents: dict[str, list[dict]] = {}
     for incident in state.get("incidents", []):
@@ -622,7 +689,19 @@ def sense(state: dict) -> list[dict]:
     if len(live) > state["limits"]["max_live_holds"] > 0:
         add("crowded", "holds/", f"{len(live)} live holds, and limits.conf allows {state['limits']['max_live_holds']}")
     for ln in lines.values():
-        if ln["id"] in live or ln["needs_owner"] or ln["status"] in ("closed", "seed"):
+        if ln["id"] in live or ln["needs_owner"] or ln["status"] == "closed":
+            continue
+        marked = flags.get(ln["id"], [])
+        burden = ln["status"] == "open" and (ln["threads"] >= max(1, state["limits"].get("threads_per_line", 8))
+                                             or (over and ln["threads"] >= 3))
+        if marked or burden:
+            why = f"{ln['threads']} open thread(s); assess significance, consolidate or rest where justified"
+            if marked:
+                why += "; " + "; ".join(f"{x['action']}: {x['reason'][:100]} (journal/{x['name']})"
+                                         for x in marked[:2])
+            add("consolidate", ln["id"], why + ". Keep evidence; answer flags explicitly.", take=True,
+                priority=ln["priority"])
+        if ln["status"] != "open":
             continue
         kinds = [k for _, _, k in ln["passes"]]
         at = len(kinds) - 1 - kinds[::-1].index("pass") if "pass" in kinds else -1
@@ -639,7 +718,8 @@ def sense(state: dict) -> list[dict]:
             what = "no pass yet" if not ln["passes"] else f"{ln['threads']} open thread(s)"
             add("open", ln["id"], f"{what}: {ln['title']}", take=True, priority=ln["priority"])
         elif ln["status"] == "open":
-            add("settle", ln["id"], "read, and no open threads: mark it resting, or add the thread it still owes")
+            add("settle", ln["id"], "read, and no open threads: mark it resting if sufficient", take=True,
+                priority=ln["priority"])
     named = available_source_keys(state)
     named_set = set(named)
     searched = available_source_keys(state, searched=True)
@@ -666,9 +746,9 @@ def sense(state: dict) -> list[dict]:
     if unmined:
         add("unmined", f"{len(unmined)} place(s)", "no line is anchored at: " + ", ".join(unmined[:18])
             + (" ..." if len(unmined) > 18 else "") + " (see `anchors`): attach them to a line or open one")
-    ready = [p for p in out if p["kind"] in ("open", "reading")]
+    ready = {p["subject"] for p in out if p["take"]}
     seeds = [ln["id"] for ln in lines.values() if ln["status"] == "seed" and not ln["needs_owner"]]
-    if len(ready) < state["limits"]["min_open"] and seeds:
+    if not over and len(ready) < state["limits"]["min_open"] and seeds:
         add("thin", "the queue", f"only {len(ready)} takeable item(s): shape a seed into an open line "
             f"(e.g. {', '.join(seeds[:4])})")
     opened = [ln["id"] for ln in lines.values() if ln["status"] == "open" and not ln["needs_owner"]]
@@ -694,10 +774,15 @@ def sense(state: dict) -> list[dict]:
             add("illegible", f"journal/{entry['name']}", problem)
         if entry["length"] > 40:
             add("illegible", f"journal/{entry['name']}", f"{entry['length']} lines: a journal entry is 40 at most")
+    for p in out:
+        reports = scores.get(p["subject"], [])
+        if p["take"] and reports:
+            p["why"] += f" | reported utility: {len(reports)} assessment(s), range " + (
+                f"{min(e['utility'] for e in reports)}–{max(e['utility'] for e in reports)}/3")
     return out
 
 
-RANK = ["owner", "incident", "stranded", "resume", "reading", "open", "settle", "unsourced", "crowded", "thin", "unmined", "illegible"]
+RANK = ["owner", "incident", "stranded", "resume", "sprawl", "consolidate", "settle", "reading", "open", "unsourced", "crowded", "thin", "unmined", "illegible"]
 
 
 def ranked(pressures: list[dict]) -> list[dict]:
@@ -715,12 +800,18 @@ def suggest(state: dict, pressures: list[dict], can: set[str] | None) -> str:
         return can is None or needs <= can
 
     takeable = [p for p in pressures if p["take"] and able(p)]
-    if not takeable or random.random() < 0.2:
+    _, _, over = growth_state(state)
+    urgent = [p for p in takeable if p["kind"] in ("stranded", "resume")]
+    reducing = [p for p in takeable if p["kind"] in ("consolidate", "settle")]
+    if not urgent and reducing and (not over and random.random() < 0.33 or over and random.random() < 0.65):
+        pick = random.choice(reducing)
+        return f"{pick['subject']} ({pick['kind']}): {pick['why']}"
+    if not takeable or (not urgent and not over and random.random() < 0.2):
         # Scatter explorers over actual candidates, not the same first few examples.
         live = {key for key, hold in state["holds"].items() if hold["live"]}
         limits = state["limits"]
         exploration = []
-        if sum(ln["status"] == "open" for ln in lines.values()) < limits["max_open"]:
+        if not over and sum(ln["status"] == "open" for ln in lines.values()) < limits["max_open"]:
             exploration += [f"shape seed {ln['id']} (claim it before editing)"
                             for ln in lines.values() if ln["status"] == "seed"
                             and not ln["needs_owner"] and ln["id"] not in live
@@ -729,20 +820,22 @@ def suggest(state: dict, pressures: list[dict], can: set[str] | None) -> str:
             exploration += [f"locate source {key} (claim {SOURCE_HOLD_PREFIX}{key} before searching)"
                             for key in available_source_keys(state)]
         touched = {a for ln in lines.values() if ln["status"] != "closed" for a in ln["anchors"]}
-        exploration += [f"read unmined anchor {a} and test a connection or question"
-                        for a in state["article_anchors"] + list(state["prompt_anchors"])
-                        if a not in touched]
+        if not over:
+            exploration += [f"read unmined anchor {a} and test a connection or question"
+                            for a in state["article_anchors"] + list(state["prompt_anchors"])
+                            if a not in touched]
         if exploration:
             return "explore: " + random.choice(exploration) + "; refresh and choose again if already done"
         if not takeable:
-            return ("no eligible hold: follow a finding between plateaus, test a new consequence "
-                    "or question, then rest only if nothing useful remains within this bounded session")
+            return ("no eligible hold: consider a useful consolidation flag or rest; do not invent work"
+                    if over else "no eligible hold: follow a worthwhile finding or question, or rest")
     stranded = [p for p in takeable if p["kind"] in ("stranded", "resume")]
     if stranded:
         pick = random.choice(stranded)
     else:
         best = min(p["priority"] for p in takeable)
-        pick = random.choice([p for p in takeable if p["priority"] == best])
+        candidates = {p["subject"]: p for p in reversed(takeable) if p["priority"] == best}
+        pick = random.choice(list(candidates.values()))
     return f"{pick['subject']} ({pick['kind']}): {pick['why']}"
 
 
@@ -1001,6 +1094,7 @@ def cmd_brief(args: argparse.Namespace) -> int:
         print("\nNeeds the owner (only the owner can decide these; do not work around them):")
         for p in owner:
             print(f"  {p['subject']}: {p['why']}")
+    print("\nSignificance and growth:\n  " + "\n  ".join(utility_overview(state)))
     print("\nPressures (what the state asks for, most pressing first):")
     shown = [p for p in pressures if p["kind"] != "owner"]
     for kind in RANK[1:]:
@@ -1305,6 +1399,7 @@ def render_status(state: dict) -> str:
             + f". Places in the texts with a line: {len(by_anchor) - len(unmined)} of {len(by_anchor)}.", ""]
     owner = [p for p in pressures if p["kind"] == "owner"]
     out += ["## Needs the owner", ""] + ([f"- **{p['subject']}**: {p['why']}" for p in owner] or ["Nothing."]) + [""]
+    out += ["## Significance and growth", ""] + utility_overview(state) + [""]
     out += ["## Pressures", ""]
     rest = [p for p in pressures if p["kind"] != "owner"]
     out += [f"- `{p['kind']}` **{p['subject']}**: {p['why']}" for p in rest] or ["None sensed."]
