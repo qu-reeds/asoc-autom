@@ -550,7 +550,13 @@ def branch() -> str:
 
 
 def fetch() -> bool:
-    rc, _, _ = git("fetch", "--quiet", "origin", branch())
+    """True when origin was reached. A branch origin does not have yet counts as reached: a stale
+    tracking ref for it (a harness can leave one in a fresh clone) is dropped, and the next push creates it."""
+    b = branch()
+    rc, _, err = git("fetch", "--quiet", "origin", b)
+    if rc != 0 and "couldn't find remote ref" in err.lower():
+        git("update-ref", "-d", f"refs/remotes/origin/{b}")
+        return True
     return rc == 0
 
 
