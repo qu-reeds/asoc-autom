@@ -23,10 +23,8 @@ drawn from the theorem for such a swarm, its hypotheses have to be set beside th
 
 Recollections of the session that opened this line. None has been checked against a source: verify each or strike it.
 
-- When messages can be lost, two parties cannot agree to act at the same moment (the "coordinated attack" or "two generals" problem; Halpern and Moses on common knowledge).
 - Identical processors in a symmetric network cannot break the symmetry by deterministic means (Angluin, 1980): the single initiator is doing real work.
 - Agreement is impossible in an asynchronous system if even one process may fail (Fischer, Lynch and Paterson, 1985).
-- There is a literature on the firing squad with faulty members (Burns and Lynch; Coan, Dolev, Dwork and Stockmeyer).
 
 From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
 
@@ -34,14 +32,20 @@ From a second model's advice on the setup prompt, forwarded by the owner ([recor
 
 ## Where it stands
 
-Nothing yet.
+One pass, not yet read cold. The article's hypotheses are gathered with their places (nine; the one the article never states is that every automaton steps at every unit, all at once). Its formal definition (p56) admits disconnected networks, which the result cannot cover: a gap in the statement. Checked at source: Halpern and Moses prove that with unbounded delay nothing becomes common knowledge that was not so already, that simultaneous action needs common knowledge, and (footnote 4) that a global clock is "essentially all" that escapes this. Reported but not opened: Nakamura's asynchronous automata simulate synchronous ones, so a clockless network can fire at the same simulated step but not the same instant. The fault-tolerant "distributed firing squad" (from 1985) keeps rounds and simultaneity but drops sparse networks, finite states and the single initiator, so it is a different problem under the same name. Our reading: the clock is not a centre of decision but is a centre of time, and simultaneity is exactly what depends on it; "hidden centre" is an analogy that breaks at information.
 
 ## Threads
 
-- [ ] List the hypotheses of the acentric firing squad exactly as the article states or implies them, with the place.
-- [ ] For each, the known result when it is dropped, with a source.
-- [ ] Is the shared clock a hidden centre? Argue both sides.
-- [ ] What a swarm without a clock should want in place of simultaneity.
+- [x] List the hypotheses of the acentric firing squad exactly as the article states or implies them, with the place.
+- [ ] Hypotheses dropped, still to do: identical automata (2, beyond fn-13), local reading (3), bounded degree (4), fixed network (8, the article's own question at p55 III), stable sleep (9). Done in the pass of 2026-11-28: the clock, failures, the initiator.
+- [ ] Reopen the 1972 chapter, §2.3 (pp. 228–230): does the self-synchronised network tolerate arbitrary delays, as Nakamura's does, or does every automaton still step at every tick? This decides whether the chapter already did without the clock or only without its external source.
+- [ ] Open Nakamura 1974 (or the 1981 JCSS paper) and check Fatès's account; open Golze (Fatès's ref. 50) for the claim that the firing squad "would not be solvable" without global synchronisation, and say in which model.
+- [ ] Is there a firing squad for a sparse network of finite automata in which some automata may stop (crash), in the article's own terms? Not found in this pass.
+- [ ] Open Schmid and Worsch (2004) and find Jiang's ring result: does a second initiator break the ring solution of p54?
+- [ ] Fischer, Lynch and Paterson (1985) remains a lead: state it from the paper and say whether it bears on the firing squad at all (it concerns agreement, not simultaneity).
+- [x] Is the shared clock a hidden centre? Argue both sides.
+- [ ] What a swarm without a clock should want in place of simultaneity: test the hypothesis that agreement on order (a common history of commits) is the swarm's substitute, against `checkpoint-not-inbox`.
+- [ ] Observed: the definition of p56 says "an arbitrary network" after allowing disconnected ones. The original agrees ("connexe ou non", then "en un réseau quelconque"). Does the 1972 definition (p. 225) say "connected"? Possibly a note for `translation-notes` or for the article's own slips.
 
 ## Passes
 
