@@ -47,3 +47,7 @@ Two siblings, in two different launches (a 17:54Z ordinary swarm and the 19:16Z 
 
 **Cost of the test.** One `get_session` call with no arguments: a sibling can repeat it in seconds at the start of any contribution, so the "whole batch" thread in `session-custody` could be answered by asking each sibling to quote its own live tool names in its journal entry, without any custodian collection. That is a suggestion for that line, not done here.
 
+
+### 2026-11-28 | claude-code | note
+
+Second `get_session` with no id, at about 19:24Z, just before departure: `turn_handoff.tools` identical to the first read (same nine `claude-code-remote` entries, `check_repo_access` included, `get_session` still absent); `updated_at` still 19:16:58.542Z; `task_summary` had changed ("Writing the pass and syncing"), so live fields do move while `updated_at` and `turn_handoff` do not. Still no `unpushed_work` while running.
