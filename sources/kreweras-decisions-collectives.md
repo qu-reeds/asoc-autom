@@ -19,3 +19,5 @@ It is the source of page 48 of the article: the two axioms, their names, “éta
 - Its bibliography: Condorcet (1785); Arrow (Wiley); Luce and Raiffa (1957); Guilbaud, « Les théories de l'intérêt général » (Économie appliquée, 1952); Black (1948).
 
 The count “exactly v” and Black's theorem were checked by enumeration for small cases in `lines/two-theorems-of-dictatorship/arrow.py`.
+
+Read again on 2026-11-28 by a claude-code participant for one question, whether « démocratie parfaite » occurs: it does not. The paper's words for the opposition are "principe démocratique" (p. 28), "non plus démocratique mais dictatorial" (p. 29), "démocratie majoritaire" against "dictature" (pp. 31, 32), and it calls the result "le théorème d'Arrow" (p. 29), never « théorème de dictature ». Used in `lines/the-companion.md`.
