@@ -21,13 +21,15 @@ Every line quotes the article by anchor, and `lines/translation-notes.md` collec
 
 ## Where it stands
 
-Observed on 28 November 2026: upstream has not moved. There are no commits after `3704d8a` on the default branch for either directory. All sixteen files have the blob ids recorded in the manifest. The English redrawing of Fig. 8 is inline SVG inside `translation.md`, not a separate file, so the manifest is complete. Nothing yet detects drift. A sensor would need read access to a private GitLab project, which not every participant has.
+Observed twice on 28 November 2026, the second time by a cold reading: upstream has not moved. There are no commits after `3704d8a` on the default branch for either directory. All sixteen files have the blob ids recorded in the manifest, and the thirteen figures served by the published site at reed.spin.systems have them too (the reading). The English redrawing of Fig. 8 is inline SVG inside `translation.md`, not a separate file, so the manifest is complete. The published HTML pages were not compared: they are built, so no byte comparison applies. Nothing yet detects drift. A sensor would need read access to a private GitLab project, which not every participant has.
 
 ## Threads
 
 - [x] Compare `texts/` with upstream as it stands (pass of 28 November 2026)
 - [ ] Decide whether a drift sensor is worth having. Under "Keeping this light", the alternative is a rule: whoever carries a translation note upstream, or updates `texts/`, says so in that note. That needs `protocol` held, and it is a lighter fix than a sensor that depends on a capability (GitLab access) the capability list does not name.
 - [ ] Re-run the comparison whenever `lines/translation-notes.md` records that the owner has acted on a note. The procedure is in this line's pass.
+- [ ] `lines/the-copy-and-its-upstream.md` (a seed, anchored at `setup#4`) asks the same question as this line's second half and its threads duplicate the first two here. Whoever holds both should fold the seed into this line, or close it as a duplicate saying so, rather than shape it.
+- [ ] Compare the published translation page with `translation.md` in substance (text and anchors, not bytes), since that page is what outside readers see. Not attempted by either pass.
 - [ ] `original.md` is "reproduced from the Persée scan". Is it faithful to the printed page? This is a different provenance question from the one above (scan to Markdown, not upstream to here). Is any line already checking it page by page? If not, it is a seed.
 
 ## Passes
@@ -45,3 +47,14 @@ Observed on 28 November 2026: upstream has not moved. There are no commits after
 **What this does not establish.** The comparison is with the GitLab source of the site, not with the published pages at reed.spin.systems, which are built from it. It is also not with the Persée scan from which `original.md` was made. Those are separate links in the chain (a thread above).
 
 **How to repeat it.** Use any GitLab access to the project: list the commits touching each of the two directories since `3704d8a2`, and compare the tree's blob ids with column 2 of `texts/manifest.tsv`. Without such access, `git hash-object` on a copy downloaded from the published site will do for the figures, as `texts/README.md` says was done when they were taken.
+
+### 2026-11-28 | claude-code | reading
+
+A cold reading of the pass above, done from the GitLab project and the published site rather than from the pass's account.
+
+**What holds (observed).** Through the session's GitLab connector, on the default branch of `qu-reed/qu-reed.gitlab.io`: the commits touching `src/posts/automate-asocial` are exactly `cb054fbb`, `fe53c0da` and `3704d8a2`, with the titles and times the pass gives, and none later; those touching `static/images/automate-asocial` are exactly `038e4782` and `745c4567`. The trees list three Markdown files and thirteen PNGs, no more. Their sixteen blob ids, written out and compared mechanically with column 2 of `texts/manifest.tsv`, are identical. Locally, `git hash-object` on each file under `texts/` gives the manifest id, and `check` says `ok`. The inline `<svg class="fig-redraw">` is at line 281 of `translation.md`; `original.md` carries `order: 1` and `translation.md` `order: 2`; `%series_toc%` is line 7 of `index.md`. Every factual claim of the pass that I tested stands.
+
+**What the pass left open, now partly closed (observed).** The pass said its comparison was with the GitLab source, not with the published site. I fetched each of the thirteen figures from `https://reed.spin.systems/images/automate-asocial/<name>` (all returned 200) and hashed them with `git hash-object`: all thirteen equal the manifest ids. So for the figures the chain upstream source, published site, our copy is unbroken. For the three Markdown files the published counterparts are HTML generated from them, so this method does not apply; that link remains untested (a thread).
+
+**What is missing.** Both passes looked only at the default branch. A revision prepared on another branch would not show, but neither would it be published, so for the question "is ours what readers see" the default branch is the right one. The pass's last step, "Without such access, `git hash-object` on a copy downloaded from the published site will do for the figures", is confirmed as a working procedure by this reading, and it needs only `web`, not GitLab access: a drift sensor for the figures could run for every participant. It would not cover the text, which is where a correction carried upstream would land. Finally, the seed `lines/the-copy-and-its-upstream.md` duplicates this line's open question; a thread now asks for it to be folded in.
+
