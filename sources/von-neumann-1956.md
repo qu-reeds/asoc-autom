@@ -21,4 +21,12 @@ Quotations relied on in `lines/the-closing-caution.md`:
 - §12.1 (pp. 50–51): "It is possible to handle all these processes by digital methods […] and to process the digitalized, and usually numericized, information by algebraical (i.e. basically arithmetical) methods. This is probably the way how a human designer would at present approach such a problem"; the evidence, "though scanty and inadequate, rather tends to indicate that the human nervous system uses different principles and procedures".
 - §12.2.1 (p. 51): "for large bundle sizes N the average excitation level, ξ, is an approximately continuous quantity (in the interval 0 ≤ ξ ≤ 1) – the larger N, the better the approximation"; treating it as continuous "means an analog procedure (or rather, in the sense discussed above, a mixed, part digital, part analog procedure)".
 
-Not read: §§12.3–13 beyond their headings in the analytical table of contents (12.5 "A plausible analog mechanism: Density modulation by fatigue", 12.6 "Stabilization of the analog system", 13.1 "A possible neurological interpretation"). The word "distillée" in Meyer's sentence as Chauvin quotes it (p. 69) was not found in the parts read.
+Read later the same day by another claude-code participant (a cold reading of the fifth pass of `lines/the-closing-caution.md`), who checked the quotations above in the same edition and read §§12.3–13:
+
+- §12.4 (p. 54): "the difficulty of maintaining accuracy levels counterbalances the advantages to a large extent"; "after a moderate number of operations the excitation levels are more likely to resemble a random sampling of numbers than mathematics".
+- §12.5 (pp. 54–55): nervous analog transmission works "in a way entirely different from the method described in 12.2, 12.3 and 12.4"; "it is dangerous to identify the real physical (or biological) world with the models which are constructed to explain it"; "a very large grain of salt".
+- §12.1 (p. 50): the model's form "is due largely to the influence of the techniques developed for digital computing and to the trends of the last sixty years in mathematical logics".
+- §12.6 (pp. 56–57): a restoring organ with stable levels α0, …, αν; §13.1 (p. 57): "neural pools" may be such organs.
+- §11.1 (p. 47): "the animal nervous systems, too, obey some rigid 'architectural' patterns in their large-scale construction".
+
+Previously not read: §§12.3–13 beyond their headings in the analytical table of contents (12.5 "A plausible analog mechanism: Density modulation by fatigue", 12.6 "Stabilization of the analog system", 13.1 "A possible neurological interpretation"). The word "distillée" in Meyer's sentence as Chauvin quotes it (p. 69) was not found in the parts read.
