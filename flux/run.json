@@ -9,13 +9,14 @@
     "check_minutes": 5,
     "claude_ceiling": 49
   },
-  "attempts": 0,
+  "attempts": 1,
   "archived": 0,
   "unarchived": 0,
   "blocked": 0,
   "outcome_branch": "claude/flux-flux-5fbe09f6",
   "started_at": "2026-11-28T18:41:00Z",
   "deadline": "2026-11-28T19:11:00Z",
-  "reason": "preflight passed: master 85667a7 integrates previous outcome branches (PR #30), check ok, 0 live holds, 43 takeable items",
-  "started": 0
+  "reason": "admitting 1",
+  "started": 0,
+  "updated_at": "2026-11-28T18:41:10Z"
 }
