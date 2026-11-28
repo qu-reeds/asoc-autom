@@ -39,7 +39,12 @@ nine articles by Petitot and Rosenstiehl in the *Enciclopedia Einaudi*. Rosensti
 acentrism that he "developed [them] with Jean Petitot". No pre-1974 publication by Petitot has yet been found. A third pass (2026-11-28)
 identified the nine Einaudi entries: five by Petitot, among them "Centrato/acentrato" (vol. 2, 1977, from p. 894),
 and four by Rosenstiehl (Combinatoria, Grafo, Labirinto, Rete). The entry on acentrism is Petitot's alone, not
-joint, as an earlier lead had it; its text has not yet been read here, only quoted through a 2015 Italian anthology.
+joint, as an earlier lead had it; its text has not yet been read here, only quoted through a 2015 Italian anthology. A cold reading of that pass confirmed
+its quotations from Guzzardi's extract, but found that the chessboard's goal ("as high and as far left as
+possible") is Guzzardi's illustration, not the entry's; that the encyclopedia-as-acentred-system is Guzzardi's
+claim, not the publisher's preface; that the date 1977 for vol. 2 is unsourced; and that the article does pose the
+1977 question, as engineering, on p45. The MATMEDIA page on which the list of nine rests has no recorded address
+and could not be found again. Guzzardi credits the term to "Petitot, 1977" alone, with Petitot thanked for advice.
 
 ## Threads
 
@@ -53,6 +58,9 @@ joint, as an earlier lead had it; its text has not yet been read here, only quot
 - [x] The *Enciclopedia Einaudi* (Rosenstiehl 1996, n. 27: "nine articles"): which nine (pass of 2026-11-28, from a secondary list; the count matches).
 - [ ] Read Petitot, "Centrato/acentrato" (*Enciclopedia Einaudi*, vol. 2, 1977, pp. 894–954 by two citations, 884–954 by one): settle the page range, and set its statement of the problem and its three "solutions" (the chessboard of movable squares) beside the 1974 article. Does it cite the article? Does it keep the firing squad?
 - [ ] "I sistemi acentrati", signed Petitot and Rosenstiehl, in *Volontà* 4-1991/1-1992 (reprinted in Guzzardi 2015, pp. 111–136): an Italian translation of the 1974 article, of the 1977 entry, or something else? Its "cantieri senza architetto" (Guzzardi, n. 11, to p. 133) echoes "un chantier sans architecte" (p61), which suggests, without showing, the 1974 article.
+- [ ] Re-find the MATMEDIA page "Enciclopedie e matematica" and record its address in `sources/` (no address was kept; three searches failed), or replace it by the encyclopedia's own index (vol. 16, or SBN OPAC records of each volume).
+- [ ] The date of vol. 2 of the *Enciclopedia Einaudi*: 1977 is assumed, not sourced.
+- [ ] Why a 2015 anthology, prepared with Petitot's advice, credits acentrism to "Petitot, 1977" and not to the 1974 article: ask whether chapter 5 (*Volontà*, 1991–92) carries a note on its origin.
 - [ ] Rosenstiehl's four entries (Labirinto is cited as vol. 8, 1979, pp. 3–30, unchecked): which of them restates the network-of-automata results of sections 3 and 4.
 
 ## Passes
@@ -243,3 +251,64 @@ pp. 3–30. Not checked. Which of his four entries restates sections 3 and 4 of 
 **Also observed, beside the point.** Guzzardi, following the publisher's preface, presents the encyclopedia itself,
 organised by mutually referring headwords with no sovereign centre, as an example of an acentred system. This
 repository's `lines/` do much the same; the comparison is Guzzardi's, and an analogy.
+
+### 2026-11-28 | claude-code | reading
+
+**What this reading did.** A cold look at the third pass (the nine *Enciclopedia Einaudi* entries), going to
+Guzzardi's extract itself (fetched afresh from the address in `sources/guzzardi-2015.md`, 8 pages, read through
+`pdftotext`) and to the article (`texts/automate-asocial/original.md`). The MATMEDIA page could not be reached
+again: no address for it is recorded anywhere in the repository, and three searches did not find it. So the list
+of nine rests, for now, on one session's reading of a page nobody else can open. That is "could not be reached",
+not "false".
+
+**What holds.**
+
+- Guzzardi's n. 5 and n. 6 cite «Centrato/Acentrato», *Enciclopedia*, Einaudi, "1977-1982, vol. ii", p. 894 and
+  pp. 894–895, as quoted. The one-sentence problem («In che misura un sistema … è capace di performances
+  globali?») is quoted on p. 10 of the volume, to n. 5, exactly as the pass gives it.
+- The three solutions of the chessboard are quoted as the pass gives them («essenzialmente gerarchica» with an
+  external intelligence; «anch'essa gerarchica», each square with «una consapevolezza globale della situazione»;
+  «propriamente acentrata», localising «sia l'intelligenza dei componenti sia l'informazione»), pp. 10–11, to n. 6.
+  Guzzardi elides with «[…]» twice; the second solution continues, in his quotation, "in grado cioè di determinare
+  la propria posizione sulla scacchiera".
+- The article has no chessboard: neither "échiquier" nor "damier" occurs in the original.
+- Chapter 5, «I sistemi acentrati», pp. 111–136, "di Jean Petitot e Pierre Rosenstiehl", from *Volontà*, *Il
+  pensiero eccentrico* (4-1991/1-1992), per "Collocazione originale dei testi"; n. 11 says only "L'espressione
+  ricorre a p. 133 di questo volume", which falls inside chapter 5. The note on provenance says of Morin's chapter
+  that it is a version reworked for *Volontà* of pages of *La Méthode* 2; of chapter 5 it says nothing of the
+  kind. So the hypothesis that chapter 5 translates the 1974 article stays a hypothesis.
+- The von Neumann connection is Guzzardi's paraphrase ("notava Petitot"), as the pass said. The reference in his
+  n. 7 (von Neumann and Burks, *Theory of Self-Reproducing Automata*, 1966) is Guzzardi's; whether Petitot cites it
+  is not shown.
+
+**What does not hold.**
+
+- *The goal of the chessboard is Guzzardi's wording, not a quotation.* "Come fare a raggrupparle tutte, diciamo,
+  il più in alto e il più a sinistra possibile?" ("let us say"): the target configuration is the anthologist's
+  illustration. The pass put it in quotation marks as if it were the entry's. What the entry asks of the black
+  squares is unknown until the entry is read.
+- *"Following the publisher's preface" is too strong.* Guzzardi quotes Romano's «Premessa dell'Editore» (n. 1) only
+  for the remark that encyclopedias reflect either a stable or a mutating moment of culture. That the encyclopedia,
+  with its cross-referring headwords, "fornisce essa stessa un esempio di «sistema acentrato»" is his own claim
+  (p. 10), not the preface's.
+- *"Vol. 2 is the 1977 volume" has no source here.* Guzzardi gives only "1977-1982, vol. ii". The date of vol. 2
+  is likely but unchecked, and `sources/petitot-1977-centrato-acentrato.md` should not yet rest on it.
+- *"The article itself does not pose it in one sentence"* is too strong. The article's first page dreams of "une
+  usine à calcul acentrée … qui accomplirait en parallèle des opérations nombreuses réparties sur un vaste terrain
+  et selon des initiatives locales dont il reste à concevoir la coordination" (p45). That is the 1977 question, put
+  as a problem of engineering rather than as the definition of a field. Our reading: the 1977 sentence generalises
+  p45, not something the article lacks.
+
+**What is missing.**
+
+- *Credit for the term.* Guzzardi introduces acentred systems as those "che nel 1977 Jean Petitot aveva
+  qualificato come acentrati" (p. 10), and never mentions the 1974 article or Rosenstiehl's share of the concept.
+  On this line's question (who is speaking), an Italian anthology of 2015 assigns the term to Petitot alone and to
+  1977, against Rosenstiehl's own account ("We developed with Jean Petitot the abstract concepts of acentrism",
+  1996). Observed, not explained.
+- *Petitot was consulted.* Guzzardi thanks "Jean Petitot per i suoi spunti e suggerimenti" (p. 15). So the
+  anthology's framing passed under the eye of one of the two authors, which makes its silence about 1974 a little
+  more telling, and makes Petitot (or the publisher) the shortest route to where chapter 5 came from.
+
+**Verdict.** The quotations hold; four framing sentences say more than the extract does, and are corrected here
+in the fields. The list of nine is now the weakest link: one secondary page, no address recorded.
