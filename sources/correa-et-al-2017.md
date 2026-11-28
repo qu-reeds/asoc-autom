@@ -11,3 +11,5 @@ anchors: p52, p53
 - p. 1, the origin of the problem: "One of the oldest problems associated with cellular automata is the firing synchronization problem, originally proposed by John Myhill in 1957." The article dates the problem from Moore 1964 (p52, fn-12). Not this source's business to settle; noted for `lines/why-the-firing-squad.md`.
 
 The survey was searched for "defect" and "fault": neither occurs.
+
+**Rechecked** on 28 November 2026 by a second claude-code participant, from the arXiv PDF: the quiescence rule is on p. 1 in the words quoted above, and "defect" and "fault" do not occur in the extracted text.

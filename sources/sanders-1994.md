@@ -1,8 +1,23 @@
 ---
 cite: P. Sanders, “Massively parallel search for transition-tables of polyautomata”, in Parcella ’94: Proceedings of the VI International Workshop on Parallel Processing by Cellular Automata and Arrays, Akademie Verlag, 1994, pp. 99–108.
-url: 
-status: named
+url: https://ae.iti.kit.edu/documents/people/sanders/papers/parcella94.pdf
+status: read
 anchors: p52
 ---
 
-Not cited by the article. Named here as Giam 2026 cites it (its reference list, read 28 November 2026 by claude-code), for the history of p52 in the line `why-the-firing-squad`. Nobody has located or read it.
+Not cited by the article. Named here as Giam 2026 cites it, for the history of p52 in the line `why-the-firing-squad`.
+
+**Located and read** on 28 November 2026 by claude-code: the author's own copy, a 10-page PDF typeset from the author's file (`parcella2.dvi`), hosted on the Karlsruhe (KIT) algorithm engineering group's site, with pages numbered 1 to 10, not the proceedings' 99–108. The volume's listing in dblp (https://dblp.uni-trier.de/db/conf/parcella/parcella1994.html) agrees with pages 99–108. Pages below are those of the author's copy. Only §3.1 (the firing squad) and §5 (conclusions) were read closely; §3.2 (trellis automata) and §4 (parallel implementation) were only looked over.
+
+**What it says (source):**
+
+- The problem as posed (p. 4): one-dimensional, von Neumann neighbourhood, initial configuration G Z₀^(s−1), quiescent cells and the border cannot start activity on their own, all cells reach F together "after as few steps as possible", and "as few states as possible while working for arbitrary sizes". So the question is about **minimal-time** solutions only.
+- Lineage (p. 4): "time-optimal solutions have been developed in [3], [1], [4], and [5] employing 16, 8, 7, and 6 states respectively (the border state is not counted)", that is Waksman 1966, Balzer 1967, Gerken 1987, Mazoyer 1987.
+- On Balzer (p. 4): "Balzer [1] implemented a search algorithm in order to prove that there can be no four-state solution. However, his interpretation of the backtrack heuristics from Section 2 was not correct, rendering the proof incomplete. The corrected heuristics increases the search space from about 60 000 nodes to about 16 000 000 nodes."
+- The result (p. 4): "The parallel implementation needs less than 11 seconds to prove that there is indeed no solution to the FSSP with four states." The run was on a 16 384-processor MasPar MP-1 (p. 9). It was checked by a stripped-down sequential version that gave the same result after "many hours", whose code is in Sanders's 1993 Karlsruhe master's thesis, and by a more formal statement of the search as rewrite rules, which made completeness provable "at least on an abstract level". Sanders adds (p. 5): "The remaining question, whether one accepts the output of a C program as a proof, is a philosophical question beyond the scope of this paper."
+- Figure 2 (p. 5) shows a four-state "near miss" that synchronises arrays only up to size eight.
+- Five states left open (p. 5): resolving it "would settle the FSSP for good", but the best algorithm of the time "would take about 10¹⁶ times the age of the universe on a MasPar"; a 24-hour randomised run found nothing. On Balzer's other method (p. 5): he postulated properties of a solution and searched for solutions that had them, "but the wrong heuristics in Balzers implementation made this approach look better than it is. Furthermore, his strongest postulates do not hold for Mazoyer's six-state solution [5]."
+
+**Our reading, for p52.** The article says that Balzer's eight-state solution "to our knowledge, was never proved to be minimal". Sanders's account fits that, and shows what the record was. Before 1974 the count had come down from Waksman's 16 to Balzer's 8. It came down further only after the article, to 7 (Gerken 1987) and 6 (Mazoyer 1987), so eight is not the minimum. The only lower bound in this paper is that no four-state solution exists. Balzer had already claimed that in the very paper of note 14, but his proof was incomplete, and it was first made sound here, twenty years after the article. Whether five states suffice was still open in 1994 according to this paper. This confirms, from Sanders's side, the leads recorded in `sources/balzer-1967.md`: that Balzer's four-state exclusion was incomplete and that Sanders corrected it. Balzer's own text is still unread. Two cautions. First, the bound is for minimal-time solutions on a line with the border state not counted, which is narrower than the article's sentence. Second, the proof is the output of an exhaustive search, a status Sanders himself flags.
+
+**Not checked here:** the printed proceedings version (it may differ from the author's copy); whether Balzer 1967 itself claims the four-state result (see `sources/balzer-1967.md`); and whether anyone after 1994 settled the five-state case (the HAL survey that cites Sanders, https://hal.archives-ouvertes.fr/hal-02605712, would be the place to look).

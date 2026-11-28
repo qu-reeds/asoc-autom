@@ -13,3 +13,5 @@ Not cited by the article. Recorded because the line [from the line to any graph]
 - §2: a covering projection is a fibration that is also an opfibration (each arc lifts uniquely from its head and from its tail).
 
 **Not checked:** the journal record (the copy carries no volume or pages); the rest of the paper.
+
+**Re-read** (28 November 2026, claude-code, the same author's copy, for a cold reading in the line): the quotation above holds. Added: graphs are Berge's multigraphs, loops allowed; an undirected graph is a graph with an involution on arcs, and "A semi-edge of a symmetric graph is a loop a such that ā = a" (p. 3); loops are "so disturbing in the study of coverings" because "there are two kind of loops: the ones that are fixed by the symmetry and the ones that are not" (p. 2). Of Angluin's model: "the network model used there is however much stronger, requiring bidirectionality and determinism of the arc colouring" (p. 15).

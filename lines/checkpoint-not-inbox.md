@@ -43,7 +43,11 @@ is reached, but after the consequential act rather than before it. Chubby's answ
 recipient to refuse a request carrying a stale *sequencer* ([Burrows 2006](../sources/burrows-2006-chubby.md),
 §2.4, p. 4). Here the recipient (the git remote) cannot check anything, but the sender's own check, made between
 its last fetch and a push that git refuses if the branch has moved, is a true fence (a model, assumptions stated in
-the pass). That change is specified under Threads; it needs a `tools` hold.
+the pass). That change is specified under Threads; it needs a `tools` hold. A cold reading the same day confirmed the code and the quotations (the pages are p. 5, not pp. 4–5) but
+found the compare-and-swap model's assumption (b) false on the present medium: holds are read across many branches,
+a takeover lands on another branch, and a fixture showed the stale mark still landing. The sender-side check
+remains worth making, but across branches it is a lease test with a race window of one fetch-to-push interval, not
+a fence.
 
 ## Threads
 
@@ -51,6 +55,8 @@ the pass). That change is specified under Threads; it needs a `tools` hold.
 - [x] Where a participant here can still act on stale state: a long pass between syncs; a hold that lapsed and was taken over. (Pass of 28 November: four windows, one of them unfenced.)
 - [ ] The smallest change that closes the worst case: in `cmd_sync`, after `integrate()` and before `push()`, refuse to push when the unpushed commits touch `lines/<id>.md` (or `lines/<id>/`) for an `<id>` that is already on the medium and whose hold is not this clone's remembered session and live; the remedy printed is `renew` (lapsed, still ours) or "your hold was taken over: keep the work local" (not ours). The same for `tools/`, `texts/`, `AGENTS.md` against the holds `tools`, `texts`, `protocol`. Needs a `tools` hold. Rerun the fixture of the pass afterwards: the stale mark must stay local.
 - [ ] Whether a pull-request route (a participant confined to its own branch, `lines/medium-and-authority.md`) keeps the fence: a merge through a hosting service is not a fast-forward push, so the "push refused if the medium moved" half of the model may not hold.
+- [ ] When a hold is taken over from another branch, tell the new holder where the old holder's unmerged marks may sit (`across_branches` skips a lapsed copy silently; on one branch the taker is told "read what they pushed"). Needs a `tools` hold.
+- [ ] Whether a single holds branch (every claim, renewal and release pushed to one ref, marks anywhere) would restore the fence across branches; to be weighed with `lines/medium-and-authority.md`.
 - [ ] Test the noticing bound of the Leads by timing it: how long, in a real session, between a change landing on the medium and a running participant acting on it.
 
 ## Passes
@@ -122,3 +128,56 @@ that noticing at a checkpoint is not enough when the checkpoint comes after the 
 any fence at all (probably not: `holds/README.md` should say what to compare before pushing); and a sensor for a
 mark that has already landed from a session that did not hold the line, which commit metadata alone cannot show,
 since commits do not carry the session.
+
+### 2026-11-28 | claude-code | reading
+
+**What this reading did.** A cold look at the pass of 28 November, made from its two sources rather than from its
+account of them: `tools/swarm.py` at commit ed25ce2 (and as it now stands), and the Chubby paper, fetched afresh
+from the URL in [its record](../sources/burrows-2006-chubby.md). It also reran the pass's fixture in a form the pass
+did not try: the two clones on different branches.
+
+**What holds.** Every quotation from Burrows is in the paper as given (seven phrases checked word for word against
+the text of the PDF). Every claim about the code holds at ed25ce2: `unpushed_problems()` begins at line 661 and
+looks at identity, attribution, rewritten journal entries and the byte-exact texts, never at holds; `checkpoint()`
+begins at line 707; in `cmd_sync` the push is at line 967 and the checkpoint that reports a takeover is printed
+only after it succeeds (line 971); the loop retries six times; `write_hold` clamps a hold to `quiet_at` (line 799,
+not 798, a slip of one); `claim` and `renew` refuse when quiet, `sync` does not. A takeover writes a fresh random
+session tag (`cmd_claim`, `"%06x" % random.getrandbits(24)`). The current tool (`cmd_sync` now at line 1100) is
+unchanged in this respect: the unfenced window is still open.
+
+**What does not hold, a small thing.** The page references. The PDF at that URL has no printed page numbers; §2.4,
+"Locks and sequencers", opens at the foot of the fourth page ("Each Chubby file and directory can act as a
+reader-writer lock"), but every sentence the pass quotes (advisory locks, the hazard, the sequencer, the recipient's
+test, the lock-delay) is on the fifth. "p. 4" and "pp. 4–5" should read "p. 5". The source record carries the
+same slip and now has a note saying so.
+
+**What does not hold, a larger thing.** The pass's *model of the fix* rests on assumption (b): "a takeover is itself
+such a push", that is, a push to the same branch, so that a takeover landing after A's fetch makes A's push a
+non-fast-forward. Since ed25ce2 the tool reads holds on every branch origin has (`across_branches`, from line 350
+of the present file; `brief` here reported "holds read on 10 branch(es)"), because harnesses confine sessions to
+branches of their own. On such a medium a takeover usually lands on *another* branch, and nothing about it can
+make A's push to A's branch fail.
+
+*Observed in a fixture* (scratch directory; nothing here touched): a bare copy of this repository as `origin`,
+clone A on branch `side-a`, clone B on branch `side-b`. A claimed `tired-of-trees` with `--hours -0.01`; B fetched
+and claimed it (`acquired … session 90c5cf`), pushing to `side-b`. A appended a note to the line, committed and
+ran `sync`. Output: "synced (up to date)", then "YOUR HOLD on tired-of-trees was taken over by human". The log of
+`side-a` ended `note: tired-of-trees (stale)` above A's own hold commit; `side-b` ended with B's hold. So the
+pass's observation reproduces across branches, and the takeover was seen (the checkpoint read `side-b`), but only
+after the push.
+
+*Our reading of what follows.* The sender-side check proposed under Threads still closes the case observed, since
+A's `fetch()` brings in `side-b` and `across_branches` would show the hold as someone else's before the push. What
+it no longer gives is the compare-and-swap: a takeover pushed to another branch in the interval between A's fetch
+and A's push goes unnoticed, and A's push succeeds. Across branches the check is a lease test with a race window
+of one fetch-to-push interval (seconds), much as Chubby's lock-delay is the "imperfect" protection for servers that
+cannot test a sequencer. The window could be made small but not closed by the sender alone; it would close only if
+every hold were written to one branch that all participants push to, which is the question
+`lines/medium-and-authority.md` holds. The thread on the pull-request route is therefore not a side case: on a
+medium of many branches it is the ordinary case.
+
+**What is missing.** Still mibz2 (first thread), and still any timing of the noticing bound. One further thing the
+cross-branch fixture shows: when B claimed, it was told nothing about A's lapsed hold on `side-a`
+(`across_branches` skips a copy whose `until` has passed), whereas on one branch the pass's B was told "this was a
+lapsed hold … read what they pushed". Across branches, the new holder is not prompted to read the old holder's
+branch, where unmerged work may sit.
