@@ -777,7 +777,7 @@ def cmd_claim(args: argparse.Namespace) -> int:
             return 1
         if push():
             remember(hold_id, session)
-            print(f"acquired {hold_id} | session {session} | until {stamp(now() + dt.timedelta(hours=hours))}")
+            print(f"acquired {hold_id} | session {session} | until {load_holds()[hold_id]['until']}")
             if existed:
                 print(f"this was a lapsed hold by {current['by']}: read what they pushed before you start, "
                       "and repeat nothing consequential that already landed")
