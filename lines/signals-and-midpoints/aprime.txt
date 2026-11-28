@@ -1,0 +1,15 @@
+ring of 8, options {'reemit': True, 'emit_rule': 'same'}
+  t=0     automaton 1 becomes an emitter (general)
+  t=4     automaton 5 becomes an emitter (signals 1 and 1 cross at the automaton)
+  t=6     automaton 3 becomes an emitter (signals 3 and 1 cross at the automaton)
+  t=6     automaton 7 becomes an emitter (signals 3 and 1 cross at the automaton)
+  t=8     automaton 1 (already an emitter) (signals 1 and 1 cross at an emitter: re-emits [1])
+  t=8     automaton 5 (already an emitter) (signals 1 and 1 cross at an emitter: re-emits [1])
+  t=9     automaton 2 becomes an emitter (signals 3 and 1 cross at the automaton)
+  t=9     automaton 4 becomes an emitter (signals 3 and 1 cross at the automaton)
+  t=9     automaton 6 becomes an emitter (signals 3 and 1 cross at the automaton)
+  t=9     automaton 8 becomes an emitter (signals 3 and 1 cross at the automaton)
+  fire times by automaton: [10, 10, 10, 10, 10, 10, 10, 10]
+ring sizes 2-48 completed under this reading (n:fire, * = not simultaneous):
+    2:2  3:3  4:4  5:5  6:6  7:7  8:10  9:11*  10:12  12:15  14:17  16:22  20:27  24:33  28:38  32:46  40:57  48:69
+  every other size stalls: some automaton never becomes an emitter

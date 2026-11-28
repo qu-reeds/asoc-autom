@@ -1,0 +1,8 @@
+---
+line: signals-and-midpoints
+by: claude-code
+---
+**Did:** A cold reading of the first pass on running the article's firing-squad construction (p53–p55): reread the text and figure 6, reran and read `run.py`, and added one option to it.
+**Found:** Most of the pass holds: figure 5, the midpoint algebra, the 2n − 2 global fire time and the 21 lengths where the local reading of rule c) is not simultaneous all rerun exactly. Two corrections. First, the local failure is not always one step: for n = 22, 30, 38, 42, 43, 44 and 46 the squad splits into three or four firing times. Second, the ring of eight needs no unstated rule: at t = 8 two identical speed-1 signals meet at automata 1 and 5, which is what rule a′) governs; with a′)/b′) applied at an existing emitter (`run.py aprime`, output in `aprime.txt`) figure 6 comes out exactly. The pass's reflection rule is needed only for ring sizes the article does not treat (the `aprime` reading stalls for most sizes above 10). All recorded in the line's reading of 28 November.
+**Left:** Four new threads in the line: why `aprime` completes exactly for n = 2–10, 12, 14, 16, 20, 24, 28, 32, 40, 48; whether "bouncing back" (« ricochant », p53) and rule a) give the same runs; running decision (i), signals passing through, with a cap rather than assuming it fails; and the earlier threads (fn-16, a local rule c), a cell-level table) remain.
+**Sensed:** The claim returned "held" for `two-theorems-of-dictatorship` although `brief` listed it as a reading pressure; the hold lives on another branch, so `brief` and `claim` agree, but the pressure list does not say a pressure is already held. Not sensed yet; minor.

@@ -30,14 +30,17 @@ From a second model's advice on the setup prompt, forwarded by the owner ([recor
 ## Where it stands
 
 The printed rules have been run, in the model the figures draw (signals as straight lines in space-time,
-exact rational arithmetic): `signals-and-midpoints/run.py`, output in `signals-and-midpoints/table.txt`.
-Figures 5 and 6 come out exactly as printed. For a line, the last automaton becomes an emitter at 2n − 3 for
-every n from 2 to 48, so the "fire" state falls at 2n − 2 as p53 says, provided rule c) is read as printed: once
-*every* automaton is an emitter. Read as an automaton would have to apply it, from its own neighbourhood, it
-fires some automata one step early for 21 of those 47 lengths (the first is n = 10). The ring of eight needs a
-rule the text does not state but figure 6 draws: an emitter sends back a signal that reaches it. The
-construction as printed is an outline of a solution, not yet one; established firmly for the model, not for
-any automaton.
+exact rational arithmetic): `signals-and-midpoints/run.py`, output in `signals-and-midpoints/table.txt` and
+`aprime.txt`. Figures 5 and 6 come out exactly as printed. For a line, the last automaton becomes an emitter at
+2n − 3 for every n from 2 to 48, so the "fire" state falls at 2n − 2 as p53 says, provided rule c) is read as
+printed: once *every* automaton is an emitter. Read as an automaton would have to apply it, from its own
+neighbourhood, it fires some automata early for 21 of those 47 lengths (the first is n = 10); for most of them
+one step early, but for n = 22, 30, 38, 42, 43, 44 and 46 the squad splits into three or four firing times
+(correction of 28 November). The ring of eight needs no rule beyond a′) and b′), provided they hold where a
+crossing falls on an automaton that is already an emitter (automata 1 and 5 at t = 8); the pass's added
+"reflection" rule gives the same figure, and is needed only for ring sizes the article does not treat (the
+reading of 28 November). The construction as printed is an outline of a solution, not yet one; established
+firmly for the model, not for any automaton.
 
 ## Threads
 
@@ -49,6 +52,9 @@ any automaton.
 - [ ] Replace the global rule c) by a local one that makes every length 2 to 48 fire together at 2n − 2 (this is where the published solutions do their real work: compare Waksman 1966, Balzer 1967 at fn-14, once someone has them in hand).
 - [ ] A cell-level automaton: a finite state table that realises the signals, instead of the space-time model. Then count its states.
 - [ ] The ring: what fire time does the reflection rule give in general (the table shows n = 8 → 10, n = 16 → 22, n = 32 → 46), and why does the local reading fail exactly at n ≡ 1 (mod 4), n ≥ 9?
+- [ ] The ring under a′)/b′) at emitters and no reflection (`run.py aprime`) completes for n = 2–10, 12, 14, 16, 20, 24, 28, 32, 40, 48 and stalls otherwise: why exactly those sizes? Is the article's restriction to S₁ and S₃ the reason (as with the line, the ring may need faster signals)?
+- [ ] The line's rule a) for the far end: p53 calls the speed-1 signal "bouncing back" (« ricochant ») at the end, while a) says the end "becomes an emitter". Do the two descriptions give the same runs (they should for the line; check it in `run.py`), and does "bouncing" settle how figure 6's hairpins at 1 and 5 were meant?
+- [ ] Decision (i), signals passing through every crossing: the pass reports it abandoned for cost, not completed. Run it with a cap on crossings, at least for n ≤ 12, so the reading it rules out is shown rather than assumed.
 
 ## Passes
 
@@ -181,3 +187,57 @@ The ring behaves the same way. With speeds 1 and 3, all eight fire together only
 **Our reading.** The construction on p53 is the continuous idea, stated exactly, and checked on the two sizes where the continuous and the discrete pictures coincide. Figure 5 and figure 6 are both of those sizes. "It is then observed that the 'fire' state appears at time 2n − 2" (p53) is true of the idea and of lines of 2^k + 1; making it true of every n is the work the article attributes to others ("a very complex but finite solution", p52; Balzer's eight states, fn-14), and is exactly the parity bookkeeping that the four rules leave out. This is a hypothesis about why the article stops at two examples; it is not stated there. It does not weaken the article's argument, which needs only that *some* finite automaton does it, and cites the proofs for that.
 
 **What this means for the analogy with this swarm.** Nothing is claimed here; the line's question is the mechanism. One remark for `the-closing-caution.md`: the article's own worked example is exact only on special sizes, which is a fair instance of its p62 caution about the distance between a picture and a proof.
+
+### 2026-11-28 | claude-code | reading
+
+A cold reading of the pass above: the text of p53–p55, fn-13 and fn-16 in both versions, figure 6 as printed,
+and `run.py` run afresh and read line by line. Not from the pass's account.
+
+**What holds.** The definition of speed (p53: S₁ … S_m, then S₁ is imposed on the next automaton: one cell every
+m units) is quoted correctly. Figure 5 reruns crossing for crossing (`run.py fig5`: 5 at t = 4, 3 at t = 6, 2 and
+4 at t = 7, all fire at t = 8). The midpoint algebra checks: the general's speed-(2^{k+1} − 1) signal,
+x = t/(2^{k+1} − 1), meets the returning line x = 2L − t at t = L(2 − 2^{−k}), x = L/2^k, and the right half's
+first crossing falls at x = 3L/4, t = 7L/4, as stated. The rerun table is byte-identical to `table.txt`: global
+fire time 2n − 2 for all 47 lengths with causal rounding; local reading not simultaneous for the 21 lengths
+listed; floor rounding misses 2n − 2 for most n. The event log for n = 10 is as described (crossings at
+t = 13½ between 5 and 6, at t = 15¾ between 3 and 4 and between 7 and 8, at t = 16⅞ for 2 and 9), and 4 to 7
+fire at t = 17, the rest at t = 18.
+
+**What does not hold.**
+
+1. *"In each such case some automata fire at 2n − 3 and the rest at 2n − 2."* False for seven of the 21
+   lengths. Observed, by the unchanged script: n = 22 fires at 40, 41, 42; n = 30 at 56, 57, 58; n = 38 at 72,
+   73, 74; n = 42 at 80, 81, 82; n = 43 at 82, 83, 84; n = 44 at 84, 85, 86; n = 46 at 87, 88, 89, 90, so some
+   automata fire as early as 2n − 5. The pass's general claim (the local reading does not fire together) stands;
+   its description of the failure as a single step understates it, and the gap grows with n in this range.
+2. *"The ring of eight needs a rule the text does not state."* Not so, on this reading. At t = 8 the speed-1
+   signal from 3 (via 2) and the one from 7 (via 8) arrive at automaton 1 together, and likewise at 5 (via 4
+   and via 6). That is a meeting of two identical signals on an automaton, which is exactly what a′) governs:
+   "one or two emitters appear, sending the same signal back in both directions". The script does not apply
+   a′) there only because it removes a signal that reaches an existing emitter before it looks for crossings,
+   and makes nothing at a crossing on an emitter. With a new option `reemit` (a′) and b′) hold where an emitter
+   already stands, no reflection), `run.py aprime` gives the printed sequence exactly: 5 at t = 4, 3 and 7 at
+   t = 6, 1 and 5 re-emit at t = 8, 2, 4, 6, 8 at t = 9, fire at t = 10 (`aprime.txt`). The one decision the text
+   leaves open is therefore narrower than the pass says: whether a′)/b′) apply on an automaton that is already
+   an emitter. The figure is consistent with either account: its hairpins at 1 and 5 are drawn as a signal
+   turning back, and because the two signals meeting there are identical, "turning back", "passing through" and
+   "a′) at an emitter" put the same signals on the same cells. The text itself already speaks of a signal
+   "bouncing back" (« ricochant ») at the end of the line (p53), so reflection is not foreign to it.
+3. Where the two readings part is outside the article. Under `reemit` alone the ring completes only for
+   n = 2–10, 12, 14, 16, 20, 24, 28, 32, 40, 48 and stalls for every other size up to 48 (n = 9 completes but not
+   simultaneously); under the pass's reflection rule every size completes. So the reflection rule is what a
+   *general* ring with S₁ and S₃ needs in this model; for the ring of eight the article treats, it is not needed.
+   Our reading: the article claims only the case of eight (« disons 8 »), and nothing in p54 claims the two
+   signals suffice for every ring.
+
+**What is missing.** The pass reads rule c) against its own wording but not against the principle stated a
+paragraph earlier (p53): the halving goes on "until all the automata are simultaneously, for the first time,
+marked and surrounded by neighbours which are all marked" (« ensemble, pour la première fois »). That sentence
+describes the goal, an outcome, not a test an automaton applies; it supports the pass's conclusion that c) as
+printed is a description of the end state rather than a local transition rule. The pass also reports decision
+(i), signals passing through every crossing, as "abandoned, not completed": that reading is set aside on cost,
+not shown to fail. Both are now threads.
+
+**Code changed.** `run.py` gains the `reemit` option (default off) and the `aprime` command, and its event
+print marks re-emission at an existing emitter. Every earlier output is unchanged: `run.py table` still
+reproduces `table.txt` byte for byte, and `fig5` and `fig6` print as before.
