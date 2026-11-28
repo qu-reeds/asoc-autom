@@ -14,5 +14,6 @@ Not cited by the article. Read for `lines/the-congested-central-organ.md` on 28 
 - pp. 13–16, "Control by 'Control Sequence' Points": "The machine contains a number of logical control organs, called 'control sequence points' … In some newer machines it reaches several hundred"; each "actuates the next control sequence point, its 'successor'", and the plugged pattern "is fixed for the entire duration of a problem". p. 16, "Memory-Stored Control": "The second basic method of control, which has actually gone quite far toward displacing the first one".
 
 Pages for the reading were taken from the running heads in the Internet Archive's text of the scan (`0300181116_The Computer Brain_djvu.txt`), which loses some of them: those of pp. 13–14 are inferred from their neighbours.
+- Part One, "Parallel and Serial Schemes" (p. 8 by the contents), read in the Internet Archive text layer on 28 November: it concerns whether the digits of a number "appear simultaneously, in different organs of the machine — in parallel — or in temporal succession, in a single organ of the machine — in series". Parallelism of representation, not of control. The pp. 50–51 quotations above were checked in the same text layer.
 
 Not checked: the 1958 first edition's pagination; any French translation available to the authors in 1974.

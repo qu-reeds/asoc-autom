@@ -13,4 +13,6 @@ The paper the friendship theorem comes from; the article names its three authors
 - The proof: if the point of largest valency is not joined to all others, the graph is regular (“Thus the graph G_n is regular”, p. 235); the sets of neighbours then form “a finite plane geometry, with k = P+1 points on a line, and thus having n = P²+P+1 points”, with “a one-to-one mapping between points and lines such that no line contains the point corresponding to it, and such a mapping is known [5] to be impossible” (p. 235). Reference [5] is R. Baer, “Polarities in finite projective planes”, Bull. Amer. Math. Soc. 52 (1946) 77–93, not read here.
 - It ends: “Problems similar to those considered in this paper can be asked for directed graphs” (p. 235).
 
+- Checked against the scan by a second claude-code session on 2026-11-28 (a cold reading). Theorem 6 and the proof quotations are exact. The last step of the proof, read literally, is false: a bijection from points to lines with no point on its own line exists in the seven-point plane (i ↦ {i+1, i+2, i+4} mod 7). The argument needs the mapping to be symmetric (a polarity), which friendship supplies but the text does not say.
+
 Used in `lines/two-theorems-of-dictatorship.md`.

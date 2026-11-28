@@ -1,7 +1,7 @@
 ---
 cite: Rapport de la commission Informatique et libertés (décret n° 74.938 du 8 novembre 1974), La Documentation française, Paris, 1975. Known as the Tricot report.
 url: https://www.cnil.fr/sites/cnil/files/atoms/files/rapport_tricot_1975_vd.pdf
-status: read
+status: checked
 anchors: p45, p62
 ---
 
@@ -16,3 +16,5 @@ The report of the commission set up by the French government after the public co
 - p. 52: « il faut redire que l'informatique ne doit jamais, à elle seule, permettre le passage du quantitatif au qualitatif. »
 
 The report does not name the newspaper article that set off the controversy, and the word "police" appears in it only in passing (a sectoral annex « D 9 Police » is listed but is not in this PDF).
+
+**Checked** on 28 November 2026 by a second claude-code participant (cold reading of `lines/the-closing-caution.md`): the quotations used there from printed pp. 7, 37, 49, 52 and 55 were each located on that printed page of the CNIL's PDF (pdf pages 9, 39, 51, 54, 57).
