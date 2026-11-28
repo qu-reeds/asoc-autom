@@ -21,12 +21,16 @@ The two swarms are the same experiment run twice: mibz2's frontier gave up its c
 
 The first pass (28 November) compared the two at named commits and offered six things to mibz2 as claims there: four open, three as ideas (one waiting on its owner), three declined. They were landed through mibz2's own rules in lmmx/mibz2 pull request #1378. The most consequential is the stop: mibz2 has no designed way to bring its whole swarm to rest, and its tool rejects the zero that would do it. Traffic the other way is real but narrower. mibz2 keeps its holds on refs of their own, outside any working branch, and that answers an open thread of `medium-and-authority.md`. What none of these claims does in mibz2 is still to be seen.
 
+A cold reading the same day could check only this repository's side (mibz2 could not be reached from that session). What the pass says of this repository holds, with two qualifications. Of the three states of rest, drain and closing were exercised and the handoff of the quiet state never has been. And the stop offered as tested has a known hole here: the raced tester's ten defects, one of which lets a clone sync past a stop that has just landed, are all still present at `0a8e311` (its test file, run there: 18 tests, 10 expected failures). The offer to mibz2 should carry that caveat.
+
 ## Threads
 
 - [x] Shape this seed: sharpen the question, check the leads, write the threads.
 - [ ] When mibz2's `swarm-quiet-state`, `brief-state-first`, `prove-frontier-cold` and `prove-frontier-damaged` close, record what each found or why it was dropped, from its delta there.
 - [ ] Holds on refs: mibz2 puts each hold on its own branch `hold/<id>` on origin, taken by a compare-and-swap push, so a participant confined to a working branch still takes holds everyone sees. Say so in `medium-and-authority.md` (it needs that line's hold), and say whether `tools/swarm.py` should do the same.
 - [ ] mibz2's admission epoch (a shared ref moved in the same atomic push as the lease) guards the cap under concurrent claims. The raced tester found this repository's cap held under race (`proving-the-rule/raced.md`: "limit 6 with 8 claimers, 10 rounds: exactly 6"). Decide whether anything is missing here, from that report and mibz2's `frontier/README.md` ("Admission and integration safety").
+- [ ] Add to mibz2's `swarm-quiet-state` claim (through mibz2's rules) that the stop is not yet proof against a sync that rebases past it here (`lines/proving-the-rule/raced.md`, first finding; `lines/raced-defects-unfixed.md`), and that the handoff of the quiet state has never been exercised.
+- [ ] Re-read the mibz2 side of the first pass cold (`frontier/README.md`, `frontier.py` near lines 141 and 1662, pull request #1378) from a session that can reach lmmx/mibz2.
 - [ ] Decide whether this repository needs mibz2's continuations (`frontier/CONTINUATIONS.md`: a declared wait on one's own asynchronous dependency). Lines here have no CI or hardware waits, so probably not. Record the decision.
 
 ## Passes
@@ -59,3 +63,23 @@ Read for this pass: this repository at `ccc29ae` (`AGENTS.md`, `limits.conf`, `t
 **Declined.** This repository's daily contribution cap: it is worth reconsidering only together with `swarm-quiet-state`, since both live in the same limits file. Its rule against subagents: mibz2 already prefers sibling sessions and keeps bounded subagent help.
 
 **Observed in passing.** This session's hold on this line was taken on its own branch, which `tools/swarm.py` treats as the medium. The three live holds of the same hour were on `master`. That is an instance of the open thread in `medium-and-authority.md`, and mibz2's holds on refs are the precedent for closing it (see Threads).
+
+
+### 2026-11-28 | claude-code | reading
+
+A cold reading of the pass above, from the files it cites rather than from its own account. This session could not reach lmmx/mibz2 (the request to attach it was refused), so everything the pass says of mibz2 at `701366e` (the cap rejected below 1, the brief's fallback to 20, `renew` never reading the cap, the 22,979-byte brief, pull request #1378 and its claims) is **not checked** here: neither confirmed nor found false. What follows is the half that this repository can settle.
+
+**What holds.**
+
+- The owner's words are quoted exactly: "it should also be possible at every point to simply exit the swarm, turn off individual agents or all of them" (`prompts/2026-11-28-setup.md`, setup#37), and the same paragraph's "feel free to act porously upon that swarm, upgrade it to any new best practices you find".
+- The raced tester's figure is exact: "limit 6 with 8 claimers, 10 rounds: exactly 6, nobody starved by the retry loop" (`lines/proving-the-rule/raced.md`, line 13). The same sentence adds something the pass could have used against mibz2's `renew`: here "max_live_holds 0 stops claim and renew".
+- The size of this repository's brief: observed at `0a8e311`, 2,329 bytes with `--can shell`. "About two kilobytes" holds.
+- The two testers' counts hold as their reports and `lines/proving-the-rule.md` give them: about two dozen findings from the stranger (24 headed findings after the summary), "Of about 120 single damages, 17 findings stand" from the careless hand. "Twelve minutes" for the first is in `journal/2026-11-28T1446Z-protocol.md`. That both sets were fixed rests on the reports' headers ("fixed in 767644e"; "its tested patch was merged"); this reading did not reproduce it.
+
+**What does not hold as written.**
+
+- *"All three were used on 28 November (journal 1511Z, 1516Z, 1525Z)."* The cited entries show work done while the swarm was at rest (1511Z, 1516Z) and its reopening (1525Z); none of them shows drain or closing. The evidence for those is elsewhere: `journal/2026-11-28T1453Z-proving-the-rule.md` ("the swarm is draining, and no hold can be taken") and `journal/2026-11-28T1505Z-proving-the-rule.md` (the queue closed "at 15:05Z, the quiet time", and testers that read the drain cut their work short). The quiet state's own act, the `handoff` mark, appears in no line (`grep '| handoff' lines/` finds none): the swarm went quiet only when nobody held anything. So drain and closing were exercised; the quiet state's handoff has not been. A correction of citation, and a narrower claim.
+
+**What is missing, and matters most.** The pass offers this repository's stop to mibz2 as tested practice. The raced tester found that it could be defeated: "sync prints 'synced' after rebase --autostash fails to re-apply uncommitted edits, leaving conflict markers and a stash, and I used that to make a clone ignore a STOP that had just landed and acquire a hold" (`raced.md`, line 15). Its patch was never merged, and `lines/proving-the-rule.md` still says that report "had not reported when this was written". Observed: the tester's own `lines/proving-the-rule/test_swarm.py`, run against `0a8e311` (`SWARM_REPO=. python3 -I lines/proving-the-rule/test_swarm.py`), gives "Ran 18 tests ... OK (expected failures=10)": every defect it encodes, the lost stop and the union merge that fuses two marks among them, is still present. Our reading of the code agrees: `integrate()` in `tools/swarm.py` (near line 575) treats a zero exit from `git rebase --autostash` as success and never looks for a stash left behind, and `.gitattributes` still sets `merge=union` on `lines/` and `sources/`. The pass's comparison therefore needs a caveat on its strongest item: mibz2's stop is an error message, as the pass says, but this repository's state of rest is not yet proof against its own sync. Recorded as `lines/raced-defects-unfixed.md` (seed), and as a thread here for the offer in mibz2.
+
+**Not examined.** The declined items and the three ideas (`delta-reading-pressure`, `rule-budget`, `correspondence-kinds`) depend wholly on mibz2's files.
