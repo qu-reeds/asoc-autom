@@ -13,10 +13,10 @@
   },
   "outcome_branch": "claude/flux-473b21de",
   "attempts": 20,
-  "started": 0,
+  "started": 20,
   "archived": 0,
-  "unarchived": 0,
+  "unarchived": 20,
   "blocked": 0,
-  "updated_at": "2026-11-28T20:32:37Z",
-  "reason": "active: preflight ok at b8c16e0; prior run stopped and integrated; no open PRs or unmerged branches; no new feedback since cursor; ~49 unheld lines"
+  "updated_at": "2026-11-28T20:32:59Z",
+  "reason": "active: 20 admitted 20:28-20:32Z, live cap reached; next check 20:38Z"
 }
