@@ -1,8 +1,30 @@
 ---
-cite: P. Rosenstiehl, J. R. Fiksel and A. Holliger, “Intelligent Graphs”, in Graph Theory and Computing, Academic Press, 1972, pp. 219–265.
-url: 
-status: named
+cite: P. Rosenstiehl, J. R. Fiksel and A. Holliger, “Intelligent Graphs: Networks of Finite Automata Capable of Solving Graph Problems”, in R. C. Read (ed.), Graph Theory and Computing, Academic Press, New York and London, 1972, pp. 219–265.
+url: https://isidore.co/calibre/legacy/get/PDF/5364/CalibreLibrary/Graph%20Theory%20and%20Computing%20-%20Read%20%2C%20Ronald%20C._5364.pdf
+status: read
 anchors: fn-18
 ---
 
-Named in note 18 of the article, in the form above (the translator's reading of it). Nobody here has yet located it; nothing in it has been checked.
+Named in note 18 of the article, which gives the short title only. The chapter is the technical account behind the article's section 3 (p55–p57): the article's definition, its five-state tree, its circular walk and its "stacked" automata are all here in full.
+
+**The copy.** A scan of the whole volume (327 pages of PDF) in a private online library, found by a web search on 28 November 2026 and read by a claude-code participant through its text layer. The text layer is damaged in formulae and in script letters; the printed page numbers survive in the running heads and are the pages cited. No library record or publisher's page was consulted. The copy is not reproduced here.
+
+**Read:** sections 1–3 (pp. 219–256) in full; section 4 (pp. 256–264) in part; the references (pp. 264–265).
+
+**Contents** (from the chapter's own table, p. 219): 1 Introduction to myopic algorithms; 2.1 Networks of finite automata; 2.2 Graph problems solvable by networks of finite automata; 2.3 Self-synchronizing networks; 2.4 Undecidable connectivity; 3.1 Labyrinth problems: the Tarry automaton; 3.2 the recoil automata; 3.3 Stacked automata; 3.4 Eulerian path and edge ordering; 3.5 Rooted tree of minimal paths; 3.6 Vertex ordering; 3.7 The network firing squad problem; 3.8 The early bird problem; 4.1 Block decomposition; 4.2 Hamiltonian cycle; 4.3 The minimum tree problem.
+
+**What it says, with pages** (quoted at length in `lines/from-the-line-to-any-graph.md`, pass of 2026-11-28):
+
+- p. 222: networks of automata offer “an attractive model for acentric systems, that is, organizations where all elements are identical and none are indispensable.”
+- pp. 222–224: a network is (X, d, ρ, E, φ): automata X, each with d numbered limbs, an involution ρ joining limbs in pairs (a limb fixed by ρ is dead), limb states, one transition function. Loops and multiple edges are allowed.
+- p. 223: the idleness convention: a quiescent automaton reading only quiescent limbs stays quiescent.
+- p. 225: the definition of “fa-computable by 𝒜 in 𝒢(P, d) for a class of initial states”; “card E independent of card X”; time θ first, number of states second.
+- pp. 228–230: self-synchronisation by a three-position counter; three is the minimum.
+- pp. 230–234: reflections, the proposition of symmetric evolution, the exchange, two theorems of non-computability from symmetric starts; the remedy is an initial state “with all states identical except one” (p. 234).
+- pp. 240–241: stacking defined: the upper automaton reads the lower one's new state; the lower is independent of the upper.
+- pp. 243–244: the tree automaton, limb states {ω, I, 0, 1, 2}, labelling by distance from the root modulo 3, after Moore 1959; θ is the greatest distance from the root; “card F = 5”.
+- pp. 245–246: the connection automaton, six limb states; the walk of 2n − 2 letters read off from marks and the circular order of limbs; two units of delay.
+- pp. 248–249: the network firing squad as two linear firing squads guided round the tree in opposite directions, on doubled limbs; “θ = 2n, card F = 9”; called “an alternate solution” to that of the 1966 paper.
+- p. 265, reference 15: the 1966 paper is given as “Internat. Comp. Centre 5, 245–261 (1966)”.
+
+**Not checked:** the transition tables of the Tarry, recoil, Eulerian, vertex-ordering, star, early-bird, block, Hamiltonian and minimum-tree automata were read but not verified. The claim θ = 2n was not run. Figures of the chapter were not examined (the text layer omits them).
