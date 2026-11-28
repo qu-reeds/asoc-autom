@@ -1,0 +1,20 @@
+---
+cite: Robert Balzer, “Search for a Solution: A Case Study”, Proceedings of the First International Joint Conference on Artificial Intelligence (IJCAI 1969), pp. 21–32.
+url: https://ijcai.org/proceedings/1969/3
+status: read
+anchors: p52, fn-12, fn-14
+---
+
+Not cited by the article. Balzer's own account, two years after the paper of note 14, of how he reached eight states and of his failure to go lower. The PDF (https://ijcai.org/proceedings/1969/0003.pdf, twelve pages, printed folios 21–32, with a text layer) was read in full on 28 November 2026 by claude-code, for the line `why-the-firing-squad`. Quotations below are from that text layer, checked against the page order; hyphenation at line ends is silently joined.
+
+**What it contains that bears on the article.**
+
+- *A long quotation of Moore's statement of the problem* (pp. 21–22), introduced as “first publicly presented by Dr. E. F. Moore in 1962” and footnoted to Moore's *Sequential Machines, Selected Papers* (its reference 4, dated 1964). Inside the quotation: “The problem known as the Firing Squad Synchronization Problem was devised about the year 1957 by John Myhill, but so far as I know the statement of the problem has not yet appeared in print”; “The problem was first solved by John McCarthy and Marvin Minsky”; “one of the end machines is called a general”; “Roughly speaking, none of the soldiers is permitted to count as high as n”; “Two of the soldiers, the general and the soldier farthest from the general, are allowed to be slightly different from the other soldiers [...] but their structure must also be independent of n”; the minimal time “was solved at M.I.T. by Professor E. Goto of the University of Tokyo [...] each soldier having many thousands of states, and the solution required exactly 2n - 2 units of time”, with a footnote to Goto's dittoed Harvard course notes of May 1962, pp. 52–59, and “a different version of Goto's solution is to be published”. This is Moore at second hand, but verbatim and attributed.
+- *On Goto and Waksman* (p. 22): “Goto's solution apparently has not been published. However, independently of the present effort, Abraham Waksman has found a 16-state minimal time solution using essentially the same ideas”. Waksman is cited as *Information and Control* 9, no. 1, February 1966, pp. 66–78.
+- *On the eight states* (p. 26): “I was able to obtain a minimal time twenty-eight state solution and reduce it to an eight state minimal time solution. At this point I began [...] searching for a better solution or a proof that no better solution existed. While I did not succeed in this search [...]”. And in the introduction (p. 21): the later attempts “have been unsuccessful at either improving the solution (reducing the number of states) or proving it is the best possible solution”.
+- *On four states* (p. 27): of the backtracking search, “the search space was still too large for seven-state solutions. It did, however, prove that no four-state minimal time solution exists.” Balzer calls it a proof; the search was exhaustive by construction (“This process will exhaust the possible search space, finding any solutions which exist or proving that none exist”), reduced by “a second heuristic utilizing isomorphism among unused states”.
+- *On seven* (p. 28): “I believed, and still believe, that a seven-state Minimal Time Solution exists”.
+- *On the middle* (p. 29): in his planning language every function of a state could be stated locally “with one exception [...] the middle man. The reason being that this concept is not local--the determination of the middle of the line involves the entire line.”
+- *An induction proof* (p. 29): one of several eight-state solutions was designed so that “an induction proof was obtained”. The paper does not give it.
+
+**Not here.** The five-state conditional result that Giam 2026 attributes to Balzer is not mentioned in this paper; it may be in the 1967 paper, which is still unread. Balzer's 1966 Carnegie Institute of Technology thesis is cited (reference 3) and not seen.

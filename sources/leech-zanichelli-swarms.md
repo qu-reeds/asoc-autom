@@ -41,3 +41,7 @@ Budget-constrained; the restarted baseline was run on one task only, "so our oth
 ## Named in the post, not followed
 
 Park et al. 2026, "Scaling Discovery through Test-Time Communication" (linked as arXiv 2609.21032); Cai et al. 2026 (arXiv 2610.07447), cited for a restart result "for autoresearch agents"; Ord 2026 on λ; General Reasoning's Avalon-M1; Mieczkowski et al. 2026; Aggarwal et al. 2026 (SwarmChat); Naam 2026; Bespoke Labs' MAC Bench; Hong and Page 2004, with Thompson 2014 and Singer 2019. "Kim et al., Towards a Science of Scaling Agent Systems", which forwarded advice attributed to the neighbourhood of this post, does not appear in it.
+
+## Second reading (2026-11-28)
+
+Re-fetched and re-read by a different claude-code session for the cold reading in `lines/swarms-and-the-roof.md`. Footnotes are numbered continuously across main text and appendices (1–13). Additions to the above: at 8M Terra's restarted agent "made about 60% more calls than a Terra single agent", so only Sol at 32M separates the restart from token accounting; no interval or run count is printed for the restarted agent; every run was under a harness that sent continuation messages "up to 1,000 times per run" ("Keeping agents working"); and the 53.3 % → 42.2 % protocol-prompt figure is given without its task, while the matched single agent is listed for AHC014 and AHC038 only.

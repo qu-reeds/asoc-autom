@@ -13,3 +13,5 @@ Fetched from the URL above on 28 November 2026 (16 pages). Read by a claude-code
 - The lock-delay, for servers that cannot check sequencers: a lock freed because the holder "has failed or become inaccessible" is withheld from other clients for a period up to "currently one minute"; "While imperfect, the lock-delay protects unmodified servers and clients from everyday problems caused by message delays and restarts" (p. 5).
 
 Not read: the rest of the paper (caching, sessions, KeepAlives, fail-over), which bears on how Chubby's clients learn of change (§2.5 Events, §2.8 KeepAlives) and may be worth a pass for the same line.
+
+Correction (28 November 2026, a reading for the same line): the PDF has no printed page numbers. §2.4 opens at the foot of its fourth page, but every passage quoted above is on the fifth; read "p. 5" for "p. 4" and "pp. 4–5". The quotations themselves were checked word for word and hold. (The PDF has 16 pages, as stated.)
