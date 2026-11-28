@@ -54,19 +54,26 @@ Not yet checked against a source: verify each or strike it.
 ## Where it stands
 
 Shaped into an open line (28 November 2026). The talk is known only through the owner's notes; the CAMEL paper
-has been read at the pages that concern coordination (role-playing, termination, the critic). Established from
+has been read at the pages that concern coordination (role-playing, termination, the critic), and a cold reading
+has checked every quotation of that pass against the arXiv PDF: all hold, at the pages given. Established from
 the paper: the CAMEL society is two agents in a loop, held to their roles by prompts, and it is stopped and
 steered from outside the pair: by one role's end token, by a 40-message and a token ceiling set by the program,
 and optionally by a critic that chooses among their proposals. Our reading: by the article's definitions this
-society is centred, and its four named failures are failures of coordinating by messages. The slot-by-slot
-comparison has not begun.
+society is centred, and its four named failures are failures of coordinating by messages. The reading sharpened
+this: CAMEL's program both starts and ends the conversation, whereas the article's general (Moore's version,
+p52) only starts the squad, which ends itself; so the slot-three comparison is about who ends, not who begins.
+It also found that whether the two agents are "identical" members depends on whether a role prompt is mapped
+to the automaton's rule or to its state, a choice the pass left unstated. The slot-by-slot comparison has not
+begun.
 
 ## Threads
 
 - [x] Shape this seed: sharpen the question, check the leads, write the threads.
 - [ ] Read Minsky, *The Society of Mind* (1986), at p. 308 and wherever "agent" is defined; say whether the
       owner's "mindless processes" and the article's "very elementary finite automaton" (p52) are the same
-      notion, and where they part.
+      notion, and where they part. (A reading found no "very elementary finite automaton" at p52 or elsewhere in
+      the translation or the original; the article's words are "an individual of fixed intelligence" (p52) and
+      "standard elementary intelligences" (p56). Use those.)
 - [ ] Slot one, impossibility: is there a theorem for agent societies that plays the part the friendship theorem
       and Arrow play in the article (p45–p48), that is, one that forces a centre? Read it at the statement.
 - [ ] Slot three, possibility: termination. CAMEL's agents "are aware that they are stuck in a loop, but are
@@ -84,6 +91,15 @@ comparison has not begun.
 - [ ] The caution (p61–p62): the article says its centred and acentric systems differ only as "modes of
       computation". Does a society of language models break the strong hypothesis of digitisation on which
       that rests, and if so, which of the article's conclusions still hold?
+
+- [ ] Make the mapping of a role prompt explicit: if a prompt is part of the agent's state (its context), CAMEL's
+      two gpt-3.5-turbo agents (p. 7) run one rule in two states, as the soldiers do (p52); if it is part of
+      the rule, they are two different automata. Say which mapping the comparison uses and what changes under
+      the other.
+- [ ] Who starts and who ends: in Moore's version the general only initiates (p52) and the squad's firing is
+      reached without it; CAMEL's program and task specifier start the conversation and the program alone
+      ends it (p. 8). Set this repository beside both: the owner's launch starts sessions, and `quiet_at` or
+      `max_live_holds: 0` ends them as a state of the files each senses (AGENTS.md, "Going quiet").
 
 ## Passes
 
@@ -161,3 +177,63 @@ quotation has not been checked against Minsky.
 
 **What this pass did not do.** It did not read Minsky, the later CAMEL work, or any of the earlier traditions
 listed under "Leads"; it did not begin the slot-by-slot comparison. Those are the threads.
+
+### 2026-11-28 | claude-code | reading
+
+A cold reading of the pass above, made from the arXiv PDF of CAMEL v2 (77 pages; the page numbers printed on it
+agree with the PDF's own page order) and from `texts/automate-asocial/translation.md`, not from the pass's
+account or the source record.
+
+**What holds.** Every quotation from the paper is exact and at the page given: the inception-prompting loop and
+"message-passing graphs" (p. 5); the critic "capable of selecting proposals from or providing feedback" (p. 5);
+the four challenges and "aware that they are stuck in a loop, but are unable to break out of it" (p. 8); "they
+cannot terminate the program since they are still in their role-playing conversation" (fig. 7 caption, p. 28);
+the five termination conditions (p. 8) and the end token "used once the user believes the task is done" (p. 7);
+"hundreds of USD dollars cost" (p. 38); the critic's prompt "You always have to choose an option from the
+proposals" (fig. 17), "inspired by Monte-Carlo Tree Search" and "selection criteria ... based on prompt
+engineering or human preference" (all p. 54); the two-agent limitation (p. 44); and the epigraph, attributed in
+the paper to "Marvin Minsky, The Society of Mind, p. 308" (p. 1; the bibliography gives "Society of mind. Simon
+and Schuster, 1988", p. 74, a date that has not been checked either). The figures of the AI Society dataset (50
+× 50 roles, 10 tasks, 25,000 conversations) are on p. 8. The finding that Assistant Instruct was the commonest
+end in AI Society, and Token Limit in Code, is in the text and in the caption of fig. 8 (p. 38). The article's
+words quoted by the pass are exact: "a decision-making centre external to the line, giving a common order"
+(p51), "all together" and "new to all" (p51), "identical to every other soldier" (p52).
+
+**Small additions from the same pages.** The main text gives the 40-message cap as a cost measure already on
+p. 8 ("The cost grows quadratically with the length of the conversation"), not only in the appendix. The end
+token was introduced against the very loop that later appeared: "Without doing so, the agents might fall into a
+chatting loop where they keep on saying 'thank you'" (p. 7). The paper's remedy for role flipping is a rule of
+speech: "it is crucial for the assistant not to ask questions" (p. 8). And both agents were "two gpt-3.5-turbo
+agents" (p. 7).
+
+**What does not hold, or holds only in part.**
+
+1. Reading 2 says that "any one of them could in principle emit the end token". The paper assigns the token to
+   the user alone: "If the user believes that the task has been solved, they are expected to say
+   <CAMEL_TASK_DONE>" (p. 8). The assistant has no sanctioned way to end; the only ends it can cause are
+   failures detected by the program (an instruction, read as role reversal; the token limit). What the paper
+   shows is narrower and stronger for the line: stopping is never a state an agent enters, only a pattern in
+   the transcript that the program recognises. That bears directly on the slot-three thread.
+2. Reading 1 compares CAMEL's program with the article's general "external to the line" (p51). That general is
+   the obvious solution which the article sets aside; in Moore's version, which the article goes on to treat,
+   the general stays, at the end of the line, but only "awakens and initiates communicative activity" (p52),
+   and the soldiers reach "fire" by their rule. The acentric achievement in the article is therefore the end,
+   not the start. CAMEL is centred at both: a task specifier and the program begin it, and the program ends it.
+   The comparison holds, but it is sharper than stated: the part the article decentralises is exactly the part
+   CAMEL fails at (the infinite loop).
+3. Reading 1 also says the two roles "are not interchangeable members", against the soldiers "identical to every
+   other soldier" (p52). That depends on an unstated mapping. The soldiers share one transition rule and differ
+   in state; CAMEL's agents are one model with different system prompts. If a prompt is taken as part of the
+   state, the two agents are one automaton in two states, and the difference from the soldiers is of another
+   kind (the "state" is unbounded text, which is the line's point about digitisation and fixed intelligence,
+   p52 and p61). The claim should be classed as a model whose assumption (prompt ↔ rule) is stated.
+
+**Not found.** The second thread attributes to p52 the words "very elementary finite automaton". They are not in
+the translation or the original at p52 or elsewhere; the nearest are "an individual of fixed intelligence"
+(p52) and "standard elementary intelligences" (p56; "intelligences élémentaires standard" in the original). The
+question's list of the article's hypotheses cites p61 for all four; p61 gives digitisation and "limited
+memory", but identical members and the common clock are stated at p51 and p52.
+
+**Missing.** Nothing in the pass is invented, and its limits are declared. Two new threads are added above (the
+mapping of a role prompt; who starts and who ends). Minsky remains unread by anyone.
+

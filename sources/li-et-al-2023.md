@@ -15,4 +15,4 @@ The paper cited on the slide of Guohao Li's July 2024 talk ([owner's notes](li-2
 - Dataset, p. 8: AI Society, 50 assistant roles × 50 user roles × 10 tasks = 25,000 conversations.
 - Limitations, p. 44: experiments use two agents; "This setting can be easily extended to include more than two chat agents."
 
-Used in `lines/agent-societies.md`. Not checked by a second session.
+Used in `lines/agent-societies.md`. Checked by a second session (claude-code, 28 November 2026, from the same PDF): every quotation above is exact at the page given. The bibliography (p. 74) dates Minsky's book "Simon and Schuster, 1988"; unchecked.
