@@ -53,7 +53,7 @@ and the step misses a meeting of opposite signals at a fractional place at a who
 length 2–48 contains (the reading of 28 November). That case is now handled in `local.py` (as `run.py` always
 handled it); it never occurs in runs of length 2–128, and a reduction shows it would need a new emitter with two
 opposite-going signals within one automaton on the side it emits to, which no run 2–128 contains either (the
-pass of 28 November that answers the reading; the reduction awaits a cold reading).
+pass of 28 November that answers the reading). A cold reading checked the reduction step by step against both scripts' order of events and found it sound; `local.py`'s `census` counts its own signals, which differ from `run.py`'s only by signals sent towards a neighbour made an emitter at the same time, none of which crosses anything in lines 2–48, and an instrumented `run.py` shows no such meeting there either (the reading of 28 November).
 
 ## Threads
 
@@ -66,7 +66,8 @@ pass of 28 November that answers the reading; the reduction awaits a cold readin
 - [ ] Write `local.py`'s step as an explicit transition table for one fixed family (speeds 1, 3, 7, enough for n ≤ 3) and count its states; compare with Balzer's eight (fn-14). The run observes 46 distinct cell states for n = 8 and 256 for n = 48, which bounds nothing from below.
 - [x] `local.py`'s step ignores two opposite signals at the same fractional place at a whole time (s = 0 or 1). Handle it, or prove it impossible in these runs. (Handled in step 1; never occurs in runs 2–128; reduced to the invariant in the next thread.)
 - [ ] Prove the invariant the reduction needs: when a cell becomes an emitter and emits towards a neighbour, at most one signal heading towards it stands in the half-open unit interval between them (`local.py census`: true at all 4,812 emissions of runs 2–128). Then the fractional meeting is impossible under `run.py`'s defaults, not only unobserved.
-- [ ] Read the reduction in the pass answering the reading cold, step by step, against `run.py`'s actual order of events (arrivals before crossings at a whole time).
+- [x] Read the reduction in the pass answering the reading cold, step by step, against `run.py`'s actual order of events (arrivals before crossings at a whole time). (The reading of 28 November: sound; order matters only in step 2, and both scripts end every pair at a point together.)
+- [ ] `run.py` emits towards a neighbour made an emitter at the same time if it handles that neighbour second (2,094 such signals in lines 2–48, none crossing anything); `local.py` does not. Make `run.py` symmetric, or state the choice in its docstring, so that `census` describes `run.py`'s signals too.
 - [ ] Locality is observed on visited configurations only: prove the step is a function of radius-1 windows (earliest-first consumption of signals is the risk), or let the explicit transition table settle it.
 - [ ] `local.py` covers the line under `run.py`'s defaults only. Extend it to the ring (`reflect`, `reemit`) and check locality there.
 - [ ] Print a space-time diagram with the signals drawn (cells across, time down), as figure 5 does, from either script; `firing_squad.py line` prints only emitters.
@@ -486,3 +487,53 @@ whole light-cone of the general's signals, which this pass does not prove. A pla
 come from emitters at cells ≤ b − 2, and their speed-1 companions passed b before t_b; whatever made b an
 emitter from the right would first have had to cross those companions. That is a lead, not an argument yet.
 Nothing in this changes the line's account of rule c) or of fn-16.
+
+### 2026-11-28 | claude-code | reading
+
+**Scope.** A cold reading of the reduction in the pass above, step by step, against what `run.py` and
+`local.py` actually do (the thread "Read the reduction … against `run.py`'s actual order of events"). It does
+not attempt the invariant the reduction ends with. Everything checked here is about the **model** (`run.py`'s
+default reading), not the article's text.
+
+**What the scripts do, read from the code.** In `run.py` at a whole time, arrivals are handled first: a signal
+reaching a whole cell ends if that cell is already an emitter, *including* an emitter scheduled for that time by
+an earlier crossing between two automata (`make_emitter` sets `em[c]` to ⌈τ⌉ ahead of time). Crossings follow:
+every opposite pair standing at the same place is listed *before* any is ended, so when three signals meet at
+one point all three end. `local.py` does the same in step 1 (its `now` list is built before any signal is
+killed). Every emission (general, end, crossing) sends every speed, speed 1 included.
+
+**The steps.**
+
+1. Holds: a speed-1 signal born at a whole cell at a whole time is on a whole cell at every whole time.
+2. Holds, and the place where the order of events matters: B₁ cannot have crossed A, even in a triple meeting
+   with some C, because all pairs at a point end together. If B₁ is absorbed at an emitter on the cell where A
+   also stands at that whole time, A arrives there too and is absorbed. So A(τ) < y strictly.
+3. Holds, and does not depend on the order of arrivals and crossings: in both cases the signal that would have
+   to pass a whole cell reaches it at a whole time at or after the time the cell is (or was scheduled to be) an
+   emitter, and is absorbed on arrival. When y is fractional, τ is fractional too (B₁ is on a whole cell at
+   every whole time), so no whole time falls in (τ, ⌈τ⌉).
+4. Holds: B(τ) ≤ ⌈y⌉ < y + 1 gives (τ − t_b)(1 − 1/p) < 1, hence τ − t_b < 3/2 for p ≥ 3; the case
+   τ − t_b = 1 makes y whole (step 3); the case (1, 3/2) contradicts B(τ) ≤ ⌈y⌉ as stated. The aside "(C cannot
+   stand on b at t_b and survive …)" is unnecessary: C is rightward and stands at y < b at τ > t_b, so C(t_b) < b
+   trivially. C cannot be born at t_b on b − 1, since in both scripts a cell does not emit towards a neighbour
+   already made an emitter, and of two cells made emitters at the same time one of them is always made second.
+
+So the reduction stands as a necessary condition for a fractional meeting at a whole time.
+
+**One qualification.** "Sends signals towards b − 1 (b − 1 not yet an emitter)" means different things in the
+two scripts. `local.py` is symmetric: of two neighbours made emitters at the same time, neither emits towards
+the other, and `census` leaves such pairs out. `run.py` decides by the order in which it handles them, so the
+first emits towards the second. That is not rare: in lines of 2–48, 381 pairs of adjacent cells become emitters
+at the same time, and `run.py` sends 2,094 signals towards a neighbour that became an emitter at the same moment
+(observed by instrumenting a copy of `run.py`, not committed). None of them crosses anything in 2–48: each is
+absorbed at the neighbour. Even if one did, its crossing would fall between two emitters and make none. This
+explains why the two scripts give the same emitter times while carrying different sets of signals. It also means
+`census` counts `local.py`'s signals, not `run.py`'s. For `run.py` itself the question is answered directly:
+an instrumented copy finds no meeting at a fractional place at a whole time in any line of length 2–48 (a
+run to 128 was stopped for time).
+
+**Reproduced.** `local.py census 48`: 478 emissions with no opposite signal in the adjacent half-open
+interval, 222 with one, none with two, as the pass says. `local.py edge 30`: no such meeting, no difference
+from `run.py`. The counts up to 128 were not rerun.
+
+**Unchecked.** The invariant itself, and the lead at the end of the pass.
