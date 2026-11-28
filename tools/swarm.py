@@ -878,6 +878,7 @@ def checkpoint(state: dict) -> list[str]:
     out[0] += (f" | holds read on {len(BRANCHES_READ)} branch(es)" if FULL_FETCH == [True] else
                f" | holds read on {len(BRANCHES_READ)} tracking ref(s) NOT fetched now, possibly stale")
     out[0] += f" | swarm launch target: {max(0, limits.get('swarm_size', 0))}"
+    out[0] += f" | Claude launch ceiling: {max(0, min(limits.get('swarm_size', 0), limits.get('claude_swarm_size', 49)))}"
     if limits.get("missing"):
         out.append("limits.conf does not give " + ", ".join(limits["missing"]) + " as a plain number (e.g. 'max_live_holds: 6'): "
                    + ("read as a stop until it does." if limits["unreadable"] else "the default is used."))
