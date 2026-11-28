@@ -4,13 +4,19 @@
   "started_at": "2026-11-28T19:16:00Z",
   "deadline": "2026-11-28T19:46:00Z",
   "custody_deadline": "2026-11-28T21:16:00Z",
-  "bounds": {"max_live": 10, "max_launches": 30, "minutes": 30, "check_minutes": 5, "claude_ceiling": 49},
+  "bounds": {
+    "max_live": 10,
+    "max_launches": 30,
+    "minutes": 30,
+    "check_minutes": 5,
+    "claude_ceiling": 49
+  },
   "outcome_branch": "claude/flux-a262f4fa",
-  "attempts": 0,
+  "attempts": 1,
   "started": 0,
   "archived": 0,
   "unarchived": 0,
   "blocked": 0,
-  "updated_at": "2026-11-28T19:16:00Z",
-  "reason": "preflight passed: previous run flux-5fbe09f6 stopped and summarised; master 70e7977 integrated, check ok, complete history, 0 live holds, 46 takeable items, feedback cursor current"
+  "updated_at": "2026-11-28T19:16:18Z",
+  "reason": "admitting 1"
 }
