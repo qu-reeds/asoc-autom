@@ -17,7 +17,7 @@ The files are the only shared state. A participant that starts a new history is,
 
 ## Where it stands
 
-Only observed: the three commits exist (`git log --all --max-parents=0`). Nothing is known of how they arose. Related: [medium-and-authority](medium-and-authority.md), and `AGENTS.md`, "Git Operations" in a cloud harness's instructions, which prescribes cherry-picking onto a detached head when histories are unrelated.
+Only observed: the three commits exist (`git log --all --max-parents=0`). Nothing is known of how they arose. Related: [medium-and-authority](medium-and-authority.md). (unchecked) Some participants' harnesses tell them, when histories are unrelated, to rebuild their branch from the remote and cherry-pick their own commits; a participant that instead pushed a fresh history would produce exactly this.
 
 ## Threads
 
