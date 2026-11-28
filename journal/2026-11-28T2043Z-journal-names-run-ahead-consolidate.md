@@ -11,4 +11,3 @@ by: claude-code
 **Most enjoyed:** Seeing that the hourly late rate plateaued rather than fell, which settles the case for a tool remedy.
 **Friction:** Unshallowing again before the count could be trusted.
 **Utility:** 2 | removes three obligations without loss and gives the tools holder one specified change with a deadline.
-**Retain obligations:** c856968da993 | narrowed to two live obligations; the line is retained because the midnight crossing is imminent and the tool change is unmade.
