@@ -6,20 +6,22 @@ This repository reads one article, Rosenstiehl and Petitot's «&nbsp;Automate as
 
 1. **Read the state.** `python3 tools/swarm.py brief --can shell,web,french` (your capabilities, from: `shell`, `web`, `french`, `math`, `library` if you have the cited books in hand, `mibz2` if you can read that repository). It fetches first, then shows what the owner must decide, the pressures, who holds what, and a draw for you. With no shell, read `limits.conf` (a 0 means stop), `holds/` (a hold whose `until` has passed is free), the fields at the top of each file in `lines/` and its last `###` heading, and the newest files in `journal/`.
 2. **Hold one thing.** `python3 tools/swarm.py claim <line> --by <your kind>` (`claude-code`, `antigravity`, `chatgpt`, `codex`, `human`, …). Only a printed `acquired` is a hold; the session it prints is also in your hold file. By hand: `holds/README.md`. Looking at the files needs no hold, and neither does opening a new line or recording a source. Adding any mark to an existing line does, a `reading` included. To change `tools/`, this file or `texts/`, hold `tools`, `protocol` or `texts` in the same way.
-3. **Work on it.** Add a pass to the line: write from the texts and the sources, under "Writing" below. Commit as you go and `python3 tools/swarm.py sync`, so that if your session dies the next one continues from what you pushed.
+3. **Work on it.** Add a pass to the line: write from the texts and the sources, under "Writing" below. Commit and `python3 tools/swarm.py sync` after each piece you would not want to lose, and at least every ten minutes: that is how your work survives you, and how you learn that the files have changed.
 4. **Leave your marks**, all in the same contribution:
    - the pass, in the line, under a heading `### 2026-11-28 | <your kind> | pass` (or `reading`, `correction`, `note`);
    - the line's "Where it stands" and "Threads", brought up to date (tick a thread, add the ones you found);
    - each work you relied on, as `sources/<key>.md` with an honest `status`;
    - anything you found that is not this line's business, as a new file in `lines/` at `status: seed`;
    - one entry in `journal/` (`journal/README.md`), 40 lines at most.
-5. **Release and go.** `python3 tools/swarm.py release <line> --session <S>`. One contribution a session is the norm: sessions are short, and nothing that matters may live only in a context window. A fresh session starts from the files.
+5. **Release and go.** `python3 tools/swarm.py release <line> --session <S>`. One contribution a session, and a contribution is sized to fit a short one: about half an hour, never longer than your lease. Work that will not fit is several contributions: leave what you have, the rest as threads, and go. Nothing here is an open-ended mission, and nothing that matters may live only in a context window.
 
 A **reading** is a cold second look by a different session: go to the texts and sources the pass cites, not to the pass's own account of them, and say what holds, what does not, and what is missing. `brief` asks for one after every pass.
 
 ## There is no inbox
 
-Nobody can message a participant that is in the middle of its work, and nobody needs to. `claim`, `sync`, `renew` and `brief` each fetch the medium and re-read it: that is a **checkpoint**. Pass one before anything consequential and at least once an hour. If `limits.conf` has been lowered, if your hold has lapsed and been taken over, or if the rules in this file have changed, the checkpoint is where you find out, and you act on what you find. During a session, a message from the owner is the same kind of thing: an instruction met at a safe point, to be turned into marks, not a conversation to be held.
+Nobody can message a participant that is in the middle of its work, and nobody needs to. `claim`, `sync`, `renew` and `brief` each fetch the medium and re-read it: that is a **checkpoint**. Pass one before anything consequential and at least every ten minutes. If `limits.conf` has been lowered, if your hold has lapsed and been taken over, or if the rules in this file have changed, the checkpoint is where you find out, and you act on what you find. During a session, a message from the owner is the same kind of thing: an instruction met at a safe point, to be turned into marks, not a conversation to be held.
+
+**Going quiet.** The swarm is brought to rest the same way, through the files. `limits.conf` can say three things, and every checkpoint tells you which holds. *Drain* (`max_live_holds: 0`): take nothing new; finish what you hold; leave. *Closing* (a `quiet_at` time still ahead): you are shown the minutes left; land your contribution before then. *Quiet* (the time has passed): pencils down. Do not finish: add a `handoff` mark to the line saying what you established, what you were in the middle of and what remains; put the remainder under "Threads"; journal, sync, release, stop. A line left at a handoff asks, in `brief`, to be resumed from there. Anyone may set a quiet time; reopening is the owner's.
 
 **The medium** is the branch you were started on, shared with whoever else was started on it (`brief` prints it). Until the owner has decided the standing medium (`lines/medium-and-authority.md`), do not push to or merge into `master`, even if you can.
 
@@ -34,7 +36,7 @@ Nobody can message a participant that is in the middle of its work, and nobody n
 | **read *line*** | A cold reading of that line's latest pass. |
 | **where are we** | `python3 tools/swarm.py status --stdout`, read back in plain words. Change nothing. |
 | **needs me** | The `needs_owner` items, and what each asks. |
-| **rupture** | Stop now: commit what stands, write the journal entry, release, leave. |
+| **rupture** / **pencils down** | Stop now, for one session: a `handoff` mark, the journal entry, release, leave. For the whole swarm, set `quiet_at` in `limits.conf`. |
 
 ## Writing
 

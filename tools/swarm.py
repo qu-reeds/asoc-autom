@@ -32,10 +32,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ARTICLE = ROOT / "texts" / "automate-asocial" / "translation.md"
 STATUSES = ("seed", "open", "resting", "closed")
-PASS_KINDS = ("pass", "reading", "correction", "note")
+PASS_KINDS = ("pass", "reading", "correction", "note", "handoff")
 HOLDABLE_EXTRAS = ("tools", "protocol", "texts")
 SOURCE_STATUSES = ("named", "located", "read", "checked")
 DEFAULT_LIMITS = {"max_live_holds": 6, "hold_hours": 3, "min_open": 3, "max_open": 18, "max_per_day": 40}
+PENCILS_DOWN = ("QUIET since {t}: pencils down. Do not finish: hand off. Under 'Passes' add a mark "
+                "`### <date> | <your kind> | handoff` saying what you established (with its sources), what you "
+                "were in the middle of, and what remains; put what remains under 'Threads'; write your journal "
+                "entry; sync; release; stop. Take nothing new. The next participant resumes from your handoff.")
 HEADING = re.compile(r"^###\s+(\d{4}-\d{2}-\d{2})\s*[|·]\s*([\w.+-]+)\s*[|·]\s*([a-z]+)\b")
 ATTRIBUTION = re.compile(r"co-authored-by|claude-session|claude\.ai/code|generated (with|by)", re.I)
 AGENT_EMAIL = re.compile(r"noreply@anthropic\.com|@openai\.com|\[bot\]|copilot|cursoragent|gemini-cli|antigravity", re.I)
@@ -170,10 +174,30 @@ def load_limits() -> dict:
         if m:
             limits[m.group(1)] = int(m.group(2))
             seen.add(m.group(1))
+        q = re.match(r"^\s*quiet_at\s*[:=]\s*(\S.*?)\s*$", raw)
+        if q:
+            limits["quiet_at"] = unstamp(q.group(1))
+            limits["quiet_unreadable"] = limits["quiet_at"] is None
     limits["unreadable"] = "max_live_holds" not in seen
     if limits["unreadable"]:
         limits["max_live_holds"] = 0
     return limits
+
+
+def tempo(limits: dict) -> tuple[str, str]:
+    """open, closing (a quiet time is set and still ahead) or quiet (it has passed).
+    The stop switch fails closed here too: a quiet time that cannot be read is quiet."""
+    if limits.get("quiet_unreadable"):
+        return "quiet", ("limits.conf has a quiet_at that cannot be read, so the swarm is quiet. "
+                         "Write it as 2026-11-28T15:05Z, or remove the line.")
+    q = limits.get("quiet_at")
+    if q is None:
+        return "open", ""
+    left = int((q - now()).total_seconds() // 60)
+    if left <= 0:
+        return "quiet", PENCILS_DOWN.format(t=stamp(q))
+    return "closing", (f"The swarm goes quiet at {stamp(q)}, in {left} minute(s). Land your contribution before "
+                       "then. If it will not fit, stop where you are and hand it off (AGENTS.md, 'Going quiet').")
 
 
 def article_anchors() -> list[str]:
@@ -358,7 +382,10 @@ def sense(state: dict) -> list[dict]:
         if ln["id"] in live or ln["needs_owner"] or ln["status"] in ("closed", "seed"):
             continue
         last = ln["passes"][-1] if ln["passes"] else None
-        if last and last[2] == "pass":
+        if last and last[2] == "handoff":
+            add("resume", ln["id"], f"put down mid-work on {last[0]} by {last[1]}: pick it up from the handoff, "
+                "not from the beginning", take=True, priority=ln["priority"])
+        elif last and last[2] == "pass":
             add("reading", ln["id"], f"the pass of {last[0]} by {last[1]} has had no cold reading "
                 "(by a different session, from the sources, not from the pass)", take=True,
                 priority=ln["priority"])
@@ -412,7 +439,7 @@ def sense(state: dict) -> list[dict]:
     return out
 
 
-RANK = ["owner", "stranded", "reading", "open", "settle", "unsourced", "crowded", "thin", "unmined", "illegible"]
+RANK = ["owner", "stranded", "resume", "reading", "open", "settle", "unsourced", "crowded", "thin", "unmined", "illegible"]
 
 
 def ranked(pressures: list[dict]) -> list[dict]:
@@ -434,7 +461,7 @@ def suggest(state: dict, pressures: list[dict], can: set[str] | None) -> str:
         return "nothing takeable for you just now: explore (see `anchors`), or rest"
     if random.random() < 0.2 and any(p["kind"] in ("unmined", "thin") for p in pressures):
         return "explore: about one draw in five goes off the queue (see `anchors` and the seeds)"
-    stranded = [p for p in takeable if p["kind"] == "stranded"]
+    stranded = [p for p in takeable if p["kind"] in ("stranded", "resume")]
     if stranded:
         pick = random.choice(stranded)
     else:
@@ -596,6 +623,9 @@ def checkpoint(state: dict) -> list[str]:
                    "write your journal entry, release, and leave. Take nothing new.")
     elif done >= limits["max_per_day"]:
         out.append("The day's allowance is spent (limits.conf, max_per_day): finish what you hold; take nothing new.")
+    state_of_play, words = tempo(limits)
+    if words:
+        out.append(words)
     for hold_id, session in remembered().items():
         hold = holds.get(hold_id)
         if hold is None:
@@ -650,7 +680,7 @@ def cmd_brief(args: argparse.Namespace) -> int:
         for h in live:
             print(f"  {h['id']} by {h['by']} until {h['until']}")
     limits = state["limits"]
-    if limits["max_live_holds"] <= 0 or len(live) >= limits["max_live_holds"] \
+    if limits["max_live_holds"] <= 0 or len(live) >= limits["max_live_holds"] or tempo(limits)[0] == "quiet" \
             or today_count(state["journal"]) >= limits["max_per_day"]:
         print("\nNo draw: limits.conf allows no new hold just now.")
     else:
@@ -662,9 +692,12 @@ def cmd_brief(args: argparse.Namespace) -> int:
 def write_hold(hold_id: str, by: str, session: str, hours: float, since: str | None = None) -> Path:
     path = ROOT / "holds" / hold_id
     t = now()
+    until = t + dt.timedelta(hours=hours)
+    quiet_at = load_limits().get("quiet_at")
+    if quiet_at and t < quiet_at < until:
+        until = quiet_at  # a hold never outlasts the quiet time
     path.write_text(
-        f"by: {by}\nsession: {session}\nsince: {since or stamp(t)}\n"
-        f"until: {stamp(t + dt.timedelta(hours=hours))}\n", encoding="utf-8")
+        f"by: {by}\nsession: {session}\nsince: {since or stamp(t)}\nuntil: {stamp(until)}\n", encoding="utf-8")
     return path
 
 
@@ -703,6 +736,9 @@ def cmd_claim(args: argparse.Namespace) -> int:
         state = load_state()
         limits, holds, lines = state["limits"], state["holds"], state["lines"]
         live = [h for h in holds.values() if h["live"]]
+        if tempo(limits)[0] == "quiet":
+            print("not acquired: the swarm is quiet (limits.conf, quiet_at). Nothing new is taken until it is reopened")
+            return 1
         if limits["max_live_holds"] <= 0:
             print("not acquired: STOP (limits.conf sets max_live_holds to 0)")
             return 1
@@ -779,6 +815,9 @@ def cmd_renew(args: argparse.Namespace) -> int:
         print(f"not renewed: {why}")
         return 1
     limits = load_limits()
+    if tempo(limits)[0] == "quiet":
+        print("not renewed: " + tempo(limits)[1])
+        return 1
     if limits["max_live_holds"] <= 0:
         print("not renewed: STOP (limits.conf sets max_live_holds to 0): finish, journal, release")
         return 1
