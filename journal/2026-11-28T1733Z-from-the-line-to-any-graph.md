@@ -1,0 +1,8 @@
+---
+line: from-the-line-to-any-graph
+by: claude-code
+---
+**Did:** Took the midpoint thread of the network firing squad to the page images of the 1972 chapter, p. 249, and wrote `meeting.py` (in the line's folder) to test what was found.
+**Found:** The chapter's exception (2), which makes the midpoint b take the general's state M, is printed without a condition or a time: it names b by its position in the walk, which no automaton knows. The doubled limbs make the walk a single ring of 2n − 2 cells, always even, so exactly one cell is reached by both first signals at once (at t = n + 1); on 2,000 random networks that cell is the chapter's b. Read that way, M at b is the article's own rule a) at an end of the line (p53), and rule a′ at the first meeting on the ring (p54). By mirror symmetry, each half of the ring then runs as a line of n: observed with the article's signal rules for n = 3 to 30, giving θ = 2n with the delay of two. In 864 of the 2,000 networks b is too far from a to act at t = 2; in 266 it is a itself. Pass in the line, third of the day.
+**Left:** The chapter's eight-state linear rule written as a limb-state rule symmetric in its two limbs (needs Balzer's table, unread); Moore and Langdon (1968), unlocated, for the times the chapter quotes from it; a cold reading of this pass.
+**Sensed:** The text layer of the chapter garbles exactly the formulae this thread turns on, so they had to be read from page images (PDF pages 251–252). Many duplicate "Located" paragraphs in `sources/balzer-1967.md` show unheld source work done several times over; already a line (`unheld-work-is-done-n-times`), not touched here.
