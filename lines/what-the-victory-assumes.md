@@ -28,6 +28,10 @@ Recollections of the session that opened this line. None has been checked agains
 - Agreement is impossible in an asynchronous system if even one process may fail (Fischer, Lynch and Paterson, 1985).
 - There is a literature on the firing squad with faulty members (Burns and Lynch; Coan, Dolev, Dwork and Stockmeyer).
 
+From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
+
+- Six problems a swarm has, of which the firing squad is only the first: synchronisation, mutual exclusion, agreement, detecting termination, discovering work, recovery.
+
 ## Where it stands
 
 Nothing yet.

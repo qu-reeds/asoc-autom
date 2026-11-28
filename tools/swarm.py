@@ -35,7 +35,7 @@ STATUSES = ("seed", "open", "resting", "closed")
 PASS_KINDS = ("pass", "reading", "correction", "note")
 HOLDABLE_EXTRAS = ("tools", "protocol", "texts", "companion")
 SOURCE_STATUSES = ("named", "located", "read", "checked")
-DEFAULT_LIMITS = {"max_live_holds": 6, "hold_hours": 3, "min_open": 3}
+DEFAULT_LIMITS = {"max_live_holds": 6, "hold_hours": 3, "min_open": 3, "max_open": 18, "max_per_day": 40}
 HEADING = re.compile(r"^###\s+(\d{4}-\d{2}-\d{2})\s*[|·]\s*([\w.+-]+)\s*[|·]\s*([a-z]+)\b")
 ATTRIBUTION = re.compile(r"co-authored-by|claude-session|claude\.ai/code|generated (with|by)", re.I)
 
@@ -117,6 +117,38 @@ def parse_marked(text: str) -> tuple[dict[str, str], str, list[str]]:
     meta, problems = parse_fields(parts[0][3:])
     body = parts[1].split("\n", 1)[1] if "\n" in parts[1] else ""
     return meta, body, problems
+
+
+def memory_path() -> Path:
+    rc, out, _ = git("rev-parse", "--git-dir")
+    base = Path(out) if rc == 0 and out else ROOT / ".git"
+    return (base if base.is_absolute() else ROOT / base) / "swarm-holds"
+
+
+def remembered() -> dict[str, str]:
+    """The holds this clone acquired: id -> session. Local, private, safe to lose."""
+    out: dict[str, str] = {}
+    for row in read(memory_path()).splitlines():
+        cells = row.split()
+        if len(cells) == 2:
+            out[cells[0]] = cells[1]
+    return out
+
+
+def remember(hold_id: str, session: str | None) -> None:
+    mine = remembered()
+    if session is None:
+        mine.pop(hold_id, None)
+    else:
+        mine[hold_id] = session
+    try:
+        memory_path().write_text("".join(f"{k} {v}\n" for k, v in mine.items()), encoding="utf-8")
+    except OSError:
+        pass
+
+
+def today_count(journal: list[dict]) -> int:
+    return sum(1 for e in journal if e["date"] == now().strftime("%Y-%m-%d"))
 
 
 # ---------------------------------------------------------------- the state
@@ -326,6 +358,10 @@ def sense(state: dict) -> list[dict]:
     if len(ready) < state["limits"]["min_open"] and seeds:
         add("thin", "the queue", f"only {len(ready)} takeable item(s): shape a seed into an open line "
             f"(e.g. {', '.join(seeds[:4])})")
+    opened = [ln["id"] for ln in lines.values() if ln["status"] == "open" and not ln["needs_owner"]]
+    if len(opened) > state["limits"]["max_open"]:
+        add("crowded", "the open lines", f"{len(opened)} lines are open and limits.conf allows "
+            f"{state['limits']['max_open']}: let some rest (or close them, with the reason) before opening more")
     for ln in lines.values():
         for problem in ln["problems"]:
             add("illegible", ln["path"], problem)
@@ -346,7 +382,7 @@ def sense(state: dict) -> list[dict]:
     return out
 
 
-RANK = ["owner", "stranded", "reading", "open", "settle", "unsourced", "thin", "unmined", "illegible"]
+RANK = ["owner", "stranded", "reading", "open", "settle", "unsourced", "crowded", "thin", "unmined", "illegible"]
 
 
 def ranked(pressures: list[dict]) -> list[dict]:
@@ -433,9 +469,22 @@ def checkpoint(state: dict) -> list[str]:
         kinds[h["by"]] = kinds.get(h["by"], 0) + 1
     who = ", ".join(f"{n} {k}" for k, n in sorted(kinds.items())) or "nobody"
     out = [f"medium: origin/{branch()} | live holds: {len(live)} of {limits['max_live_holds']} ({who})"]
+    done = today_count(state["journal"])
+    out[0] += f" | contributions today: {done} of {limits['max_per_day']}"
     if limits["max_live_holds"] <= 0:
         out.append("STOP: limits.conf sets max_live_holds to 0. Finish the mark you are making, "
                    "write your journal entry, release, and leave. Take nothing new.")
+    elif done >= limits["max_per_day"]:
+        out.append("The day's allowance is spent (limits.conf, max_per_day): finish what you hold; take nothing new.")
+    for hold_id, session in remembered().items():
+        hold = holds.get(hold_id)
+        if hold is None:
+            out.append(f"YOUR HOLD on {hold_id} is gone: someone removed it. Read the line again before adding to it.")
+        elif hold["session"] != session:
+            out.append(f"YOUR HOLD on {hold_id} was taken over by {hold['by']}. Stop working on it: what you "
+                       "pushed is theirs to continue, and anything unpushed should wait for a hold of your own.")
+        elif not hold["live"]:
+            out.append(f"YOUR HOLD on {hold_id} lapsed at {hold['until']}: renew it before pushing more, or release it.")
     return out
 
 
@@ -537,6 +586,9 @@ def cmd_claim(args: argparse.Namespace) -> int:
         if len(live) >= limits["max_live_holds"]:
             print(f"not acquired: {len(live)} live holds, and limits.conf allows {limits['max_live_holds']}")
             return 1
+        if today_count(state["journal"]) >= limits["max_per_day"]:
+            print(f"not acquired: the day's allowance of {limits['max_per_day']} contributions is spent (limits.conf)")
+            return 1
         existed = current is not None
         hours = args.hours or limits["hold_hours"]
         write_hold(hold_id, args.by, session, hours)
@@ -548,6 +600,7 @@ def cmd_claim(args: argparse.Namespace) -> int:
             print(f"not acquired: could not commit the hold: {err[:200]} {undo[2][:80]}")
             return 1
         if push():
+            remember(hold_id, session)
             print(f"acquired {hold_id} | session {session} | until {stamp(now() + dt.timedelta(hours=hours))}")
             if existed:
                 print(f"this was a lapsed hold by {current['by']}: read what they pushed before you start, "
@@ -563,8 +616,13 @@ def own_hold(hold_id: str, session: str) -> tuple[dict | None, str]:
     hold = load_holds().get(hold_id)
     if hold is None:
         return None, f"there is no hold on {hold_id}"
-    if session and hold["session"] != session:
-        return None, f"the hold on {hold_id} belongs to another session ({hold['by']}): it was taken over"
+    session = session or remembered().get(hold_id, "")
+    if not session:
+        return None, (f"the hold on {hold_id} was not taken by this clone; pass --session if it is yours. "
+                      "(A lapsed hold is taken over with claim. To remove someone's live hold on purpose, "
+                      "delete the file by hand and say why in the journal.)")
+    if hold["session"] != session:
+        return None, f"the hold on {hold_id} now belongs to another session ({hold['by']}): it was taken over"
     return hold, ""
 
 
@@ -597,10 +655,14 @@ def cmd_release(args: argparse.Namespace) -> int:
     hold, why = own_hold(args.id, args.session)
     if hold is None:
         print(f"nothing to release: {why}")
+        remember(args.id, None) if load_holds().get(args.id) is None else None
         return 0
     git("rm", "--quiet", "--", f"holds/{args.id}")
     git("commit", "--quiet", "-m", f"release: {args.id} ({hold['by']})", "--only", "--", f"holds/{args.id}")
-    return cmd_sync(argparse.Namespace(quiet=True))
+    rc = cmd_sync(argparse.Namespace(quiet=True))
+    if rc == 0:
+        remember(args.id, None)
+    return rc
 
 
 def cmd_sync(args: argparse.Namespace) -> int:
@@ -789,4 +851,11 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except BrokenPipeError:  # the reader (head, less) closed early
+        try:
+            sys.stdout.close()
+        except OSError:
+            pass
+        sys.exit(0)

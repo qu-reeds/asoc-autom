@@ -29,6 +29,11 @@ Recollections of the session that opened this line. None has been checked agains
 - Queueing: a single server near full utilisation; Kingman's approximation.
 - Jain, The Art of Computer Systems Performance Analysis (1991), as a method for designing the measurement.
 
+From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
+
+- Little's law (L = λW): more work in progress is not more throughput.
+- The measure: accepted, reusable work per unit of spending and of time; not notes, tokens or commits.
+
 ## Where it stands
 
 Nothing yet.

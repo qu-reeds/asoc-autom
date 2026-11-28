@@ -29,6 +29,12 @@ Recollections of the session that opened this line. None has been checked agains
 - Work stealing as scheduling without a central queue.
 - A merge conflict as the repository's counterpart of an invalidated cache line.
 
+From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
+
+- Three things that should not share a name: a central bottleneck (work must pass through one place); concurrent interference (activities overwrite one representation); cache contention proper (false sharing: different data on one coherence block).
+- The hypothesis to test here: "Independent contributions should not have to rewrite the same mutable representation merely to become visible."
+- Keeping two observations is easier than merging two decisions: a layout that avoids conflicts does not thereby produce a synthesis.
+
 ## Where it stands
 
 Nothing yet.

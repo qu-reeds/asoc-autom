@@ -30,6 +30,10 @@ Recollections of the session that opened this line. None has been checked agains
 - The terminal "is a special organ, it knows how to count arbitrarily far" (p60): it is the one part that is neither finite nor local.
 - The production EH → H is inheritance: a robin is a bird, a bird has wings.
 
+From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
+
+- Reported of Fiksel's report: the terminal can freeze and reset the network; the transition function depends on the query; the alphabet of states is fixed relative to a bound on the query's length; Fiksel puts psychological plausibility before efficiency. (Parts of this are visible in the article, p58–p60.)
+
 ## Where it stands
 
 Nothing yet.

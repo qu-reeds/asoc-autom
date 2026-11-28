@@ -27,6 +27,10 @@ Recollections of the session that opened this line. None has been checked agains
 - Earlier forms of the idea: actors and the "scientific community metaphor" (Hewitt), the contract net, blackboards, Minsky's Society of Mind.
 - Recent systems that describe themselves as societies of language-model agents.
 
+From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
+
+- The owner's note is reported to name the speaker as Guohao Li, on CAMEL, at UCL on 17 July 2024, and to link the idea to Minsky.
+
 ## Where it stands
 
 Nothing yet.

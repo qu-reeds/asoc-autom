@@ -27,6 +27,12 @@ Recollections of the session that opened this line. None has been checked agains
 - Backpressure in queues and streams; homeostasis; Ashby on regulation; Beer's signals of pain and pleasure in an organisation.
 - The pheromone that evaporates: a signal that weakens unless renewed.
 
+From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
+
+- A pressure needs a condition that can be observed, a bounded response, and a condition that clears it. Keep the signal, its interpretation and the action apart.
+- If each finished task opens r new ones on average, the work is finite in expectation only while r is below 1: "mine everything" needs an allowance.
+- A detector can fail to fire; a cheap periodic check is sometimes the more reliable.
+
 ## Where it stands
 
 Nothing yet.

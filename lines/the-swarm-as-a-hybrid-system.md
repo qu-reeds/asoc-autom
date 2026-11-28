@@ -26,6 +26,11 @@ Recollections of the session that opened this line. None has been checked agains
 - mibz2 `frontier/README.md`, "The frontier is itself a hybrid system" (seen at commit f4bcf04).
 - The book's framework: a flow set and flow map, a jump set and jump map; notions of stability for sets.
 
+From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
+
+- Questions the formalism might answer: do delayed observations cause oscillation; can a failed participant keep control; can the system come to rest?
+- Dijkstra's self-stabilisation as the demanding form of recovery: from any state, back to a legitimate one.
+
 ## Where it stands
 
 Nothing yet.

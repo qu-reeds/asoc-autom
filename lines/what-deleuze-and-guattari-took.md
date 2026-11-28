@@ -28,6 +28,10 @@ Recollections of the session that opened this line. None has been checked agains
 - Massumi's translation renders "acentré" as "acentered"; the translation here says "acentric".
 - Whether the closing caution (p62) appears there at all.
 
+From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
+
+- The plateau is reported not to set tree against rhizome simply, and to treat centred and acentred, after this article, as modes of computation. If so, the closing caution did travel.
+
 ## Where it stands
 
 Nothing yet.

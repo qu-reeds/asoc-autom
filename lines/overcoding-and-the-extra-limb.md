@@ -27,6 +27,10 @@ Recollections of the session that opened this line. None has been checked agains
 - It depends on what `a-society-of-words` establishes about the terminal.
 - The quotation needs its page (see `what-deleuze-and-guattari-took`).
 
+From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
+
+- A directory tree says where a thing is found, not who may interpret it: a structure of paths is not a structure of command.
+
 ## Where it stands
 
 Nothing yet.

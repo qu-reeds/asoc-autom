@@ -28,6 +28,11 @@ Recollections of the session that opened this line. None has been checked agains
 - fn-13 rules out soldiers who can count; fn-16 says finitely many states suffice for every speed 2^k − 1.
 - The article announces "two rules" and lists three (p53).
 
+From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
+
+- The midpoint, in a continuous picture: on a line of length L, the signal that runs to the far end and back is at 2L − t; one at a third of its rate is at t/3; they meet at t = 3L/2, at L/2.
+- Each automaton has k states, but n of them have up to k^n joint states. Local memory is bounded; the arrangement's is not: "the arrangement does some of the remembering".
+
 ## Where it stands
 
 Nothing yet.

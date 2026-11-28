@@ -26,6 +26,17 @@ certain lines of flight" (setup#3). It keeps the chain of steps, points each ste
 worked out, and offers the owner choices. Prose for the companion is written only when the owner pulls a thread,
 and then from the texts and sources, not from the lines' own summaries.
 
+## Leads
+
+From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
+
+- A controlling question for the whole piece: "What makes us think that a coordinated result must have been coordinated by someone who sees the whole?"
+- The proof-like form restated: the reader knows why each object is being introduced before meeting its machinery.
+- Four conclusions to keep apart: that something is possible, that it is efficient, that it is robust, that it is desirable. The article's theorems establish the first.
+- For the two opening theorems, explain what they are doing in the argument rather than proving them again.
+- A length of 700 to 1,000 words, with the technical notes kept elsewhere.
+- A test of comprehension: after reading it, can a fresh reader say why the firing squad appears, why passing an order down the line is not enough, what finite local memory rules out, what the memory example is doing, and how far the comparison with caches goes?
+
 ## Where it stands
 
 A first chain, proposed by the setup session and untested. Each step is something the article relies on without saying.
@@ -45,6 +56,7 @@ A first chain, proposed by the setup session and untested. Each step is somethin
 - [ ] Test the chain below against the article page by page: is any step missing, or out of order?
 - [ ] For each step, say which line discharges it and how far that line has got.
 - [ ] Offer the owner two or three different forms the companion could take (a chain of numbered steps; a set of questions a reader asks, in the order they arise; a page of notes keyed to the article's pages), each in a paragraph, without writing any of them out.
+- [ ] Put the comprehension questions (Leads) to a fresh reader who has only the translation; record which they could not answer.
 - [ ] (owner) Choose the form and the voice; pull the threads to be developed first.
 
 ## Passes

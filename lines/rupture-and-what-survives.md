@@ -26,6 +26,10 @@ Recollections of the session that opened this line. None has been checked agains
 - mibz2's word `rupture` for stopping cleanly.
 - Practices for handing work across a context reset, in this and other harnesses.
 
+From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
+
+- A test: does an explanation survive the loss of its author? Give one fresh participant the repository and a related task, and another only the finished piece; compare what each can do.
+
 ## Where it stands
 
 Nothing yet.

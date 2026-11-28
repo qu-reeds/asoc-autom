@@ -28,6 +28,13 @@ Recollections of the session that opened this line. None has been checked agains
 - Distributed locking has the same hazard: a holder whose lease has lapsed, and who does not know it, acts anyway.
 - In hardware the same problem is invalidating a stale copy of a cache line.
 
+From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
+
+- A bound to state and to test: the delay before a participant notices a change is at most its interval between observations, plus its longest stretch of uninterruptible work, plus the time a fetch takes.
+- A lease that has expired does not stop its holder. Where the action matters, the thing acted on must itself refuse stale authority (the "sequencer" in the Chubby lock service).
+- Five words to keep apart for any mechanism: proposed, demonstrated in a fixture, implemented, deployed, observed in use.
+- mibz2 has moved on since commit f4bcf04: work on continuations and on "event stigmergy" is reported there.
+
 ## Where it stands
 
 Nothing yet.

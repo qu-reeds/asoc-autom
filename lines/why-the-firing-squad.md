@@ -28,6 +28,12 @@ Recollections of the session that opened this line. None has been checked agains
 - A six-state solution (Mazoyer, 1987) would bear on the article's remark that Balzer's eight was never proved minimal.
 - The article dates Moore to 1964 and gives the sequence 1964, 1966, 1967, 1966 (p52); the translator corrected fn-15's "1960".
 
+From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
+
+- Three obvious solutions each change the problem. Passing the order along gives a wave of shots, not a volley. Telling everyone how long to wait presupposes someone who knows the length of the line. Giving each soldier a counter abandons fixed, finite memory (compare fn-13).
+- "Everyone eventually fires" is easy. "Everyone fires, for the first time, at the same step" is the requirement.
+- Mazoyer's treatment is said to state the requirements explicitly.
+
 ## Where it stands
 
 Nothing yet.

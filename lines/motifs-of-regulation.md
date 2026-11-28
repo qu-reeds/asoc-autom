@@ -27,6 +27,10 @@ Recollections of the session that opened this line. None has been checked agains
 - A limit on live holds is negative feedback; a reading that follows every pass is a feed-forward step.
 - This is analogy until a mapping with assumptions is written down.
 
+From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
+
+- The coherent feed-forward loop responds with a delay to its input changing one way and promptly to the other: a pattern for ignoring brief urgency while stopping at once.
+
 ## Where it stands
 
 Nothing yet.

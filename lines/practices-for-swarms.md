@@ -26,6 +26,12 @@ Recollections of the session that opened this line. None has been checked agains
 - Published accounts of large multi-agent coding efforts differ on locks and on hierarchy; find them and read them rather than their summaries.
 - Each practice adopted here should be traceable to a report or marked as untested.
 
+From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
+
+- Linda's tuple space (Gelernter) as the precedent for producers and consumers that never meet.
+- Creating a file locally is not a claim across clones: acquisition needs a conditional operation on something shared (here, the push).
+- Separate worktrees isolate working files, not refs.
+
 ## Where it stands
 
 Nothing yet.
