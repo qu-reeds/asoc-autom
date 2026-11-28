@@ -612,7 +612,9 @@ def load_incidents() -> list[dict]:
             reviewed = (not errors and review.get("report") == path.name
                         and review.get("disposition") in ("transient", "duplicate", "tracked", "resolved")
                         and bool(explanation.strip()))
-            if not reviewed:
+            if reviewed:
+                problems = []  # reports are immutable: a valid receipt is the only way their format problems can clear
+            else:
                 problems.append(f"invalid review receipt {receipt.name}; observation remains unreviewed")
         entries.append({"name": path.name, "kind": kind, "operation": operation,
                         "reviewed": reviewed, "problems": problems})
@@ -631,6 +633,14 @@ def strays() -> list[tuple[str, str]]:
     for path in sorted((ROOT / "journal").glob("*")):
         if path.name != "README.md" and not re.match(r"^\d{4}-\d{2}-\d{2}.*\.md$", path.name):
             out.append((f"journal/{path.name}", "is not named YYYY-MM-DDTHHMMZ-<line>.md: it is unread, or sorts out of order"))
+    for path in sorted((ROOT / "incidents").glob("*")):
+        if path.name == "README.md" or path.name.startswith("."):
+            continue
+        if path.suffix != ".md":
+            out.append((f"incidents/{path.name}", "is not read as an incident report: a report is incidents/<name>.md"))
+        elif path.name.startswith("review-") and not (ROOT / "incidents" / path.name[len("review-"):]).is_file():
+            out.append((f"incidents/{path.name}", f"is read as a review receipt, but {path.name[len('review-'):]} does not "
+                        "exist: a report may not be named review-*, and a receipt names its report exactly"))
     names = [re.sub(r"^\d{4}-\d{2}-\d{2}-", "", q.stem) for q in (ROOT / "prompts").glob("*.md") if q.name != "README.md"]
     for name in sorted({n for n in names if names.count(n) > 1}):
         out.append((f"prompts/*-{name}.md", f"{names.count(name)} prompts share the name '{name}', so their anchors "
