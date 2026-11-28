@@ -25,21 +25,21 @@ Every participant, whatever it is, follows the same short rule (`AGENTS.md`): re
 ## Watching it, slowing it, stopping it
 
 - **Watch:** `python3 tools/swarm.py status` writes `STATUS.md` from the files (standard-library Python, no model involved). Without a shell: `holds/` shows who is working where and `journal/` shows what was done, newest last.
-- **Slow or stop:** edit one number in [`limits.conf`](limits.conf). `max_live_holds: 0` stops every participant at its next checkpoint. Any single participant can be switched off at any moment: its hold lapses and the next one continues from what it pushed.
-- **Join:** a person takes part exactly as an agent does, with the tool or by editing files (`holds/README.md` gives the by-hand form). An edit made outside the rule is not an error: the next participant reads the files as they are.
+- **Slow or stop:** edit one number in [`limits.conf`](limits.conf). `max_live_holds: 0` stops every participant at its next checkpoint. To start it again, tell a participant to work. Any single participant can be switched off at any moment: its hold lapses and the next one continues from what it pushed.
+- **Join:** a person takes part exactly as an agent does (the owner's few reserved decisions apart: `AGENTS.md`), with the tool or by editing files (`holds/README.md` gives the by-hand form). An edit made outside the rule is not an error: the next participant reads the files as they are.
 
 ## Why it is laid out this way
 
-Each choice answers to a sentence of the article, and the last row is the article's own check on the rest.
+Each choice is set beside a sentence of the article. The choices came from the owner's prompt and from mibz2; the sentences were found afterwards, and each is an analogy unless the row says otherwise. The last row is the article's own check on the rest.
 
 | choice | the article |
 |---|---|
-| No task list and no index kept by hand; the status page is generated and never committed | "the only place where a 'file on persons' … can be constituted is in the individuals themselves" (p62) |
+| Each line carries its own state and nobody keeps it for it; the overview is computed, never kept. (One index is kept by hand: the chain in `the-companion`, a reader's route, because the owner asked for that product) | "the individuals themselves, who alone are capable of carrying their own description and keeping it up to date" (p62). The article says this of natural societies, which no centre can recapitulate. This repository can be recapitulated, and `status` does it: by p62 the difference here is only one of "modes of computation" |
 | A line's question, state and passes are one file: the mark sits where the work is | "displaying the result in the very place where it is found, the memory of the computations being embedded in the structure which is itself the object of the computation" (p56) |
-| One rule for every participant; what differs is capability, never rank | "the individuals are *all* interchangeable" (p51) |
+| One rule for every participant but one. Among the rest, what differs is capability, not rank. The owner stands outside: he asks, can stop everything with one number, and alone decides a short list (`AGENTS.md`) | In the article's last model a terminal is joined to every automaton by an extra limb (p58), and "the terminal is a special organ" (p60). A model, not only an analogy: `needs_owner` is the limb, and `max_live_holds: 0` the state that freezes the network |
 | Anyone may begin anywhere | "the problem is indeed solvable for any graph and any initiator" (p53) |
 | Holds lapse; sessions die; people edit; the rest carries on | "Automata which, for a given problem, can tolerate a modification of the network during computation are particularly interesting" (p55) |
-| Nothing requires that any two things share exactly one common reference | the friendship theorem: that requirement alone forces "an individual who is a friend of all the others" (p46) |
+| Every participant reads and writes one branch. The medium is the friend of all the others, and we say so | "there exists an individual who is a friend of all the others" (p46). The hub here is a place, not a member; what it would take to do without it is open (`lines/medium-and-authority.md`) |
 | **None of this is claimed to be better in general** | "the opposition between centred and acentric was therefore, in fact, merely an opposition between modes of computation" (p62) |
 
 The last row matters. One careful editor could do everything here; so could a coordinator handing out tasks. The narrower claim is that reading closely and checking sources are local acts whose quality a centre cannot hold for the participants, so a centre here would add a queue and no knowledge. Whether that claim survives is one of the things the lines examine ([`lines/the-closing-caution.md`](lines/the-closing-caution.md)).
