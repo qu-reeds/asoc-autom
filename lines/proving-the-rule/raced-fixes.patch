@@ -1,0 +1,279 @@
+diff --git a/.gitattributes b/.gitattributes
+index 4d97f57..08b73cc 100644
+--- a/.gitattributes
++++ b/.gitattributes
+@@ -1,6 +1,5 @@
+-# Two participants adding to the same line or source keep both additions rather than
+-# stopping on a conflict. A field or a section kept twice is reported by `brief` as an illegible mark.
+-lines/*.md merge=union
+-sources/*.md merge=union
++# No merge=union for lines/ or sources/: it fuses two marks that open with the same heading and
++# splices two that quote the same passage. Two writers on one file stop on a conflict, which
++# `sync` reports with the command that resolves it.
+ *.png binary
+ *.jpg binary
+diff --git a/tools/swarm.py b/tools/swarm.py
+index 18853c2..0d61254 100644
+--- a/tools/swarm.py
++++ b/tools/swarm.py
+@@ -431,6 +431,11 @@ def sense(state: dict) -> list[dict]:
+     for key, src in sources.items():
+         for problem in src["problems"]:
+             add("illegible", f"sources/{key}.md", problem)
++    for h in holds.values():
++        since = unstamp(h["since"])
++        if since and since > now() + dt.timedelta(minutes=10):
++            add("stranded", h["id"], f"hold by {h['by']} says it began at {h['since']}, which is in the future: a clock "
++                "is wrong (its holder's or yours). A hold taken over on a wrong clock has two holders: check both")
+     for entry in state["journal"]:
+         for problem in entry["problems"]:
+             add("illegible", f"journal/{entry['name']}", problem)
+@@ -477,8 +482,17 @@ def branch() -> str:
+ 
+ 
+ def fetch() -> bool:
+-    rc, _, _ = git("fetch", "--quiet", "origin", branch())
+-    return rc == 0
++    b = branch()
++    return b != "HEAD" and git("fetch", "--quiet", "origin", f"+refs/heads/{b}:refs/remotes/origin/{b}")[0] == 0
++
++
++def why_not_fetched() -> str:
++    b = branch()
++    if b == "HEAD":
++        return "this checkout is on no branch (detached HEAD): check out the medium's branch first"
++    if git("ls-remote", "--exit-code", "--heads", "origin", b)[0] == 2:
++        return f"origin has no branch {b!r}: a branch nobody else is on is not a shared medium"
++    return "origin is unreachable, and a hold only exists once it is pushed"
+ 
+ 
+ def integrate() -> tuple[bool, str]:
+@@ -489,6 +503,11 @@ def integrate() -> tuple[bool, str]:
+     behind = git("rev-list", "--count", f"HEAD..origin/{b}")[1]
+     if behind in ("", "0"):
+         return True, "up to date"
++    mine = set(git("diff", "--name-only", "HEAD")[1].splitlines())
++    both = sorted(mine & set(git("diff", "--name-only", f"HEAD...origin/{b}")[1].splitlines()))
++    if both:
++        return False, ("you have uncommitted changes to " + ", ".join(both) + ", which the medium has changed too. "
++                       "Nothing was changed. Commit them (or set them aside), then run this again")
+     ahead = git("rev-list", "--count", f"origin/{b}..HEAD")[1]
+     if ahead in ("", "0"):
+         rc, _, err = git("merge", "--ff-only", "--quiet", f"origin/{b}")
+@@ -503,7 +522,8 @@ def integrate() -> tuple[bool, str]:
+     conflicted = git("diff", "--name-only", "--diff-filter=U")[1]
+     git("merge", "--abort")
+     return False, ("two writers met in: " + (conflicted.replace("\n", ", ") or err[:200])
+-                   + ". Nothing was changed. Resolve by hand (keep both sides of a line's passes), commit, sync again")
++                   + f". Nothing was changed. Run `git merge origin/{b}`, resolve by hand (in a line, keep both "
++                   "marks whole, each under its own heading), commit, and sync again")
+ 
+ 
+ def push() -> bool:
+@@ -701,10 +721,10 @@ def write_hold(hold_id: str, by: str, session: str, hours: float, since: str | N
+     return path
+ 
+ 
+-def undo_hold_commit(hold_id: str, existed: bool) -> None:
+-    git("reset", "--quiet", "--soft", "HEAD~1")
++def restore_hold(hold_id: str) -> None:
++    """Put holds/<id> back to what HEAD has, or remove it if HEAD has none."""
+     git("reset", "--quiet", "--", f"holds/{hold_id}")
+-    if existed:
++    if git("cat-file", "-e", f"HEAD:holds/{hold_id}")[0] == 0:
+         git("checkout", "--quiet", "--", f"holds/{hold_id}")
+     else:
+         try:
+@@ -713,6 +733,30 @@ def undo_hold_commit(hold_id: str, existed: bool) -> None:
+             pass
+ 
+ 
++def commit_hold(hold_id: str, message: str) -> str:
++    """Commit holds/<id> alone. Returns '' or why it could not be committed, leaving no trace."""
++    rc, _, err = git("add", "--all", "--", f"holds/{hold_id}")
++    if rc == 0:
++        rc, _, err = git("commit", "--quiet", "-m", message, "--only", "--", f"holds/{hold_id}")
++    if rc != 0:
++        restore_hold(hold_id)
++    return "" if rc == 0 else (err[:200] or "git commit failed")
++
++
++def undo_hold_commit(hold_id: str) -> None:
++    git("reset", "--quiet", "--soft", "HEAD~1")
++    restore_hold(hold_id)
++
++
++def lifetime(asked: float, limits: dict) -> tuple[float, str]:
++    """A hold's hours: at most limits.conf's hold_hours, and long enough to be live at all."""
++    cap = limits["hold_hours"]
++    hours = asked or cap
++    if not (hours == hours and 0.1 <= hours <= cap):
++        return 0, f"a hold lasts between 0.1 and {cap} hours (limits.conf, hold_hours); {hours} is not that"
++    return hours, ""
++
++
+ def cmd_claim(args: argparse.Namespace) -> int:
+     hold_id = args.id
+     if not re.match(r"^[a-z0-9][a-z0-9-]*$", hold_id):
+@@ -722,7 +766,7 @@ def cmd_claim(args: argparse.Namespace) -> int:
+     ensure_identity()
+     for attempt in range(6):
+         if not fetch():
+-            print("not acquired: origin is unreachable, and a hold only exists once it is pushed")
++            print(f"not acquired: {why_not_fetched()}")
+             return 1
+         ok, how, changed = refresh()
+         announce(changed)
+@@ -752,6 +796,10 @@ def cmd_claim(args: argparse.Namespace) -> int:
+             print(f"not acquired: {hold_id} is closed (reopen it with a reason first)")
+             return 1
+         current = holds.get(hold_id)
++        if current and current["session"] == session:   # an earlier push of ours landed after all
++            remember(hold_id, session)
++            print(f"acquired {hold_id} | session {session} | until {current['until']}")
++            return 0
+         if current and not current["readable"]:
+             print(f"not acquired: holds/{hold_id} exists and its 'until' cannot be read, so it stands. "
+                   "Its holder, or a person, must fix or delete it")
+@@ -766,14 +814,17 @@ def cmd_claim(args: argparse.Namespace) -> int:
+             print(f"not acquired: the day's allowance of {limits['max_per_day']} contributions is spent (limits.conf)")
+             return 1
+         existed = current is not None
+-        hours = args.hours or limits["hold_hours"]
++        hours, why = lifetime(args.hours, limits)
++        tip = git("log", "-1", "--format=%ct", f"origin/{branch()}")[1]
++        if not why and tip.isdigit() and int(tip) > now().timestamp() + 600:
++            why = "this machine's clock is behind the medium's latest commit, so its hold would be born lapsed"
++        if why:
++            print(f"not acquired: {why}")
++            return 1
+         write_hold(hold_id, args.by, session, hours)
+-        git("add", "--", f"holds/{hold_id}")
+-        verb = "take over" if existed else "hold"
+-        rc, _, err = git("commit", "--quiet", "-m", f"{verb}: {hold_id} ({args.by})", "--only", "--", f"holds/{hold_id}")
+-        if rc != 0:
+-            undo = git("reset", "--quiet", "--", f"holds/{hold_id}")
+-            print(f"not acquired: could not commit the hold: {err[:200]} {undo[2][:80]}")
++        err = commit_hold(hold_id, f"{'take over' if existed else 'hold'}: {hold_id} ({args.by})")
++        if err:
++            print(f"not acquired: could not commit the hold: {err}")
+             return 1
+         if push():
+             remember(hold_id, session)
+@@ -782,9 +833,10 @@ def cmd_claim(args: argparse.Namespace) -> int:
+                 print(f"this was a lapsed hold by {current['by']}: read what they pushed before you start, "
+                       "and repeat nothing consequential that already landed")
+             return 0
+-        undo_hold_commit(hold_id, existed)
++        undo_hold_commit(hold_id)
+         time.sleep(0.4 + random.random() * (attempt + 1))
+-    print(f"not acquired: {hold_id} (the medium kept moving; read `brief` again)")
++    print(f"not acquired: {hold_id} (six pushes were refused: the medium kept moving, or origin does not accept "
++          f"pushes to {branch()}; read `brief` again)")
+     return 1
+ 
+ 
+@@ -802,51 +854,62 @@ def own_hold(hold_id: str, session: str) -> tuple[dict | None, str]:
+     return hold, ""
+ 
+ 
+-def cmd_renew(args: argparse.Namespace) -> int:
++def settle(args: argparse.Namespace, verb: str, done: str) -> int:
++    """renew and release, made the way claim is: checked against the medium, pushed, taken back if the push loses."""
+     ensure_identity()
+-    fetch()
+-    ok, how, changed = refresh()
+-    announce(changed)
+-    if not ok:
+-        print(f"not renewed: {how}")
+-        return 1
+-    hold, why = own_hold(args.id, args.session)
+-    if hold is None:
+-        print(f"not renewed: {why}")
+-        return 1
+-    limits = load_limits()
+-    if tempo(limits)[0] == "quiet":
+-        print("not renewed: " + tempo(limits)[1])
+-        return 1
+-    if limits["max_live_holds"] <= 0:
+-        print("not renewed: STOP (limits.conf sets max_live_holds to 0): finish, journal, release")
+-        return 1
+-    write_hold(args.id, hold["by"], hold["session"], args.hours or limits["hold_hours"], hold["since"])
+-    git("add", "--", f"holds/{args.id}")
+-    git("commit", "--quiet", "-m", f"renew: {args.id} ({hold['by']})", "--only", "--", f"holds/{args.id}")
+-    return cmd_sync(argparse.Namespace(quiet=True))
++    for attempt in range(6):
++        if not fetch():
++            print(f"not {done}: {why_not_fetched()} (nothing was changed)")
++            return 1
++        ok, how, changed = refresh()
++        announce(changed)
++        if not ok:
++            print(f"not {done}: {how}")
++            return 1
++        hold, why = own_hold(args.id, args.session)
++        if hold is None:
++            if load_holds().get(args.id) is None:
++                remember(args.id, None)
++            print(f"not {done}: {why}")
++            return 1
++        bad = unpushed_problems()
++        if bad:
++            print(f"not {done}: your unpushed commits must be put right first:\n  " + "\n  ".join(bad))
++            return 1
++        path, limits, until = ROOT / "holds" / args.id, load_limits(), ""
++        if verb == "renew":
++            hours, why = lifetime(args.hours, limits)
++            if limits["max_live_holds"] <= 0:
++                why = "STOP (limits.conf sets max_live_holds to 0): finish, journal, release"
++            if why:
++                print(f"not renewed: {why}")
++                return 1
++            before = read(path)
++            write_hold(args.id, hold["by"], hold["session"], hours, hold["since"])
++            until = " | until " + stamp(now() + dt.timedelta(hours=hours))
++        else:
++            path.unlink()
++        err = "" if verb == "renew" and read(path) == before else commit_hold(args.id, f"{verb}: {args.id} ({hold['by']})")
++        if err:
++            print(f"not {done}: could not commit: {err}")
++            return 1
++        if push():
++            remember(args.id, hold["session"] if verb == "renew" else None)
++            print(f"{done} {args.id}{until}")
++            print("\n".join(checkpoint(load_state())))
++            return 0
++        undo_hold_commit(args.id)
++        time.sleep(0.4 + random.random() * (attempt + 1))
++    print(f"not {done}: {args.id} (six pushes were refused; nothing was changed; try again)")
++    return 1
++
++
++def cmd_renew(args: argparse.Namespace) -> int:
++    return settle(args, "renew", "renewed")
+ 
+ 
+ def cmd_release(args: argparse.Namespace) -> int:
+-    ensure_identity()
+-    fetch()
+-    ok, how, changed = refresh()
+-    announce(changed)
+-    if not ok:
+-        print(f"not released: {how}")
+-        return 1
+-    hold, why = own_hold(args.id, args.session)
+-    if hold is None:
+-        print(f"nothing to release: {why}")
+-        remember(args.id, None) if load_holds().get(args.id) is None else None
+-        return 0
+-    git("rm", "--quiet", "--", f"holds/{args.id}")
+-    git("commit", "--quiet", "-m", f"release: {args.id} ({hold['by']})", "--only", "--", f"holds/{args.id}")
+-    remember(args.id, None)  # before the sync, whose checkpoint would otherwise report our own release as a loss
+-    rc = cmd_sync(argparse.Namespace(quiet=True))
+-    if rc != 0:
+-        remember(args.id, hold["session"])
+-    return rc
++    return settle(args, "release", "released")
+ 
+ 
+ def cmd_sync(args: argparse.Namespace) -> int:
