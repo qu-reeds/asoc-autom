@@ -14,9 +14,9 @@
   "outcome_branch": "claude/flux-a262f4fa",
   "attempts": 30,
   "started": 30,
-  "archived": 20,
-  "unarchived": 10,
+  "archived": 29,
+  "unarchived": 1,
   "blocked": 0,
-  "updated_at": "2026-11-28T19:41:19Z",
-  "reason": "allowance exhausted (30/30) at 19:41Z; recruitment stopped; custody-only until 21:16Z. flux_max_live raised to 20 by owner for the next run"
+  "updated_at": "2026-11-28T19:48:46Z",
+  "reason": "draining; 29 archived, 1 working (holds shallow-clones-and-history); integrated"
 }
