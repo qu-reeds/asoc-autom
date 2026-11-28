@@ -12,11 +12,11 @@
     "claude_ceiling": 49
   },
   "outcome_branch": "claude/flux-a262f4fa",
-  "attempts": 10,
+  "attempts": 11,
   "started": 10,
-  "archived": 0,
-  "unarchived": 10,
+  "archived": 10,
+  "unarchived": 0,
   "blocked": 0,
-  "updated_at": "2026-11-28T19:18:56Z",
-  "reason": "wave 1: live cap 10 at 19:18Z; next check 19:24Z"
+  "updated_at": "2026-11-28T19:27:08Z",
+  "reason": "checkpoint 19:25: 10 archived, integrated at e73de1b, feedback referred as seed; admitting 11"
 }
