@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """How often did a hold lapse without release, and how long did a lapsed hold stand?
 
-Walks every non-merge commit on every fetched ref that touches holds/ (refuses a
+Walks every non-merge commit on every fetched ref that touches holds/, with
+--full-history so that a side branch whose holds net to nothing is not pruned (refuses a
 shallow clone), and keys each hold by (file, session). For each it takes the
 earliest commit adding it, the latest `until:` written for it (renewals), and the
 earliest commit removing it (by author time). Commit times are author times,
@@ -31,7 +32,7 @@ now = datetime.now(timezone.utc)
 if "--now" in sys.argv:
     now = ts(sys.argv[sys.argv.index("--now") + 1])
 
-log = git("log", "--all", "--no-merges", "--reverse", "--format=%x1e%H %at", "-p",
+log = git("log", "--all", "--full-history", "--no-merges", "--reverse", "--format=%x1e%H %at", "-p",
           "--unified=0", "--", "holds/")
 holds = {}  # (file, session) -> dict
 for chunk in log.split("\x1e")[1:]:
@@ -124,7 +125,7 @@ import os
 marks = {}
 def mark_times(name):
     if name not in marks:
-        out = git("log", "--all", "--no-merges", "--format=%at", "--", f"lines/{name}.md")
+        out = git("log", "--all", "--full-history", "--no-merges", "--format=%at", "--", f"lines/{name}.md")
         marks[name] = sorted(datetime.fromtimestamp(int(x), timezone.utc) for x in out.split())
     return marks[name]
 to_first, first_to_end, empty = [], [], 0

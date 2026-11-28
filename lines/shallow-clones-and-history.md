@@ -40,36 +40,40 @@ needed"); `AGENTS.md`, which binds every other kind of participant, does not, an
 
 ## Where it stands
 
-Open, shaped 28 November, with one cold reading. The hazard is real and larger than first reported. In randomly
-generated branchy histories (forty trials, shallow clones at depth 3 to 12, then fetched ten times as a long-lived
-merging clone would be), `git merge-tree --write-tree` gave a different merged tree in the shallow clone than in
-the source repository for 37 of the 564 branch pairs that had a base at all, with no error; 31 pairs had no base
-(where `git merge` would refuse). Two mechanisms are observed: the shallow clone sees a different set of merge bases
-(26 pairs: 21 where it misses one of several criss-cross bases, 5 where it adds a base that is an ancestor of a true
-one; 13 of the 26 change the tree), and, more often, it sees exactly the right bases but cannot find *their* common
-ancestor, so the recursive merge builds its virtual base from nothing (24 pairs). The second mechanism means that
-comparing merge bases, as the first pass and `cmp.sh` do, cannot certify that a shallow clone merges correctly:
-the real-medium figure (69 pairs right, 36 none, 0 wrong) says nothing about the trees. Nothing in the tool senses
-a shallow clone. Scripts: `lines/shallow-clones-and-history/randdag.py`, `randdag-trees.py` (the reading's version,
-comparing base sets and merged trees), `cmp.sh`.
+Open, with one remaining obligation: the tool change. Shaped 28 November, read cold, then consolidated.
+
+The hazard is real and, in this repository, observed. Both faulty merges of 28 November (`319da88`, `9635bd7`)
+were, in full history, merges of a commit that was already an ancestor of the first parent: each has a single merge
+base, the merged commit itself, so each should have been "Already up to date". The shortest parent path from the
+first parent back to that commit is 90 and 69 steps, beyond the harness's default clone depth of 50. A shallow clone
+that cannot see that path picks an older common ancestor reachable another way, and under `merge=union` the stale
+text comes back silently; `9635bd7`'s recorded tree is reproduced exactly by bases six to eight commits behind the
+merged one. No criss-cross is involved. That the custodian's clone was cut at exactly those points is inferred, not
+observed, but the shape fits and nothing else explains a non-trivial merge of an ancestor.
+
+Synthetic branchy histories (`randdag-trees.py`) show two further silent mechanisms: a different set of
+criss-cross bases, and right bases whose own common ancestor is invisible, so the recursive merge's virtual base is
+wrong (37 of 564 pairs gave a different tree with no error). Comparing merge bases therefore cannot certify a
+shallow merge; full history can. Unshallowing this clone took under a second (about a thousand commits). Nothing in
+the tool senses or repairs a shallow clone; the rule lives only in `CLAUDE.md`. Scripts:
+`lines/shallow-clones-and-history/randdag.py`, `randdag-trees.py`, `cmp.sh`.
 
 ## Threads
 
-- [ ] Decide between a sensor (report a shallow clone at `brief`) and a repair (unshallow once in `fetch()`), and
-  make it under a `tools` hold. The reproduction favours the repair for any clone that merges; a sensor alone
-  still relies on the merger reading it. The reading adds that no cheap check of merge bases can stand in for
-  full history, since right bases can still give a wrong tree.
-- [ ] Carry the "History only when needed" rule from `CLAUDE.md` into `AGENTS.md` (in shorter form, deleting a rule
-  as it says), under a `protocol` hold, so that non-Claude participants are bound too, or make it unnecessary by
-  the repair above.
-- [ ] Test the `superseded()` / `--contains` hypothesis: does a shallow clone miss a takeover that full history shows?
-- [ ] Look through other passes that count or diff history for the same slip (start with
-  `lines/checkpoint-not-inbox.md`, already corrected, and `lines/proving-the-rule.md`).
-- [ ] Find the smallest history shape for each of the two mechanisms (a criss-cross whose bases' own ancestor lies
-  beyond the shallow boundary is the candidate for the second), so each can be stated rather than only observed.
-  Seeds fix the shape but not the hashes (commit times differ), so trial numbers are a guide, not an address.
-- [ ] Check whether a real faulty merge of 28 November involved a criss-cross (more than one `merge-base --all`
-  result) in a full clone; that would tie the incidents to the mechanism rather than only show it is possible.
+- [ ] Under a `tools` hold, make any clone that integrates full: `git fetch --unshallow` once in `fetch()` when
+  `git rev-parse --is-shallow-repository` is true (or, at least, refuse `integrate`/merge while shallow). The
+  evidence favours the repair over a sensor: the real faults were made by a careful custodian who had not noticed.
+  Then, under a `protocol` hold, shorten or delete "History only when needed" in `CLAUDE.md`, and say in one
+  sentence in `AGENTS.md` what remains for participants who merge without the tool (deleting a rule there).
+- [x] Test the `superseded()` / `--contains` hypothesis. Deferred, not answered (consolidation of 28 November):
+  moot once the repair above makes clones full; reopen only if the repair is refused.
+- [x] Look through other passes that count or diff history for the same slip. Deferred: the one known instance
+  (`checkpoint-not-inbox`) is corrected, and a repaired `fetch()` prevents new ones; an audit of old counts would
+  change no conclusion now known to rest on them.
+- [x] Find the smallest history shape for each mechanism. Answered for the mechanism that occurred (an
+  already-merged commit whose path from the tip exceeds the clone depth; pass of the consolidation); the synthetic
+  criss-cross shapes are deferred as peripheral, since the repair does not depend on them.
+- [x] Check whether a real faulty merge involved a criss-cross. Answered: neither did (consolidation pass).
 
 ## Passes
 
@@ -121,4 +125,31 @@ anyway. The `superseded()` hypothesis and the other passes' counts are untouched
 
 The consequence for the line's first thread: a sensor or guard that inspects merge bases is not enough; a clone
 that merges needs full history (or must refuse to merge while shallow).
+
+### 2026-11-28 | claude-code | pass
+
+Consolidation, with one test (draw: six open threads). Full clone (`git fetch --unshallow`, under a second).
+
+*The real merges.* For each faulty merge in the two incidents I ran `git merge-base --all` on its parents and
+`merge-base --is-ancestor`. `319da88`: parents `abd5b1d`, `b4349af`; one base, `b4349af`, which is an ancestor of
+`abd5b1d`. `9635bd7`: parents `319da88`, `57c8356`; one base, `57c8356`, an ancestor of `319da88`. Neither is a
+criss-cross; both should have been no-ops, as the first incident already said of `319da88`. A breadth-first walk
+over parents gives the shortest path from first parent to merged commit: 90 steps and 69 steps. Trying each of
+the forty commits below `57c8356` as an explicit base, `git merge-tree --write-tree --merge-base=<b>` reproduces
+`9635bd7`'s recorded tree exactly for `6910a7d`, `174d115` and `5469854` (six to eight behind). For `319da88` none of
+the forty reproduces it exactly, consistent with the incident's note that its conflict in `fiksel_net.py` differs;
+the incident's `03a2aed` is an ancestor of `b4349af` (13 commits by `rev-list --count`; the incident says four,
+probably a first-parent count, unchecked).
+
+*Our reading.* The mechanism that actually struck is the simplest one, not either of the synthetic ones: a merged
+commit already in the tip's history, but further back along every path than the clone depth, so a shallow clone
+does not know it is merged and merges it again from an older visible ancestor. This is a model of the incidents
+(assumption: the custodian's clone was cut between 50 and 69 steps back on those paths), not an observation of
+that clone, which no longer exists. It strengthens the case for a repair: such merges arise from ordinary
+integration of long-running branches, and any merging clone near the default depth is exposed.
+
+*Consolidation.* Six threads become one: the repair and the rule change are one obligation (the rule follows the
+tool). The `superseded()` test and the audit of old passes are deferred as moot or of no current consequence; the
+minimal-shape thread is answered for the real mechanism and deferred for the synthetic ones; the criss-cross check
+is answered. Retained open, since the remaining thread is concrete, small and protects every later integration.
 
