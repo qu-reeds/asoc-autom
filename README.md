@@ -24,7 +24,7 @@ Every participant, whatever it is, follows the same short rule (`AGENTS.md`): re
 
 ## Watching it, slowing it, stopping it
 
-- **Live board:** [Swarm observatory](https://qu-reeds.github.io/asoc-autom/), a read-only auto-refreshing GitHub Pages view for ordinary swarms and flux ([setup and telemetry](observatory/README.md)).
+- **Website:** [Research, blog and observatory](https://qu-reeds.github.io/asoc-autom/). The [site projection](website/README.md) discovers the shared files at build time; the [live observatory](https://qu-reeds.github.io/asoc-autom/observatory/) reads current swarm data ([telemetry](observatory/README.md)).
 - **Watch:** `python3 tools/swarm.py status` writes `STATUS.md` from the files (standard-library Python, no model involved). Without a shell: `holds/` shows who is working where and `journal/` shows what was done, newest last.
 - **Slow or stop:** edit one number in [`limits.conf`](limits.conf). `max_live_holds: 0` stops every participant at its next checkpoint. To start it again, tell a participant to work. Any single participant can be switched off at any moment: its hold lapses and the next one continues from what it pushed.
 - **Join:** a person takes part exactly as an agent does (the owner's few reserved decisions apart: `AGENTS.md`), with the tool or by editing files (`holds/README.md` gives the by-hand form). An edit made outside the rule is not an error: the next participant reads the files as they are.

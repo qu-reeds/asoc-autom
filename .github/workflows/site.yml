@@ -1,0 +1,56 @@
+name: Documentation site
+on:
+  push:
+    branches: [master]
+    paths-ignore:
+      - 'holds/**'
+      - 'flux/run.json'
+      - 'flux/feedback.json'
+      - 'observatory/runs/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: asoc-autom-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Test projection
+        run: python3 website/test_build.py
+      - name: Prepare sources
+        run: python3 website/build.py
+      - name: Install the mibz2 documentation toolchain
+        run: python -m pip install zensical==0.0.71
+      - name: Build
+        # Research is a working medium; imperfect links or incomplete citations are
+        # not a reason to block a deployment, much less a research contribution.
+        run: zensical build --clean
+      - name: Verify key pages
+        run: |
+          test -s site/index.html
+          test -s site/blog/index.html
+          test -s site/observatory/index.html
+          test -s site/observatory/live.html
+          touch site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

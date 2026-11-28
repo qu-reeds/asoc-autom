@@ -1,3 +1,7 @@
 STATUS.md
 __pycache__/
 *.pyc
+
+# Generated documentation projection and output
+/.site-build/
+/site/

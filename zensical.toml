@@ -1,0 +1,57 @@
+[project]
+site_name = "Acentric automata"
+site_description = "A reading of Rosenstiehl and Petitot, and an evolving stigmergic swarm substrate."
+site_url = "https://qu-reeds.github.io/asoc-autom/"
+repo_name = "qu-reeds/asoc-autom"
+repo_url = "https://github.com/qu-reeds/asoc-autom"
+docs_dir = ".site-build/docs"
+site_dir = "site"
+# Intentionally no nav: Zensical discovers the projected directory tree.
+extra_css = ["assets/stylesheets/extra.css", "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"]
+extra_javascript = ["https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js", "assets/javascripts/katex.js"]
+
+[project.markdown_extensions.abbr]
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.def_list]
+[project.markdown_extensions.footnotes]
+[project.markdown_extensions.md_in_html]
+[project.markdown_extensions.tables]
+[project.markdown_extensions.toc]
+permalink = true
+[project.markdown_extensions.pymdownx.arithmatex]
+generic = true
+[project.markdown_extensions.pymdownx.details]
+[project.markdown_extensions.pymdownx.highlight]
+pygments_lang_class = true
+[project.markdown_extensions.pymdownx.inlinehilite]
+[project.markdown_extensions.pymdownx.superfences]
+[project.markdown_extensions.pymdownx.tasklist]
+custom_checkbox = true
+[project.plugins.search]
+
+[project.theme]
+variant = "modern"
+language = "en"
+font.code = "IBM Plex Mono"
+font.text = "IBM Plex Sans"
+features = ["content.code.copy", "navigation.footer", "navigation.indexes", "navigation.top", "toc.follow", "search.highlight", "search.suggest"]
+
+[project.theme.icon]
+repo = "fontawesome/brands/github"
+
+[[project.theme.palette]]
+accent = "custom"
+media = "(prefers-color-scheme: light)"
+primary = "custom"
+scheme = "default"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+accent = "custom"
+media = "(prefers-color-scheme: dark)"
+primary = "custom"
+scheme = "slate"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to light mode"

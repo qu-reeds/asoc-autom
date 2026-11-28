@@ -1,0 +1,15 @@
+/* Palette and fonts follow mibz2; no decoder-specific styles. */
+:root > * {
+  --md-primary-fg-color: #0f6e74;
+  --md-primary-fg-color--light: #1a8a91;
+  --md-primary-fg-color--dark: #0a5459;
+  --md-accent-fg-color: #0f6e74;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #f2b544;
+  --md-primary-fg-color--light: #f6c76c;
+  --md-primary-fg-color--dark: #d99a26;
+  --md-accent-fg-color: #f6c76c;
+}
+.md-typeset table:not([class]) { display: table; width: 100%; }
+.md-typeset img { max-width: 100%; height: auto; }
