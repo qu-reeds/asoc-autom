@@ -499,6 +499,35 @@ def load_journal() -> list[dict]:
     return entries
 
 
+def load_incidents() -> list[dict]:
+    """Immutable observations and separate review receipts; reporting needs no hold."""
+    root = ROOT / "incidents"
+    entries = []
+    for path in sorted(root.glob("*.md")):
+        if path.name == "README.md" or path.name.startswith("review-"):
+            continue
+        meta, body, problems = parse_marked(read(path))
+        kind = meta.get("kind", "").strip()
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", kind):
+            problems.append("missing or invalid kind (use a short lowercase hyphenated class)")
+            kind = "unclassified"
+        operation = meta.get("operation", "").strip()
+        if not operation or not body.strip():
+            problems.append("missing operation or incident evidence")
+        receipt = root / f"review-{path.name}"
+        reviewed = False
+        if receipt.is_file():
+            review, explanation, errors = parse_marked(read(receipt))
+            reviewed = (not errors and review.get("report") == path.name
+                        and review.get("disposition") in ("transient", "duplicate", "tracked", "resolved")
+                        and bool(explanation.strip()))
+            if not reviewed:
+                problems.append(f"invalid review receipt {receipt.name}; observation remains unreviewed")
+        entries.append({"name": path.name, "kind": kind, "operation": operation,
+                        "reviewed": reviewed, "problems": problems})
+    return entries
+
+
 def strays() -> list[tuple[str, str]]:
     out: list[tuple[str, str]] = []
     for path in sorted((ROOT / "lines").glob("*")):
@@ -538,6 +567,7 @@ def load_state() -> dict:
         "holds": load_holds(),
         "sources": load_sources(),
         "journal": load_journal(),
+        "incidents": load_incidents(),
         "strays": strays(),
     }
 
@@ -557,6 +587,20 @@ def sense(state: dict) -> list[dict]:
     def add(kind: str, subject: str, why: str, take: bool = False, priority: int = 3) -> None:
         out.append({"kind": kind, "subject": subject, "why": why, "take": take, "priority": priority})
 
+    # Observations are evidence, not tasks. Group by class so repeated failures are visible.
+    incidents: dict[str, list[dict]] = {}
+    for incident in state.get("incidents", []):
+        for problem in incident["problems"]:
+            add("illegible", f"incidents/{incident['name']}", problem)
+        if not incident["reviewed"]:
+            incidents.setdefault(incident["kind"], []).append(incident)
+    for kind, reports in incidents.items():
+        names = ", ".join(r["name"] for r in reports[:3])
+        if len(reports) > 3:
+            names += ", ..."
+        add("incident", kind, f"{len(reports)} unreviewed operational report(s): {names}. "
+            "Read the evidence; account for it under the ordinary hold and leave review receipts "
+            "(incidents/README.md). Not an assignment.")
     for ln in lines.values():
         if ln["needs_owner"]:
             add("owner", ln["id"], ln["needs_owner"])
@@ -653,7 +697,7 @@ def sense(state: dict) -> list[dict]:
     return out
 
 
-RANK = ["owner", "stranded", "resume", "reading", "open", "settle", "unsourced", "crowded", "thin", "unmined", "illegible"]
+RANK = ["owner", "incident", "stranded", "resume", "reading", "open", "settle", "unsourced", "crowded", "thin", "unmined", "illegible"]
 
 
 def ranked(pressures: list[dict]) -> list[dict]:

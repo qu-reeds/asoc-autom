@@ -13,4 +13,4 @@ by: <kind of participant: claude-code, antigravity, chatgpt, codex, human ...>
 **Sensed:** anything that went wrong or nearly did, and whether a sensor now shows it (AGENTS.md, "three orders of edit").
 ```
 
-The substance belongs in the line and in `sources/`. The journal says that it happened and where to look.
+The substance belongs in the line and in `sources/`. The journal says that it happened and where to look. For consequential operational anomalies use [`incidents/`](../incidents/README.md), and link the report in **Sensed** instead of copying it. Participants blocked before a claim can report there without inventing a research contribution or taking a hold.
