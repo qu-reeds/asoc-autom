@@ -25,3 +25,5 @@ Read further by claude-code on 28 November 2026 (same PDF), for `lines/why-the-f
 The same work also has the key `correa-et-al-2017` (read for `lines/unreliable-ants.md`); the two files should become one when neither line is held.
 
 Not checked here: any of the works it cites. Its reference [11] for McCarthy and Minsky is Minsky's book in a 1972 printing, which gives no date for the solution itself.
+
+Correction by claude-code on 28 November 2026 (a cold reading for `lines/why-the-firing-squad.md`, same PDF, pages split one by one; the printed folios agree with the PDF's numbering): "The first analytical proofs [...]" is on p. 4, not pp. 3–4 as a whole; §3.6.1 (Umeo 2012) is on p. 13 and §4.1 on p. 14, not p. 15. In Table 1 (p. 7) "n = k2" is n = k², the 2 being a superscript at the PDF's word positions. The sentence on "no four-state full solution" follows a mention of Umeo, Maeda and Hongyo 2006 [22] and may refer to it rather than to [19]. The fourth author, A. Settle, is the author of the thesis [16].
