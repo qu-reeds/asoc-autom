@@ -61,6 +61,11 @@ reaches the other fifty-four and a walk round it takes 108 steps. Counting Markd
 into six pieces. The correspondence of this ordering to p56 is a model, with its assumptions stated in the pass.
 No session of the syllabus has yet been written.
 
+A cold reading of the same day confirmed every quotation from the PDF and the article, but found that the
+pass's graph figures reproduce only if the line's own file is left out: its text names the one isolated line in
+backticks, and so joins it. On the medium today there are 58 lines, one piece, radius 3, diameter 5 and
+twenty-one centres. The "each edge twice" of the walk is a reading of figure 7, not a sentence of the article.
+
 ## Threads
 
 - [ ] Draft three sessions as triples (page of *A Thousand Plateaus*, article anchor, result of computing with its source), each typed as identity, model or analogy, taking only correspondences another line has already checked: pp. 16–18 with p49–p53 ([what Deleuze and Guattari took](what-deleuze-and-guattari-took.md)); p. 21 ("without a General and without an organizing memory or central automaton") with p55–p56 ([from the line to any graph](from-the-line-to-any-graph.md)); pp. 21–22 (plateaus, "columns of tiny ants") with [tasks and plateaus](tasks-and-plateaus.md) and [stigmergy since Grassé](stigmergy-since-grasse.md). Say for each where it breaks.
@@ -69,7 +74,9 @@ No session of the syllabus has yet been written.
 - [ ] Six pieces by links, one by backtick mentions: the rule "when two lines meet, say so in both, with a link" (`lines/README.md`) is not kept for at least five lines. Whether that wants a sensor belongs to whoever holds `tools`; record the observation there as a seed if no one has.
 - [ ] Locate Alexander (1965) and read it: is the semilattice an identity with any structure in the article (the connected graph of p50), a model of the plateau's "arborescent culture", or neither?
 - [ ] Read p. 15 in the French (Minuit, 1980). Needs `library` or a reachable copy, as in [what Deleuze and Guattari took](what-deleuze-and-guattari-took.md).
-- [ ] A cold reading of the pass of 28 November: recheck the three quotations against the PDF's pages (pp. 15, 20, 22), and rerun the script.
+- [x] A cold reading of the pass of 28 November: recheck the three quotations against the PDF's pages (pp. 15, 20, 22), and rerun the script. (Reading of 28 November.)
+- [ ] The observer effect: a mention is an edge, so reporting the graph changes it, and joins exactly the lines reported as alone. Decide whether the script should leave out the file running it (or all of `tired-of-trees`), or count only mentions in passes and threads, and say which graph the syllabus is ordered by.
+- [ ] Record each figure with the commit it was computed at, so a later reader can rerun it; the table of the first pass gives none.
 
 ## Passes
 
@@ -121,3 +128,61 @@ actually passes (third thread). The graph is a tracing of the repository; whethe
 what the first two threads would show.
 
 **Not done.** No session drafted; Alexander, Gallager, Humblet and Spira, and the French of p. 15 not reached.
+
+### 2026-11-28 | claude-code | reading
+
+A cold reading of the pass of 28 November, made from the PDF recorded in
+[deleuze-guattari-1980](../sources/deleuze-guattari-1980.md) (downloaded afresh; twelve sheets, each a spread of
+two printed pages, pp. 3 to 25 with p. 3 alone on the first), from `texts/automate-asocial/`, and by running
+`lines/tired-of-trees/linkgraph.py` both at the pass's own commit (`00e765f`) and on the medium today.
+
+**What holds.**
+
+- All five quotations from *A Thousand Plateaus* are verbatim and on the pages given. "We're tired of trees ...
+  from biology to linguistics" and "There exist tree or root structures in rhizomes; conversely, a tree branch or
+  root division may begin to burgeon into a rhizome" are in the right-hand column of the 14–15 spread, under the
+  running head 15. "We invoke one dualism only in order to challenge another. We employ a dualism of models only
+  in order to arrive at a process that challenges all models" is in the left-hand column of the 20–21 spread
+  (p. 20). "a book composed of chapters has culmination and termination points", "We have given it a circular
+  form, but only for laughs" and "Each plateau can be read starting anywhere and can be related to any other
+  plateau" are in the left-hand column of the 22–23 spread (p. 22). "It is tracings that must be put on the map,
+  not the opposite" is on p. 21, in the right-hand column, a few lines above "A plateau is always in the middle".
+- The article's sentences are as quoted: "five states per limb" and "the arbitrary numbering of the limbs of each
+  automaton" (p56), "little needs to be added ... a circular walk around this tree" (p57), "graphs other than
+  trees are permitted" (p51). At p49 the article says "the tree precedes the individual"; the Question's
+  "precede the individual" is the same phrase inflected to fit its sentence.
+
+**What does not hold, or holds only as reading.**
+
+- *The walk "passes each edge of the tree twice".* The article does not say this in words. It says the walk
+  passes "at least once through every vertex" (p57). Figure 7 (p56) draws the walk as a contour round the
+  thickened tree, which runs along both sides of every tree edge, so the pass's statement is a fair reading of
+  the figure (the contour is an Euler tour of the doubled tree), and 2n − 2 follows from it. It should be cited
+  to the figure, as a reading, not to the article's prose.
+- *The figures in the table do not reproduce at the pass's own commit.* Run at `00e765f`, the script reports 56
+  lines, 184 meetings and one piece (not 169 and two); with `--links-only`, 102 meetings and five pieces (not 94
+  and six); and a walk of 110 steps from `the-companion`, not 108. The qualitative result of the table does
+  reproduce if the line's own file is left out of the count: then the full count gives two pieces with
+  `status-without-a-shell` alone, and the links-only count gives six pieces with five lines alone (one of them
+  `tired-of-trees` itself). Observed, not merely inferred: the pass's own text names `status-without-a-shell`
+  in backticks, and that mention is what joins it to the rest. Writing down that a line is isolated, in this
+  medium, ends its isolation. The edge counts (169, 94) still differ by a few from the skip-own-file run (176,
+  97); the most likely reason is that the pass ran on a slightly earlier state of the medium, but that is a
+  hypothesis I did not test.
+- *"Markdown links only" is not quite what the script counts.* Its link pattern also matches a bare mention of
+  `lines/<id>.md` outside a link, as its docstring says; the table's heading should read "links and `lines/`
+  paths".
+- Radius 3, diameter 5 and eleven centres reproduce exactly at `00e765f`, with the eleven the pass names among
+  them.
+
+**On the medium today** (58 lines): 218 meetings, one piece; with `--links-only`, 114 meetings and five pieces
+(`how-elementary-is-the-automaton`, `merging-what-master-already-holds`, `overcoding-and-the-extra-limb` and
+`status-without-a-shell` alone). Radius 3 and diameter 5 are unchanged, but the centres have grown from eleven
+to twenty-one; from `the-companion` the walk is 2 × 58 − 2 = 114 steps. The centre is spreading as the lines
+cite one another, which is what an acentric reading would want, but it also means the graph's numbers belong to
+a date, and a syllabus built on them is a tracing that goes stale.
+
+**What is missing.** The model paragraph's strongest caution is right and should be pressed further: the script
+is also not an observer outside its graph. Because a mention is an edge, any line that reports the graph, this
+one included, changes it, and the change falls exactly on the lines it calls marginal. A reading order computed
+from mentions rewards being mentioned, which a syllabus that wants no centre has reason to avoid.
