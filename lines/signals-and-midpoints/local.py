@@ -19,8 +19,9 @@ a whole cell, and its place at any whole time is cell + phase/m exactly.
 
 One step (t to t+1), with run.py's default options (stop='absorb', reflect=False,
 when='ceil', emit_rule='all'):
-  1. crossings strictly inside (t, t+1), in time order: the two signals end; the two
-     automata either side become emitters at t+1;
+  1. crossings strictly inside (t, t+1), in time order, and meetings at t+1 at a
+     fractional place: the two signals end; the two automata either side become
+     emitters at t+1;
   2. at t+1, a signal arriving on a whole cell ends there if the cell is an end (rule a:
      the end becomes an emitter) or already an emitter (counting those made in 1.);
   3. at t+1, two opposite signals on the same whole cell end; the cell becomes an emitter;
@@ -35,6 +36,9 @@ cell-by-cell run gives run.py's emitter times exactly.
 
   python3 local.py           radii 1-3, lengths 2-48; agreement with run.py
   python3 local.py 10        one length: emitter times, run.py's and this script's
+  python3 local.py edge 64   meetings at a fractional place at a whole time (handled in
+                             step 1 since the pass of 28 November that answers the reading)
+  python3 local.py census 48 the configuration such a meeting needs (see that pass)
 
 Standard library only.
 """
@@ -42,6 +46,10 @@ from fractions import Fraction as F
 import sys
 
 import run as exact
+
+# Meetings of opposite signals at a fractional place at a whole time, as (n, t, x).
+# The reading of 28 November found that the earlier step let these pass unseen.
+EDGE_AT_WHOLE_TIME = []
 
 
 def speeds_for(n):
@@ -76,8 +84,15 @@ def step(n, sigs, em, t, cells=None):
                 continue
             u, v = F(a[1], a[2]), F(b[1], b[2])
             s = (pos[b] - pos[a]) / (u - v)
-            if 0 < s < 1:
-                events.append((s, a, b, pos[a] + u * s))
+            x = pos[a] + u * s
+            # s == 1 at a fractional place: the two lines meet between two automata at the
+            # whole time t+1 (run.py: emitters at t+1 on either side). s == 1 at a whole
+            # place is an on-cell meeting, left to 3. below; s == 0 was the previous step's
+            # s == 1, so it cannot occur.
+            if 0 < s < 1 or (s == 1 and x.denominator != 1):
+                events.append((s, a, b, x))
+                if s == 1:
+                    EDGE_AT_WHOLE_TIME.append((n, t + 1, x))
     for s in sorted({e[0] for e in events}):
         now = [(a, b, x) for (s2, a, b, x) in events if s2 == s and alive[a] and alive[b]]
         for a, b, x in now:
@@ -194,8 +209,57 @@ def stats(top=48):
               % (n, speeds_for(n), most, len(kinds)))
 
 
+def edge(top=64):
+    """Full runs 2..top: meetings of opposite signals at a fractional place at a whole
+    time (now handled in step 1), and agreement with run.py's emitter times."""
+    hits, differ = {}, []
+    for n in range(2, top + 1):
+        del EDGE_AT_WHOLE_TIME[:]
+        em_c, _ = run_cells(n)
+        if EDGE_AT_WHOLE_TIME:
+            hits[n] = list(EDGE_AT_WHOLE_TIME)
+        _, em_x, _ = exact.run(n)
+        if [None if v is None else int(v) for v in em_x] != [em_c.get(c) for c in range(n)]:
+            differ.append(n)
+    print("lengths 2-%d: meetings at a fractional place at a whole time:" % top, hits or "none")
+    print("  lengths where the run differs from run.py:", differ or "none")
+
+
+def census(top=48):
+    """The configuration the reduction in the pass of 28 November needs: when a cell b
+    becomes an emitter at a whole time and sends towards b-d, how many signals heading
+    the other way stand in the half-open unit interval between b-d and b (b excluded)?
+    Two or more there is necessary for a meeting at a fractional place at a whole time."""
+    count, cases = {}, {}
+    for n in range(2, top + 1):
+        L = n - 1
+        sigs = {(0, +1, m, 0) for m in speeds_for(n)}
+        em, t = {0: 0}, 0
+        while sigs and t < 4 * n + 8:
+            new_sigs, new_em = step(n, sigs, em, t)
+            for b, te in new_em.items():
+                if te != t + 1:
+                    continue
+                for d in (-1, +1):
+                    if (b == 0 and d == -1) or (b == L and d == +1) or (b + d) in new_em:
+                        continue
+                    lo, hi = (b - 1, b) if d == -1 else (b, b + 1)
+                    opp = [g for g in new_sigs if g[1] == -d and lo <= where(g) <= hi
+                           and where(g) != b]
+                    count[len(opp)] = count.get(len(opp), 0) + 1
+                    if len(opp) >= 2:
+                        cases.setdefault(n, []).append((t + 1, b + 1, sorted(opp)))
+            sigs, em, t = new_sigs, new_em, t + 1
+    print("lengths 2-%d: emissions, by number of opposite signals in the adjacent unit interval:"
+          % top, dict(sorted(count.items())))
+    print("  emissions with two or more:", cases or "none")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
+    if len(sys.argv) > 1 and sys.argv[1] in ("edge", "census"):
+        top = int(sys.argv[2]) if len(sys.argv) > 2 else (64 if sys.argv[1] == "edge" else 48)
+        (edge if sys.argv[1] == "edge" else census)(top)
+    elif len(sys.argv) > 1:
         n = int(sys.argv[1])
         _, em_x, _ = exact.run(n)
         em_c, _ = run_cells(n)
