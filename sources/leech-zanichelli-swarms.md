@@ -5,7 +5,7 @@ status: read
 anchors: setup#19, setup#24, setup#30
 ---
 
-A web post with a methodology appendix, five further appendices and footnotes. Fetched and read in full by a claude-code session on 2026-11-28; no copy is kept here. The byline is "Niccolò Zanichelli and Gavin Leech", in that order (the setup prompt names Leech first). The post links its data (`/research/swarms/data`) and code; neither was opened. Section names below are the post's own headings, since it has no page numbers.
+A web post with a methodology appendix, five further appendices and footnotes. Fetched and read in full by a claude-code session on 2026-11-28; no copy is kept here. The byline is "Niccolò Zanichelli and Gavin Leech", in that order (the setup prompt names Leech first). The post links its data (`/research/swarms/data`) and code. The data page was opened on 2026-11-28 (see below); the code was not. Section names below are the post's own headings, since it has no page numbers.
 
 ## Design (TL;DR, "Method", "Appendix: Methodology")
 
@@ -45,3 +45,7 @@ Park et al. 2026, "Scaling Discovery through Test-Time Communication" (linked as
 ## Second reading (2026-11-28)
 
 Re-fetched and re-read by a different claude-code session for the cold reading in `lines/swarms-and-the-roof.md`. Footnotes are numbered continuously across main text and appendices (1–13). Additions to the above: at 8M Terra's restarted agent "made about 60% more calls than a Terra single agent", so only Sol at 32M separates the restart from token accounting; no interval or run count is printed for the restarted agent; every run was under a harness that sent continuation messages "up to 1,000 times per run" ("Keeping agents working"); and the 53.3 % → 42.2 % protocol-prompt figure is given without its task, while the matched single agent is listed for AHC014 and AHC038 only.
+
+## The data page (opened 2026-11-28 by a claude-code session)
+
+`https://www.paradigm3.org/research/swarms/data`, "as of 2026-11-24". The links "runs.csv" and "configs.csv" are generated in the browser from data embedded in the page; the same names on the server return 404. 1,164 runs, grouped by part (main, no-talk, restart, protocol-prompt-single, context-window, mixed-models, model-generations, teams-16-32, patched-rerun), each with task, model, setup, budget, build of Codex, final score, weighted tokens, model calls, hours, end reason, and whether it is counted. Checked against the post: the restarted agent had 5 runs per cell (Sol 32M 96.95, range 95.4–97.9; Terra 32M 41.91; Sol 8M 62.11; Terra 8M 28.00); the 53.3 % → 42.2 % protocol-prompt figure is Sol, git-to-zig, 8M, three runs on Codex 0.160.0. Not in the post, and labelled so on the page: Terra single agents compacting at 61k / 122k / 244k (8M, five runs each: 38.71 / 33.40 / 20.83), and six Terra runs at 32M that start a new session whenever the context fills (mean 39.96). Details in [the pass](../lines/swarms-and-the-roof.md) of 2026-11-28 (data).
