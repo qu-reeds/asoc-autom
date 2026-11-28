@@ -1,0 +1,18 @@
+# upstream: gitlab.com/qu-reed/qu-reed.gitlab.io at 3704d8a2b16acdb6259983db626f5e017a368219
+path	blob	upstream
+automate-asocial/index.md	8e78928109dbe6b5723221cf922469301d2a717e	src/posts/automate-asocial/index.md
+automate-asocial/original.md	68ac77d0a8ec7f64cacbb8b4767d99682748c92f	src/posts/automate-asocial/original.md
+automate-asocial/translation.md	285cb4c931da5ec56921aea7027b15cb3611c008	src/posts/automate-asocial/translation.md
+images/automate-asocial/p47-fig1-reseau-amitie.png	52fa6105cf5579fa388ed3570d85d4ac2ff6f0c6	static/images/automate-asocial/p47-fig1-reseau-amitie.png
+images/automate-asocial/p47-fig2-reseau-amitie-impossible.png	f9d6c6897198e2cfeaaae538db8d29d35389a1c2	static/images/automate-asocial/p47-fig2-reseau-amitie-impossible.png
+images/automate-asocial/p51-fig3-firing-squad.png	b5c4df86433e1b1492c53170ddea52cf4188a25d	static/images/automate-asocial/p51-fig3-firing-squad.png
+images/automate-asocial/p51-systeme-totalement-acentre.png	032f46ab9a66e297e5e277b57359e63b922eb46f	static/images/automate-asocial/p51-systeme-totalement-acentre.png
+images/automate-asocial/p51-systeme-totalement-centre.png	3b29c327540973bf4fa41b770f139bcc0ae5d7db	static/images/automate-asocial/p51-systeme-totalement-centre.png
+images/automate-asocial/p52-fig4a-graphe-hierarchique.png	04ef9fe819a184d8817a4ccf1c9bcfb8f903cec2	static/images/automate-asocial/p52-fig4a-graphe-hierarchique.png
+images/automate-asocial/p52-fig4b-firing-squad-moore.png	1a01c4ff807bfaceb391459ea9da9f2a4b816110	static/images/automate-asocial/p52-fig4b-firing-squad-moore.png
+images/automate-asocial/p53-fig4c-firing-squad-reseau.png	654f8ab78c3e9db94cdbbe46908b4b9d1f929e97	static/images/automate-asocial/p53-fig4c-firing-squad-reseau.png
+images/automate-asocial/p54-fig5-firing-squad-ligne.png	c923dd8a12292d19c2fe36d7ca001fa1612d6017	static/images/automate-asocial/p54-fig5-firing-squad-ligne.png
+images/automate-asocial/p55-fig6-firing-squad-cercle.png	e650ce32246483ca2d75f8c5c3f9559c73509f43	static/images/automate-asocial/p55-fig6-firing-squad-cercle.png
+images/automate-asocial/p56-fig7-arbre-maximal.png	c466a36068169aa4bc75adf53f56afe9cd1e61f4	static/images/automate-asocial/p56-fig7-arbre-maximal.png
+images/automate-asocial/p58-fig8-societe-de-mots.png	c0a83fd173a4172803d803c6c64e54e16cccd34d	static/images/automate-asocial/p58-fig8-societe-de-mots.png
+images/automate-asocial/p59-retrocession.png	c31f2fc5bf7ad766da8216a67bcfb76ad4441c67	static/images/automate-asocial/p59-retrocession.png
