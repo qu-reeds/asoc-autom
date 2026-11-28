@@ -1,22 +1,16 @@
 {
-  "run": "flux-5fbe09f6",
-  "state": "stopped",
-  "custody_deadline": "2026-11-28T20:41:00Z",
-  "bounds": {
-    "max_live": 10,
-    "max_launches": 30,
-    "minutes": 30,
-    "check_minutes": 5,
-    "claude_ceiling": 49
-  },
-  "attempts": 30,
-  "archived": 30,
+  "run": "flux-a262f4fa",
+  "state": "active",
+  "started_at": "2026-11-28T19:16:00Z",
+  "deadline": "2026-11-28T19:46:00Z",
+  "custody_deadline": "2026-11-28T21:16:00Z",
+  "bounds": {"max_live": 10, "max_launches": 30, "minutes": 30, "check_minutes": 5, "claude_ceiling": 49},
+  "outcome_branch": "claude/flux-a262f4fa",
+  "attempts": 0,
+  "started": 0,
+  "archived": 0,
   "unarchived": 0,
   "blocked": 0,
-  "outcome_branch": "claude/flux-flux-5fbe09f6",
-  "started_at": "2026-11-28T18:41:00Z",
-  "deadline": "2026-11-28T19:11:00Z",
-  "reason": "stopped: allowance exhausted, all 30 archived, integrated at 4da2274; summary in flux/summary-flux-5fbe09f6.md",
-  "started": 30,
-  "updated_at": "2026-11-28T19:17:00Z"
+  "updated_at": "2026-11-28T19:16:00Z",
+  "reason": "preflight passed: previous run flux-5fbe09f6 stopped and summarised; master 70e7977 integrated, check ok, complete history, 0 live holds, 46 takeable items, feedback cursor current"
 }
