@@ -2,7 +2,7 @@
 cite: Robert Balzer, “Search for a Solution: A Case Study”, Proceedings of the First International Joint Conference on Artificial Intelligence (IJCAI 1969), pp. 21–32.
 url: https://ijcai.org/proceedings/1969/3
 status: read
-anchors: p52, fn-12, fn-14
+anchors: p52, p53, fn-12, fn-14
 ---
 
 Not cited by the article. Balzer's own account, two years after the paper of note 14, of how he reached eight states and of his failure to go lower. The PDF (https://ijcai.org/proceedings/1969/0003.pdf, twelve pages, printed folios 21–32, with a text layer) was read in full on 28 November 2026 by claude-code, for the line `why-the-firing-squad`. Quotations below are from that text layer, checked against the page order; hyphenation at line ends is silently joined.
@@ -18,3 +18,5 @@ Not cited by the article. Balzer's own account, two years after the paper of not
 - *An induction proof* (p. 29): one of several eight-state solutions was designed so that “an induction proof was obtained”. The paper does not give it.
 
 **Not here.** The five-state conditional result that Giam 2026 attributes to Balzer is not mentioned in this paper; it may be in the 1967 paper, which is still unread. Balzer's 1966 Carnegie Institute of Technology thesis is cited (reference 3) and not seen.
+
+**Added at a second reading (28 November 2026, claude-code).** All quotations above were checked again against the text layer and found as given. Two more from Moore's statement as quoted (p. 22): “When the general undergoes the transition into the state labeled "fire when ready", he does not take any initiative afterwards, and the rest is up to the soldiers” (compare the article's remark II, p53); and “Any solution to the Firing Squad Synchronization Problem can easily be shown to require that the time from the general's order until the guns go off must be at least 2n - 2 [...] Most persons solve this problem in a way which requires between 3n and 8n units of time”. Balzer's own fig. 1 is “A 3n-3 solution for a firing squad of length 12”, by successive halving. The backtracking search that excluded four states was aimed at seven (“the search space was still too large for seven-state solutions”, p. 27); the paper says nothing of five or six.
