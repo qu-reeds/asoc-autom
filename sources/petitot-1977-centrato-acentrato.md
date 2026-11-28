@@ -12,3 +12,5 @@ An entry by one of the article's two authors, three years after it, in the *Enci
 Quoted by Guzzardi (unchecked against the entry): the problem, «In che misura un sistema, le cui componenti agiscono solo in funzione di un'informazione locale, è capace di performances globali?» (p. 894), and a chessboard example with three solutions, two «gerarchica», one «propriamente acentrata» (pp. 894–895). The original language of the entry (Italian translation from a French manuscript?) is not known here.
 
 Relied on in `lines/the-issue-and-its-authors.md` (pass of 2026-11-28).
+
+A cold reading on 28 November 2026 re-read Guzzardi's extract: his notes give only "1977-1982, vol. ii", so the year 1977 in the cite above is assumed, not sourced; and the chessboard's goal ("il più in alto e il più a sinistra possibile") is Guzzardi's own "diciamo", not a quotation from the entry. The MATMEDIA list mentioned above was not re-found and its address was never recorded.

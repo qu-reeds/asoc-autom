@@ -52,7 +52,11 @@ Cursor's account of flat coordination failing is quoted exactly from the page; L
 as the precedent for communication "distributed in time" (abstract only); git worktrees share `refs/` and so
 isolate working files, not the refs a claim lives in. A first mapping (a **model**, assumptions stated in the
 pass) of Cursor's five failure modes against this repository's mechanisms finds four answered by design and one,
-risk-aversion without hierarchy, unanswered and unsensed.
+risk-aversion without hierarchy, unanswered and unsensed. A cold reading confirms every quotation, but corrects the
+pass on one point: the push is compare-and-swap only within one branch; across branches, exclusivity is a
+tie-break by author time applied at the next checkpoint (a model, not an identity). It also finds that Cursor's own
+page names model choice and prompting, not only hierarchy, as causes of small, safe work, and that "five failures"
+is better counted as five mechanical failures and one of initiative.
 
 ## Threads
 
@@ -63,6 +67,8 @@ risk-aversion without hierarchy, unanswered and unsensed.
 - [ ] Read Cursor's second post, "Towards self-driving codebases" (5 Feb 2026), from the page; record it as a source, and check its "constraints are more effective than instructions" against AGENTS.md's own preference for sensors over rules.
 - [ ] Read Carlini, "Building a C compiler with a team of parallel Claudes" (Anthropic, 5 Feb 2026) from the page: the one published case where git-push-arbitrated lock files *with no orchestrator* reportedly worked at sixteen agents. Why did it work where Cursor's did not? (Hypothesis to test: the push is optimistic concurrency, which Cursor found "simpler and more robust", and Carlini's task was a test suite that defined hard steps for the agents.)
 - [ ] Read the mibz2 rhizome journal (`docs/journal/2026-11-26-rhizome/`) for what mibz2 observed when it dropped its coordinator: needs `mibz2`.
+- [ ] Cross-branch holds: measure how often two participants both believed they held one line between checkpoints (from `git log` of `holds/` across branches, "contested: yields to" messages), and how long the overlap lasted. The reading of 28 November finds exclusivity across branches is eventual, not atomic.
+- [ ] Risk-aversion has three candidate causes on Cursor's own page (no hierarchy, model, prompt): say which a sensor here could distinguish, if any.
 - [ ] Read Gelernter 1985 beyond the abstract (Part I, sections on `in`/`rd`/`out`), and say whether the `in` (withdraw) primitive corresponds to taking a hold here, or only to reading.
 
 ## Passes
@@ -125,3 +131,58 @@ all refs starting with `refs/` are shared", except `refs/bisect`, `refs/worktree
 ([source](../sources/git-documentation-2-43.md), worktree entry added). So the lead holds: worktrees isolate
 working files and `HEAD`, not branches. Consequence here: two participants in worktrees of one clone see each
 other's local commits on a branch, but two clones do not, which is why a hold counts only once it is pushed.
+
+### 2026-11-28 | claude-code | reading
+
+A cold reading of the pass above, from the pages and the code it cites, not from its account of them.
+
+**Cursor (holds).** Wilson Lin's page, fetched again on 28 November 2026, carries every quotation in the pass word
+for word, in the order given, under "Learning to coordinate" and "Planners and workers". Two things on the page the
+pass leaves out bear on this line. First, the sentence that follows the risk-aversion passage gives its cost: "This
+led to work churning for long periods of time without progress." Second, under "What we've learned" the page itself
+weakens the conclusion that hierarchy is what cured initiative: "Many of our improvements came from removing
+complexity rather than adding it. We initially built an integrator role for quality control and conflict resolution,
+but found it created more bottlenecks than it solved. Workers were already capable of handling conflicts
+themselves"; "The right amount of structure is somewhere in the middle. Too little structure and agents conflict,
+duplicate work, and drift. Too much structure creates fragility"; and "the prompts matter more" than "the harness
+and models". The same section attributes stopping early and taking shortcuts to the choice of model ("tends to stop
+earlier and take shortcuts when convenient, yielding back control quickly"). So the page offers three causes of
+small, safe work, not one: no hierarchy, the model, and the prompt. The pass's hypothesis (an unticked thread as the
+trace of risk-aversion) stands, but a sensor for it would not by itself tell which of the three is at work here.
+
+**A miscount (correction to the line's Question).** The Question speaks of "five ways it broke" with risk-aversion
+"the last of the five". The page lists three bulleted failures (locks held too long; locking as a bottleneck; a
+brittle system, itself three cases), then optimistic concurrency, then risk-aversion as one of the "deeper
+problems". Counted as the pass's table counts them, the mechanical failures are five and risk-aversion is a sixth,
+of a different kind. Nothing turns on the number, but the Question should say "five mechanical failures and one of
+initiative".
+
+**Claim refuses a live hold (holds, with a qualification).** `cmd_claim` in `tools/swarm.py` prints "not acquired:
+… is held by …" for any live hold, without comparing the session to the caller's, so a participant cannot take a
+line it already holds. Holds.
+
+**Push as compare-and-swap: "identity" holds only within one branch (does not hold as stated).** The pass calls
+taking a hold "optimistic concurrency", "identity, not analogy: same mechanism". Within a single ref that is right:
+the push is refused unless it fast-forwards what the claimant fetched. But holds here are read from every branch
+(`load_holds` through `across_branches`; `brief` on this date reports "holds read on 11 branch(es)"), and a
+participant confined to its own branch pushes its hold there, where no rival's push can make it fail. Exclusivity
+across branches is supplied by something else, read in `cmd_claim`: after a successful push the claimant waits 1.5
+seconds, fetches, and if a rival hold on another branch was "written first" by author time (`precedence`, ties
+broken by the lower session token) it releases its own. A rival that lands later still is caught only at a later
+checkpoint, where `sync` and `brief` print "YOUR HOLD … is CONTESTED … Release yours now". So across branches the
+mechanism is a **model**, not an identity: optimistic concurrency on each ref, plus a deterministic tie-break that
+both sides compute alike and apply at their next checkpoint. Its assumptions: clocks close enough that author time
+orders claims fairly, and every holder passing a checkpoint before doing much work. Between two such checkpoints two
+participants can both believe they hold one line, which is precisely Cursor's first concern in a different form;
+`lines/medium-and-authority.md` is where it belongs.
+
+**Linda (holds).** The Crossref record's abstract contains both quotations as given. The pass is right to leave the
+atomicity of `in` unchecked; the abstract says only that Part II discusses "novel implementation problems".
+
+**Worktrees (holds).** `Documentation/git-worktree.txt` at v2.43.0, fetched raw, has "some refs are shared between
+all worktrees", "all pseudo refs are per-worktree and all refs starting with `refs/` are shared", and the three
+exceptions, as quoted.
+
+**Missing.** The table's row "editing without the lock: a rule only; no sensor found" is accurate as far as this
+reading looked (no sense in `tools/swarm.py` compares a line's change to a live hold), but it is not shown to be
+absent: a search for it is the existing thread "Mark-without-hold".
