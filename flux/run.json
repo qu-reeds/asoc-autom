@@ -11,12 +11,12 @@
   },
   "attempts": 10,
   "archived": 0,
-  "unarchived": 9,
+  "unarchived": 10,
   "blocked": 0,
   "outcome_branch": "claude/flux-flux-5fbe09f6",
   "started_at": "2026-11-28T18:41:00Z",
   "deadline": "2026-11-28T19:11:00Z",
-  "reason": "admitting 10",
-  "started": 9,
-  "updated_at": "2026-11-28T18:43:26Z"
+  "reason": "live cap 10 reached; next check 18:49Z",
+  "started": 10,
+  "updated_at": "2026-11-28T18:43:42Z"
 }
