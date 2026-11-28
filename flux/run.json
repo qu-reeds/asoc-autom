@@ -1,6 +1,6 @@
 {
   "run": "flux-5fbe09f6",
-  "state": "draining",
+  "state": "stopped",
   "custody_deadline": "2026-11-28T20:41:00Z",
   "bounds": {
     "max_live": 10,
@@ -10,13 +10,13 @@
     "claude_ceiling": 49
   },
   "attempts": 30,
-  "archived": 29,
-  "unarchived": 1,
+  "archived": 30,
+  "unarchived": 0,
   "blocked": 0,
   "outcome_branch": "claude/flux-flux-5fbe09f6",
   "started_at": "2026-11-28T18:41:00Z",
   "deadline": "2026-11-28T19:11:00Z",
-  "reason": "draining; 29 archived, 1 working (holds signals-and-midpoints); integrated at 19:1x; two merge-wrong-base incidents from custodian's preflight merges (shallow clone, now unshallowed)",
+  "reason": "stopped: allowance exhausted, all 30 archived, integrated at 4da2274; summary in flux/summary-flux-5fbe09f6.md",
   "started": 30,
-  "updated_at": "2026-11-28T19:09:58Z"
+  "updated_at": "2026-11-28T19:17:00Z"
 }
