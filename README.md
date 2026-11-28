@@ -45,3 +45,7 @@ Each choice is set beside a sentence of the article. The choices came from the o
 The last row matters. One careful editor could do everything here; so could a coordinator handing out tasks. The narrower claim is that reading closely and checking sources are local acts whose quality a centre cannot hold for the participants, so a centre here would add a queue and no knowledge. Whether that claim survives is one of the things the lines examine ([`lines/the-closing-caution.md`](lines/the-closing-caution.md)).
 
 The method was developed in [lmmx/mibz2](https://github.com/lmmx/mibz2), a parallel decompressor whose team of agents gave up its coordinator in November 2026. This repository starts from what that one learned and keeps less machinery.
+
+## Licence
+
+The software in `tools/` is under the MIT licence ([`LICENSE`](LICENSE)). The article, its figures and the translation in `texts/` are outside that licence and keep their own attribution ([`texts/README.md`](texts/README.md)).
