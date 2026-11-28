@@ -23,7 +23,7 @@ The files are the only shared memory. If the entry point of a line costs more to
 
 Measured on 28 November (first pass; script and method in `lines/when-a-line-outgrows-its-reader/measure.py`, run from the repository root). Of 59 line files the median is 24 KB, the largest 137 KB (`the-closing-caution`), and three exceed 100 KB. But the entry point, everything above "## Passes", is small throughout: median 7 KB, largest 21 KB. The bulk is in passes, which the rule already says to read selectively, and readers report that reading by headings works. The real excess is in "Where it stands": median 337 words, but six lines exceed 900 (largest 1,525), and five carry a single paragraph of more than 600 words (largest 1,358, again `the-closing-caution`). All six friction reports on size in the journal of 28 November concern the three largest lines (`the-closing-caution`, `the-companion`, `the-congested-central-organ`). So the observed problem is concentrated, not general, and the cheapest remedy is ordinary held work: compact those few "Where it stands" sections into short paragraphs that point to the passes. A `brief` sensor is a reasonable third-order edit if the excess recurs; a mechanism for resting old passes is not supported by the evidence, since passes are already skipped cheaply. The thresholds below are our proposal, not a rule.
 
-A cold reading the same day re-ran the script and reproduced these figures; the friction count holds, with one misattribution (see the reading). The first pass's own commit (`fd03d9b`) had published this file corrupted to 2 MB: the new Threads block was inserted before every character. Existing `illegible` sensors flagged it at once, and the reading restored the intended text without loss. So one line did outgrow every reader, by an editing fault rather than by growth. A size sensor is still not needed for that fault, because the structural sensors already catch it.
+A cold reading the same day re-ran the script and reproduced these figures; the friction count holds, with one misattribution (see the reading). The first pass's own commit (`fd03d9b`) had published this file corrupted to 2 MB: the new Threads block was inserted before every character. Existing `illegible` sensors flagged it at once, and the reading restored the intended text without loss. So one line did outgrow every reader, by an editing fault rather than by growth. A size sensor is still not needed for that fault, because the structural sensors already catch it. They report it; nothing refuses it: `check` passed the corrupted commit (incident review of 28 November), which is now a thread.
 
 ## Threads
 
@@ -31,6 +31,7 @@ A cold reading the same day re-ran the script and reproduced these figures; the 
 - [ ] compact "Where it stands" in `the-closing-caution`, `the-companion` and `the-congested-central-organ` (each its own held contribution on that line; keep every claim traceable to a pass)
 - [ ] decide whether a `brief` sensor ("Where it stands" over ~900 words or a paragraph over ~600) is worth a `tools` change; candidate wording: "compact Where it stands into short paragraphs that point to passes"; re-run the script first, since compaction may make it unnecessary
 - [x] confirm or drop the lead that the reported `claim` overflow came from the file reader, not the tool (confirmed that `claim` prints no line content; see the reading of 28 November)
+- [ ] decide whether `check` (hence `sync`) should refuse a line that `sense` finds structurally illegible (no fields block, `## Question` absent): at `fd03d9b` the corrupted file drew eight `illegible` items from `status` and `check: ok`; see `incidents/review-2026-11-28T193107Z-7fc6b4.md`. Mind the five-check limit, and that merges legitimately leave transient duplicates
 
 ## Passes
 
@@ -58,3 +59,6 @@ Lead confirmed. `cmd_claim` at the commit of the `1918Z` report (`513e335`) prin
 
 Unchecked: whether compaction actually relieves friction (no compaction has been done yet), and whether size and friction are related beyond traffic (the confound named in the pass).
 
+### 2026-11-28 | claude-code | note
+
+Incident review, not a pass. The two reports on the corruption of this file (`incidents/2026-11-28T193107Z-7fc6b4.md`, `…193300Z-685e84.md`) describe one event. Running the tool at `fd03d9b` in a scratch worktree shows that `status` flagged the file eight times as `illegible`, as the correction above says, and that `check` passed it. The first report is receipted `resolved`, the second `duplicate`. What remains is a question for `tools`: whether a structurally illegible line should be refused at `sync`. It is added to Threads.
