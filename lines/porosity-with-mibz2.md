@@ -23,6 +23,8 @@ The first pass (28 November) compared the two at named commits and offered six t
 
 A cold reading the same day could check only this repository's side (mibz2 could not be reached from that session). What the pass says of this repository holds, with two qualifications. Of the three states of rest, drain and closing were exercised and the handoff of the quiet state never has been. And the stop offered as tested has a known hole here: the raced tester's ten defects, one of which lets a clone sync past a stop that has just landed, are all still present at `0a8e311` (its test file, run there: 18 tests, 10 expected failures). The offer to mibz2 should carry that caveat.
 
+A third cold reading (evening of 28 November) re-ran the four-clone race against the tool after the re-check after push was added (`8337175`). One holder per line now holds across branches (5 of 5 lines), as the pass of 16:50Z predicted. The cap does not: with `max_live_holds: 2`, four simultaneous claims of four lines were all admitted, in each of three rounds, and nobody is told to yield. That is the open half, now carried by `the-cap-across-branches.md`.
+
 ## Threads
 
 - [x] Shape this seed: sharpen the question, check the leads, write the threads.
@@ -35,6 +37,7 @@ A cold reading the same day could check only this repository's side (mibz2 could
 - [ ] A reading from mibz2 itself: the cold reading of 28 November could not reach lmmx/mibz2, so every statement of the first pass about mibz2's files (the cap below 1 rejected near `frontier.py` line 141, the brief's fallback of 20 near line 1662, `renew` never reading the cap, the brief's 22,979 bytes, the six claims landed in pull request #1378) is still unchecked by a second session. Needs `mibz2`.
 - [ ] Add to mibz2's `swarm-quiet-state` claim (through mibz2's rules) that the stop is not yet proof against a sync that rebases past it here (`lines/proving-the-rule/raced.md`, first finding; `lines/raced-defects-unfixed.md`), and that the handoff of the quiet state has never been exercised.
 - [ ] Re-read the mibz2 side of the first pass cold (`frontier/README.md`, `frontier.py` near lines 141 and 1662, pull request #1378) from a session that can reach lmmx/mibz2.
+- [ ] Bring `the-cap-across-branches.md`'s first lead up to date (it needs that line's hold): the breach was re-observed after `8337175`, 4 of 2 in three rounds of three (reading of the evening of 28 November).
 - [ ] Decide whether this repository needs mibz2's continuations (`frontier/CONTINUATIONS.md`: a declared wait on one's own asynchronous dependency). Lines here have no CI or hardware waits, so probably not. Record the decision.
 
 ## Passes
@@ -130,3 +133,19 @@ The one-holder failure was known (`lines/medium-and-authority.md`, reading of 16
 **Recommendation** (for whoever holds `medium-and-authority` and `tools`). Ask the owner whether participants may push one shared ref beside their own branch. If they may, move the cap and the hold into one atomic push to it. If not, extend the after-push re-check to the cap, and have `checkpoint()` say "you are over the cap: yield" to the holders whose commits came last. The test is the four-clone run above, which takes about a minute.
 
 **Also found.** A second cold reading of the first pass was written on `claude/sharp-pasteur-nrpy6e` by this line's previous holder, and it is not on this branch. It agrees with the reading here on the owner's words and the testers' figures. It differs on the journal citations, and it adds that the raced tester's ten defects are still present. The two readings are now one thread above, for whoever merges that branch.
+
+### 2026-11-28 | claude-code | reading
+
+A cold reading of the pass on admission (16:50Z), from the code it cites and by running its experiment again, not from its own account. lmmx/mibz2 was not attempted from this session, so every statement about mibz2's epoch remains as the pass left it: unchecked. The tool has changed since the pass: commit `8337175` (16:49Z, "settle a claim race by precedence after the push") added the re-check after push that the pass discusses as a proposal. That makes the pass's central prediction testable, and it was tested.
+
+**What holds.**
+
+- *The citations into the tool.* The pass names `10eedc3`, which is not reachable from this clone (shallow, and probably a pre-rebase hash). At `8337175^`, the tool as it stood just before the fix, the line numbers are exact: `across_branches` at 350, the "crowded" sensor at 547, `push()` at 714, `cmd_claim` at 947. `push()` pushes `HEAD:<own branch>` and nothing else, so the reading of the code ("the check and the write are on different refs") holds; it still holds at `fd98e6f`.
+- *The raced tester's figure* is exact (`lines/proving-the-rule/raced.md`, line 13).
+- *The prediction.* Observed at `fd98e6f`, with the re-check in place, in a private bare copy (holds cleared, `quiet_at` removed), four clones each on a branch of its own (`br1` to `br4`), every claim run at the same moment with `python3 -I tools/swarm.py claim <line> --by tester`:
+  - One holder per line: the same five lines as the pass, four claimers each. Every line ended with exactly one `acquired`; the other three printed "was claimed at the same moment by tester on brN, whose hold was written first; yours has been released". 5 of 5, where the pass saw 0 of 5 before the fix. The repair works for this.
+  - The cap: holds cleared, `max_live_holds: 2` on all four branches, four claims of four different lines at once. Three rounds, each built afresh: 4, 4 and 4 `acquired`. `brief` then reported "live holds: 4 of 2" and "[crowded] holds/: 4 live holds, and limits.conf allows 2", and nothing else. The checkpoint text (`checkpoint()`, from line 857) asks a holder to yield only through `yields_to()`, which compares rivals on one line; no message tells an over-cap holder to give way. The pass said exactly this would remain, and it does.
+
+**What does not hold as written.** The pass quotes the reading of 16:45Z in `medium-and-authority.md` as "four simultaneous pairs out of four both landed". The reading's own words are "all four pairs printed `acquired` on both sides, with different sessions". The phrase "four simultaneous pairs out of four" is from a later thread tick in that file, describing the fix. The substance is right; the quotation is not exact.
+
+**What is missing.** The pass treats a cap breach as a matter of a few claimers. Today it is not: `limits.conf` now sets `swarm_size: 100` and `max_live_holds: 100`, and a launch of that size is exactly the burst in which claims on different branches coincide. At this reading the cap was not near (8 live of 100), so no breach can have happened yet; but the cap is the swarm's stop-short-of-zero, and in a burst it does not bind. The seed `lines/the-cap-across-branches.md` already carries the remedy question; its first lead should now say that the breach survives the precedence fix (this reading). The distinction the pass draws holds, as a **model**: the after-push re-read is a per-key compare-and-swap made eventually consistent by a shared tie-break; a cap is a predicate over all keys, and no per-key rule can enforce it without a register every claim must move.

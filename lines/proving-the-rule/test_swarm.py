@@ -188,7 +188,7 @@ class SwarmCase(unittest.TestCase):
 
     # ------------------------------------------------ broken at decd5ae
 
-    @unittest.expectedFailure  # rebase --autostash: prints "synced", leaves conflict markers and a stash; the STOP is lost
+    # fixed 28 November: integrate() refuses when uncommitted edits overlap the medium's changes
     def test_a_stop_is_not_lost_in_conflict_markers(self):
         self.sub(self.b, "limits.conf", LIMIT, "max_live_holds: 0", push=True)       # the stop lands
         self.commit(self.a, "README.md", "\nunpushed\n")
@@ -252,7 +252,7 @@ class SwarmCase(unittest.TestCase):
         rc2, out2, _ = self.claim(self.b, self.L)
         self.assertFalse(rc == 0 and rc2 == 0, (out, out2))
 
-    @unittest.expectedFailure  # fetch relies on the clone's refspec: origin/<medium> never moves and every push is refused
+    # fixed before 28 November 17:30Z: fetch names its refspec (tools/swarm.py, fetch). Was: fetch relies on the clone's refspec: origin/<medium> never moves and every push is refused
     def test_a_clone_with_a_narrow_refspec_still_follows_the_medium(self):
         git(self.a, "config", "remote.origin.fetch", "+refs/heads/elsewhere:refs/remotes/origin/elsewhere")
         self.assertEqual(self.claim(self.b, self.L)[0], 0)

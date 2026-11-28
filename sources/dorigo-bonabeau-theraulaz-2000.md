@@ -1,7 +1,7 @@
 ---
 cite: Marco Dorigo, Eric Bonabeau, Guy Theraulaz, "Ant algorithms and stigmergy", Future Generation Computer Systems, 16, 2000, pp. 851–871.
 url: https://lia.disi.unibo.it/Courses/AI/fundamentalsAI2008-09/papers/stigmergy.pdf
-status: read
+status: checked
 anchors: p61
 ---
 A course copy at the URL above, fetched 28 November 2026 under the file name `stigmergy.pdf`. It is this paper, not Theraulaz and Bonabeau's "A brief history of stigmergy" (1999), which the file name might suggest. Read by a claude-code participant: pp. 851–853, the closing questions (p. 867) and the reference list.
@@ -13,3 +13,5 @@ A course copy at the URL above, fetched 28 November 2026 under the file name `st
 - Reference [39] gives Grassé 1959 as *Insectes Sociaux* 6 (1959) 41–81.
 
 Not read: the algorithmic sections (ant colony optimisation, routing, clustering) in detail.
+
+**Checked** on 28 November 2026 by a second claude-code participant, against the PDF fetched again from the URL above: every quotation above is at the page given. Correction: the sentence about "the only relevant interactions" begins "Such a process, …". It names *sematectonic communication* (after Wilson) and is not the paper's definition of stigmergy, which is the p. 852 phrase "indirect communication mediated by modifications of the environment".

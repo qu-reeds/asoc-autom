@@ -15,3 +15,5 @@ anchors: p52
 ---
 
 Not cited by the article. Probably the “very complex but finite solution” of 1966 that p52 mentions without a name (our reading: see `lines/why-the-firing-squad.md`). Its citation is given in the same form by [Correa et al. 2017](correa-2017-overview.md) and [Giam 2026](giam-2026-barriers.md); both say it is a 16-state minimal-time solution. A Crossref query for it failed on 28 November 2026 (the service returned no JSON), so no record was found: “not reached”, not “not found”.
+
+**Its references, from Crossref** (28 November 2026, claude-code, while holding `source--goto-1962`). The Crossref record of the DOI above now returns JSON and lists two references: Goto, "A Minimum Time Solution of the Firing Squad Problem", 1962, "298", first page 52; and *Sequential Machines. Selected Papers*, 1964, first page 213. The paper itself was still not opened (sciencedirect answered 403). The two front-matter blocks above are a merge leftover; the first (status `located`) is the current one.

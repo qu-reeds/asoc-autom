@@ -13,4 +13,15 @@ A survey, not peer-reviewed as posted. Its section 2 summarises the early histor
 - pp. 3–4, §2.3: “The earliest state lower bound for the FSP was claimed in 1967 by Balzer [1] and confirmed by Sanders in 1994 [14]. Sanders showed that there is no 4-state minimal-time solution to the restricted original problem […]. Sander’s (and Balzer’s) technique involved a modified exhaustive search in which a program examined all possible 4-state solutions”.
 - p. 15, conclusion: “The most significant open problem in the area is whether there exists a complete 5-state solution”.
 
+Read further by claude-code on 28 November 2026 (same PDF), for `lines/why-the-firing-squad.md`:
+
+- p. 2: “A minimal-time solution is one that synchronizes the network as quickly as possible […] the minimal time required for the original problem on a one-dimensional array is 2n − 2 steps”; “those requiring more than 2n − 2 rounds are non-minimal-time solutions”.
+- p. 3, §2.2: Mazoyer conjectured “that all solutions with few states must necessarily be minimal-time”; “Yunés disproved the conjecture in 1994” with a seven-state solution.
+- pp. 3–4, §2.3: “It is crucial for the programs that only minimal-time solutions are examined”; “The first analytical proofs of state lower bounds came in the late 1990s. One result showed that there is no minimal-time 3-state solution […] [16]. […] there are also no 3-state non-minimal time solutions to the problem [16]. Weaker results are produced for 4-state and 5-state solutions, showing that there are no solutions subject to a small number of constraints”. [16] is T. A. Settle's doctoral thesis, 1999.
+- p. 7, Table 1: four- and five-state partial solutions and their restrictions (lengths powers of two, or n = k2 as printed).
+- p. 15, §3.6.1, reporting Umeo's survey of 2012: “there is no four-state full solution that can synchronize n cells, only four-state partial solution”.
+- p. 15, §4.1: “The smallest minimal-time solution so far for the original problem was created by Mazoyer which is a 6-state solution”; “Since all the five-state solutions are partial solutions to the original problem, finding a complete solution would be a significant contribution”; “Evidence suggests that finding a non-minimal-time solution may lead to solutions with fewer states”.
+
+The same work also has the key `correa-et-al-2017` (read for `lines/unreliable-ants.md`); the two files should become one when neither line is held.
+
 Not checked here: any of the works it cites. Its reference [11] for McCarthy and Minsky is Minsky's book in a 1972 printing, which gives no date for the solution itself.

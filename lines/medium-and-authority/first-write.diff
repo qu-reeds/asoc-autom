@@ -1,0 +1,29 @@
+--- a/tools/swarm.py
++++ b/tools/swarm.py
+@@ -373,6 +373,12 @@
+     def wrote(ref: str, hold_id: str) -> str:
+         return writer.setdefault((ref, hold_id), git("log", "-1", "--format=%H", ref, "--", f"holds/{hold_id}")[1])
+ 
++    def first_wrote(ref: str, hold_id: str, session: str) -> str:
++        """The commit that first added this session's hold, which a renewal does not move: the pickaxe
++        sees only commits that change how often the session line occurs (its adding and its removal)."""
++        rows = git("log", "--format=%H", f"-Ssession: {session}", ref, "--", f"holds/{hold_id}")[1].split()
++        return rows[-1] if rows else wrote(ref, hold_id)
++
+     def superseded(hold_id: str, ref: str, session: str) -> str:
+         c = wrote(ref, hold_id)
+         if not c:
+@@ -410,10 +416,10 @@
+             if mine and mine["live"]:
+                 if mine.get("on") != on and session not in [x["session"] for x in mine.setdefault("rivals", [])]:
+                     rival = {"session": session, "by": meta.get("by", "unknown"), "on": on,
+-                             "key": precedence(wrote(r, hold_id), session)}
++                             "key": precedence(first_wrote(r, hold_id, session), session)}
+                     mine["rivals"].append(rival)
+-                    mine["key"] = precedence(wrote(f"origin/{mine['on']}" if mine.get("on") else "HEAD", hold_id),
+-                                             mine["session"])
++                    mine["key"] = precedence(first_wrote(f"origin/{mine['on']}" if mine.get("on") else "HEAD", hold_id,
++                                                         mine["session"]), mine["session"])
+                     keeper = "this one" if mine["key"] < rival["key"] else f"session {session}"
+                     mine["problems"].append(
+                         f"CONTESTED: also held by {rival['by']} (session {session}) on {on}, "

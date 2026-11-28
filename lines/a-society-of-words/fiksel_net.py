@@ -4,7 +4,9 @@ A reading of the rules as the article prints them, made executable; not Fiksel's
 Conventions (ours, chosen to match Fiksel's Lemma (L), report p. 18, and his Case 1, p. 21-22):
   - the terminal excites x and y at t = 0; at t = 1 their first limbs are set (rule 1);
   - "z receives a k_i signal at t" means: a limb connected to one of z's limbs is in state k_i at t;
-  - rule 2 sets z's limbs at t + 1; rule 3 returns every signalling limb to idle at t + 1;
+  - rule 2 sets z's limbs at t + 1; rule 3 returns every other signalling limb to idle at t + 1
+    (where the two conflict, rule 2 wins, as Fiksel's rule 3 says, report p. 17; rule3_wins=True
+    tries the article's unconditional wording instead);
   - a k_12 signal is received as both k_1 and k_2 (Fiksel: "acts like the conjunction", p. 23);
   - condition 4 is tested at t; the (nu+1)th limb is in state 1 at t + 1, when the terminal reads YES.
 Run:  python3 lines/a-society-of-words/fiksel_net.py
@@ -21,8 +23,11 @@ def limbs(arcs):
         L.setdefault(v, []).append((u, inv(a)))
     return L
 
-def run(arcs, x, q, y, tmax=None, trace=False, merge=True, stop=True):
-    """merge=False drops rule 2(c): a second write to a limb overwrites the first."""
+def run(arcs, x, q, y, tmax=None, trace=False, merge=True, stop=True, rule3_wins=False):
+    """merge=False drops rule 2(c): a second write to a limb overwrites the first.
+    rule3_wins=True reads rule 3 as printed in the article, unconditionally: a limb that signalled
+    at t is idle at t + 1 even if rule 2 asks it to signal again. Fiksel's report (p. 17) adds
+    "Rule 2 may supersede this rule"; the default (False) is his reading."""
     n = len(q)
     A = lambda i: q[i - 1]                      # A_1 .. A_n
     L = limbs(arcs)
@@ -73,6 +78,12 @@ def run(arcs, x, q, y, tmax=None, trace=False, merge=True, stop=True):
                 if k < n: set_limbs(new, z, A(k + 1), (k + 1, "1"))
             for k in ks2:
                 if k < n: set_limbs(new, z, inv(A(n - k)), (k + 1, "2"))
+        if rule3_wins:                           # the article's rule 3 taken literally
+            for (z, j) in state:
+                if (z, j) in new:
+                    k, i = new.pop((z, j))
+                    if trace:
+                        print(f"  t={t + 1}: rule 3 idles {z}->{L[z][j][0]}, which rule 2 would set to {k}_{i}")
         state = new                              # rule 3: everything else returns to idle
         if (events and stop) or not state:
             break
@@ -88,6 +99,10 @@ FIG8 = [("bird", "animal", "C"), ("mammal", "animal", "C"), ("animal", "stomach"
 RETRO = [("x", "z1", "A1"), ("z1", "z2", "A2"), ("z3", "z2", "A2"), ("z3", "y", "A4")]  # A3 = A2^-1
 
 DOUBLE = [("x", "z", "A"), ("z", "w", "B"), ("z", "y", "C")]
+
+# A chain of six A-arcs from x to y, with a shortcut x -A-> z that reaches z one step early.
+SHORTCUT = [("x", "a", "A"), ("a", "z", "A"), ("z", "b", "A"), ("b", "c", "A"), ("c", "d", "A"),
+            ("d", "y", "A"), ("x", "z", "A")]
 
 CASES = [
     ("Fig. 8, (robin, H, wings): no arc robin-H->wings is recorded", FIG8, "robin", ["H"], "wings"),
@@ -118,3 +133,11 @@ if __name__ == "__main__":
     print("The retracing walk again, with rule 2(c) removed (a second write overwrites the first)")
     ev, _ = run(DOUBLE, "x", ["A", "B", "B^-1", "C"], "y", trace=True, merge=False)
     print("  ->", ev or "no event: the answer is lost")
+    print()
+    print("Rule 3 against rule 2: (x, AAAAAA, y) on a chain with a shortcut, so that z must signal")
+    print("on its limb towards b at two consecutive instants. First as Fiksel writes rule 3 (p. 17):")
+    ev, _ = run(SHORTCUT, "x", ["A"] * 6, "y", trace=True)
+    print("  ->", ev)
+    print("Then with the article's rule 3 taken literally (p60): the second signal is idled")
+    ev, _ = run(SHORTCUT, "x", ["A"] * 6, "y", trace=True, rule3_wins=True, tmax=6)
+    print("  ->", ev or "no event: the path x a z b c d y exists, but the terminal will answer NO")

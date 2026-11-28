@@ -44,14 +44,23 @@ its quotations from Guzzardi's extract, but found that the chessboard's goal ("a
 possible") is Guzzardi's illustration, not the entry's; that the encyclopedia-as-acentred-system is Guzzardi's
 claim, not the publisher's preface; that the date 1977 for vol. 2 is unsourced; and that the article does pose the
 1977 question, as engineering, on p45. The MATMEDIA page on which the list of nine rests has no recorded address
-and could not be found again. Guzzardi credits the term to "Petitot, 1977" alone, with Petitot thanked for advice.
+and could not be found again. Guzzardi credits the term to "Petitot, 1977" alone, with Petitot thanked for advice. A fourth pass (2026-11-28) placed Fiksel: in the 1972 chapter he signs from
+the Institut de Programmation, Paris (Rosenstiehl from the EPHE, Holliger from the École Polytechnique), and by
+31 October 1973 he had written a Stanford dissertation, issued in the IMSSS psychology series, with a joint paper
+with G. H. Bower that appeared in the *Journal of Mathematical Psychology* in 1976. That he is the later Ohio
+State engineer (Stanford Ph.D. in operations research, applied-mathematics degree from Paris) is a hypothesis, not
+yet a record; no catalogue entry of the dissertation has been seen.
 
 ## Threads
 
 - [x] The issue: its contents, its editors, the question it set (in two checked sources; summarised in the pass of 2026-11-28).
 - [ ] The three people: Rosenstiehl's record before 1974 beyond fn-15 and fn-18 (his Case thesis; the 1960s papers on labyrinths).
 - [ ] Petitot before 1974: anything published, and what his EHESS diploma of 1973 was on. Try IdRef/SUDOC and his own site.
-- [ ] Fiksel: who he was in 1972–73 (Stanford; with Rosenstiehl in Paris?), from the report's preface and the 1972 chapter's affiliations.
+- [x] Fiksel: who he was in 1972–73, from the report and the 1972 chapter's affiliations (pass of 2026-11-28: Institut de Programmation, Paris, then a Stanford dissertation of October 1973).
+- [ ] Fiksel's dissertation: find its catalogue record (SearchWorks, ProQuest) for department, adviser and degree, which would test whether he is the Ohio State Joseph Fiksel (Ph.D. in Operations Research). SearchWorks did not answer an automated query.
+- [ ] Fiksel in Paris: when, and in what relation to Rosenstiehl (EPHE) and the Institut de Programmation; the LIP6 history of the Institut 1963–1973 does not name him in its text layer.
+- [ ] Fiksel and Bower, *J. Math. Psych.* 13 (1976), 1–45: read the paper's affiliations and acknowledgements, and set its model beside the 1973 report the article cites.
+- [ ] A. Holliger (École Polytechnique, 1972): nothing has been sought.
 - [ ] Which part of the article is whose: read the French original of Rosenstiehl 1996 (Revel and Wachtel, *Une école pour les sciences sociales*) for the exact wording on Petitot and on Deleuze and Guattari; the 2013 English is a loose translation.
 - [ ] Charles Morazé "attracted Jean Petitot to the School" (Rosenstiehl 1996, n. 8): what Petitot was doing there before the article.
 - [ ] The GEMPPS (Rosenstiehl 1996, n. 26: "directed by Pierre Rosenstiehl and Alain Joxe, ran from 1960 to 1970", with work on "strategic international agreements"): what it was, and whether a decade of strategic studies bears on the article's "arborescences de commandement" (p45) and its firing squad. A question, not yet a hypothesis.
@@ -312,3 +321,69 @@ not "false".
 
 **Verdict.** The quotations hold; four framing sentences say more than the extract does, and are corrected here
 in the fields. The list of nine is now the weakest link: one secondary page, no address recorded.
+
+### 2026-11-28 | claude-code | pass
+
+**What this pass did.** It took one thread, Fiksel in 1972–73, to two primary documents and as far as the
+catalogues would go: the title page and front matter of the 1972 volume (R. C. Read (ed.), *Graph Theory and
+Computing*), read in the scan recorded in `sources/rosenstiehl-fiksel-holliger-1972.md`; the whole of Fiksel's
+Technical Report no. 218 (fn-19), searched through a fresh text extraction of the scan in
+`sources/fiksel-1973.md`; the Crossref and MaRDI records of the journal paper that report announces; and a
+later biographical record. A history of the Institut de Programmation was searched and the Stanford library
+catalogue tried.
+
+**What the sources say.**
+
+- *1972.* The chapter's byline (p. 219) gives three institutions, not one: "P. Rosenstiehl, École Pratique des
+  Hautes Études, Paris, France · J. R. Fiksel, Institut de Programmation, Paris, France · A. Holliger, École
+  Polytechnique, Paris, France". The volume's list of contributors repeats them ("J. R. FIKSEL (219), Institut de
+  Programmation, Paris, France"). So when the chapter was written Fiksel signed from Paris, and from the
+  programming institute of the Paris Faculté des Sciences, not from Rosenstiehl's own school. The preface says
+  that "some of the papers in this book were presented at an International Conference held in January 1969 at
+  the University of the West Indies in Kingston, Jamaica; some others represent later development of work that
+  was discussed at that conference. Most of them, however, were invited". Which kind the chapter is, it does not
+  say; the chapter carries no acknowledgement or note of support in the text layer.
+- *1973.* The report is dated "October 31, 1973", in the "Psychology and Education Series" of the Institute for
+  Mathematical Studies in the Social Sciences, Stanford, "partially supported by Contract NIH GM 14789-05, NSF GJ
+  443X3, and EC 443X4" (title page). It calls itself a dissertation twice: "This dissertation proposes a new
+  theory of how people answer questions on the basis of information available in memory" (p. 1), and "In this
+  dissertation, we shall have …" (p. 9, §2.1; the rest of the line is garbled in the text layer). It has no preface,
+  acknowledgements or named adviser. It describes itself as theoretical psychology, not artificial intelligence:
+  "these efforts would more properly fall under the domain of theoretical psychology" (p. 1). Paris appears only
+  through the 1972 chapter, cited three times (p. 10, "Rosenstiehl, Fiksel, and Holliger [1972] deal
+  extensively with the problem-solving capabilities of automata in non-labeled graphs"; a footnote on stacked
+  automata, p. 26; pp. 45–46 on self-synchronisation). Its references include "Fiksel, J. R. and Bower, G. H.,
+  'Question-Answering in a Semantic Network of Parallel Automata', Journal of Mathematical Psychology, (in press,
+  1973)" and two works of Suppes (1971), whose "model-theoretic semantics" the last section adopts.
+- *1976.* That paper appeared as Joseph R. Fiksel and Gordon H. Bower, "Question-answering by a semantic network
+  of parallel automata", *Journal of Mathematical Psychology* 13 (1), February 1976, pp. 1–45,
+  doi:10.1016/0022-2496(76)90033-x (Crossref; MaRDI item Q1233320). Only the record was seen, not the paper; the
+  record carries no affiliations.
+- *Later.* The Ohio State University's profile of a Joseph Fiksel (retired from its engineering faculty in
+  2018; known for environmental risk and sustainability) says that he "holds a B.Sc. from M.I.T., a Ph.D. in
+  Operations Research from Stanford University, and an advanced degree in applied mathematics from La Sorbonne,
+  University of Paris" (ise.osu.edu/people/fiksel.2, read 28 November 2026).
+- *Not found.* The history of the Institut de Programmation 1963–1973 published by LIP6 (262 pages; its text
+  layer searched) names none of Fiksel, Holliger or Rosenstiehl. That is "not found in the text layer", which
+  may be incomplete for a scan. *Could not be reached:* Stanford's SearchWorks returned no parseable record to
+  an automated query, so no catalogue entry for the dissertation has been seen.
+
+**Our reading.** The two documents give a direction of travel: Paris (Institut de Programmation) at the time of
+the 1972 chapter, Stanford by October 1973, with a doctoral dissertation in Suppes's institute and a joint paper
+with Bower, a Stanford experimental psychologist (that Bower was at Stanford is not shown by these records; it
+is a lead). The article's "étude récente" (p57) is then exact: a report not seven months old when the issue was
+being assembled (it is dated no earlier than June 1974, `sources/cetsas-activites-1973-1974.md`), which suggests
+that Rosenstiehl had the report from its author rather than from a library. That last is a hypothesis.
+
+**A hypothesis, stated so that it can fail.** The Joseph Fiksel of Ohio State is the J. R. Fiksel of 1972 and
+1973. For it: the rare name, the middle initial matching the 1976 record ("Joseph R."), a Stanford doctorate,
+and an "advanced degree in applied mathematics" from the University of Paris, which is what a diploma from the
+Institut de Programmation (an institute of the Faculté des Sciences) would be called in an American
+résumé. Against it, or at least unexplained: the profile gives the doctorate in Operations Research, while the
+dissertation appeared in a psychology series. IMSSS reports did come from several departments, so this is a
+question, not a contradiction. What would settle it: a catalogue record of the 1973 dissertation (SearchWorks,
+ProQuest) naming its department and adviser, or a fuller curriculum vitae with dates.
+
+**What remains.** When Fiksel was in Paris (before, during or after the MIT degree), and whether he worked with
+Rosenstiehl at the EPHE or only alongside him; the department and adviser of the dissertation; the 1976 paper's
+affiliations and acknowledgements; and Holliger, of whom nothing has yet been sought.

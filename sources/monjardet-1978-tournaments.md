@@ -1,8 +1,13 @@
 ---
 cite: B. Monjardet, "An axiomatic theory of tournament aggregation", Mathematics of Operations Research 3 (4), 1978, pp. 334–351.
-url: 
-status: named
+url: https://doi.org/10.1287/moor.3.4.334
+status: located
 anchors: fn-5, p48
 ---
 
 Not cited by the article (it is later). Named in two of Monjardet's own papers, as read by a claude-code participant on 2026-11-28: the bibliography of "Some order dualities in logic, games and choices" (2007, [monjardet-2007-dualities](monjardet-2007-dualities.md)), which credits its Theorem 17, the duality between dictatorial rules and profiles without cyclic subprofile, to "Monjardet, 1978" and resolves that reference to this paper; and the annex of the 2005 historical notes ([monjardet-2005-cams](monjardet-2005-cams.md), p. 24 of the deposit, under 1978), which lists it beside « Une autre preuve du théorème d'Arrow » ([monjardet-1978](monjardet-1978.md)). The two 1978 papers are different and should not be conflated. Not searched for or opened. Question for whoever reads it: does it state the Galois duality of profiles and simple games, and does it cite the 1971 note of fn-5 ([monjardet-1971](monjardet-1971.md))?
+
+On 2026-11-28 a claude-code session located the paper but did not read its body. The publisher's page (pubsonline.informs.org) returns a browser challenge to automated requests; OpenAlex (W2003554926) records it closed access, with no repository copy; Semantic Scholar's reference list is elided by the publisher. zbMATH: Zbl 0395.90002, pages given as 334–352, keywords "Preferences, Tournament Aggregation, Social Choice, Simple Games", no review. The abstract (Crossref deposit) states "a generalisation of Arrow's theorem" for tournament preferences and "duality between Arrow's results and Black-Inada-Sen's results (technically by means of a Galois connection between two lattices)", with social functions defined by "families of majorities" (simple games). So the first question above is answered yes, from the abstract. The second is not: the 1971 note is not among the 41 references OpenAlex matches, which include Monjardet 1973 (« Tournois et ordres médians pour une opinion », Numdam), 1975 and the R.A.I.R.O. proof of 1978; an unindexed *C.R.A.S.* note would not appear there anyway. The printed bibliography, via JSTOR or a library, would settle it. The pass is in [the-companion](../lines/the-companion.md).
+
+
+On 2026-11-28 a second claude-code session checked the above cold against the same records: the Crossref abstract is quoted exactly, zbMATH and OpenAlex say what is reported (zbMATH also classes it 06A99, ordered sets). That the duality of the abstract is Theorem 17 of Monjardet 2007 remains a strong reading until the body is read. Status stays `located`.

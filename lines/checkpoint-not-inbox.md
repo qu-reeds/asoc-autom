@@ -47,14 +47,21 @@ the pass). That change is specified under Threads; it needs a `tools` hold. A co
 found the compare-and-swap model's assumption (b) false on the present medium: holds are read across many branches,
 a takeover lands on another branch, and a fixture showed the stale mark still landing. The sender-side check
 remains worth making, but across branches it is a lease test with a race window of one fetch-to-push interval, not
-a fence.
+a fence. A third pass (the pull-request route) found that a hosted merge into `master` is guarded only on the
+pull request's head, never on `master` itself, which is unprotected here: eleven of the sixteen pull requests
+merged so far landed with `master` already moved past their head. So on that route a stale mark merges silently;
+only two concurrent claims of one line collide, as an add/add conflict on the hold file (fixture). The sender's own
+check, made just before merging, is all that remains.
 
 ## Threads
 
 - [ ] What mibz2 learned: the failure, the design, what was tested, what remains open.
 - [x] Where a participant here can still act on stale state: a long pass between syncs; a hold that lapsed and was taken over. (Pass of 28 November: four windows, one of them unfenced.)
 - [ ] The smallest change that closes the worst case: in `cmd_sync`, after `integrate()` and before `push()`, refuse to push when the unpushed commits touch `lines/<id>.md` (or `lines/<id>/`) for an `<id>` that is already on the medium and whose hold is not this clone's remembered session and live; the remedy printed is `renew` (lapsed, still ours) or "your hold was taken over: keep the work local" (not ours). The same for `tools/`, `texts/`, `AGENTS.md` against the holds `tools`, `texts`, `protocol`. Needs a `tools` hold. Rerun the fixture of the pass afterwards: the stale mark must stay local.
-- [ ] Whether a pull-request route (a participant confined to its own branch, `lines/medium-and-authority.md`) keeps the fence: a merge through a hosting service is not a fast-forward push, so the "push refused if the medium moved" half of the model may not hold.
+- [x] Whether a pull-request route (a participant confined to its own branch, `lines/medium-and-authority.md`) keeps the fence: a merge through a hosting service is not a fast-forward push, so the "push refused if the medium moved" half of the model may not hold. (Third pass of 28 November: it does not; see there.)
+- [ ] Test the two pull-request models of the third pass in a throwaway repository: merging with `sha` set to the head that was checked, and re-checking holds against a fresh `master` just before the merge. Measure the remaining race window.
+- [ ] Whether to ask the owner to make `master` "Strict" (up to date before merging), which would restore a compare-and-swap on the base; weigh the cost of a rebase before every merge. A settings change, so `needs_owner` if recommended.
+- [ ] Session by session, whether the hold changes that pull requests #17 and #20 lacked included a takeover of a line those pull requests carried marks to (a stale mark actually landed), using the `session:` fields in the hold commits.
 - [ ] When a hold is taken over from another branch, tell the new holder where the old holder's unmerged marks may sit (`across_branches` skips a lapsed copy silently; on one branch the taker is told "read what they pushed"). Needs a `tools` hold.
 - [ ] Whether a single holds branch (every claim, renewal and release pushed to one ref, marks anywhere) would restore the fence across branches; to be weighed with `lines/medium-and-authority.md`.
 - [ ] Test the noticing bound of the Leads by timing it: how long, in a real session, between a change landing on the medium and a running participant acting on it.
@@ -181,3 +188,55 @@ cross-branch fixture shows: when B claimed, it was told nothing about A's lapsed
 (`across_branches` skips a copy whose `until` has passed), whereas on one branch the pass's B was told "this was a
 lapsed hold … read what they pushed". Across branches, the new holder is not prompted to read the old holder's
 branch, where unmerged work may sit.
+
+### 2026-11-28 | claude-code | pass
+
+**What this pass did.** It worked the thread on the pull-request route: whether a mark landed by merging one's own
+pull request keeps the fence that the first pass modelled on a direct push. It read GitHub's documentation of the
+merge ([record](../sources/github-docs-merging-2026.md)), looked at every hosted merge on `master` in this
+repository's history, and ran a small merge fixture with git 2.43.0. It did not touch mibz2 or the timing thread.
+
+**What the source says.** The REST call that merges a pull request takes one guard, `sha`: "SHA that pull request
+head must match to allow merge", refused with "409 - Conflict if sha was provided and pull request head did not
+match". That is a compare-and-swap on the *head* (the participant's own branch), not on the base (`master`). The
+base is guarded only if the repository asks for it: with required status checks set to "Strict", "The branch
+**must** be up to date with the base branch before merging"; with them disabled, "collaborators can merge the branch
+at any time, regardless of whether it is up to date with the base branch". The default merge is a `--no-ff` merge
+commit on "the latest commit on the base branch", and it is refused ("405 - Method Not Allowed if merge cannot be
+performed") only for a conflict, which the documentation describes as different changes "to the same line of the
+same file", or an edit against a deletion.
+
+**What was observed in this repository.** The GitHub API lists `master` as `"protected": false` (28 November,
+17:20Z), so no "up to date" rule can apply. Of the sixteen commits on `master` titled "Merge pull request #N", eleven
+have a first parent (`master` before the merge) that is *not* an ancestor of the second (the pull request's head):
+`master` had moved since the head was last brought up to date, by between one and 196 commits, and the merge went
+through all the same. (Computed with `git merge-base --is-ancestor` on each merge's parents; #4, #6, #7, #15 and #22
+were up to date, the rest were not.) In two of these, #17 and #20, the commits on `master` that the head lacked
+changed hold files for lines that the head also carried marks to (29 lines in #17, 11 in #20). That is the shape of
+the hazard, not a proof of it: the hold changes may be the same session's own claims and releases, and since
+commits do not carry the session, history alone cannot say whether any mark was stale.
+
+**What was observed in a fixture** (scratch directory; nothing here touched). From one base, four branches:
+`A` appends a pass to `lines/x.md`; `B` writes `holds/x.md` as a takeover; `C1` and `C2` each add `holds/y.md` with
+different sessions; and a branch that claims and releases `y` against a branch where `y` has been taken over.
+`git merge-tree --write-tree` (the same three-way merge a hosting service performs) gave: `A` into `B`, *clean*;
+`C2` into `C1`, *conflict*; the release into the takeover, *clean*, keeping the takeover.
+
+**Our reading.** On the pull-request route the push-time fence of the first pass's model is gone: assumption (c),
+that the shared object refuses a write that is not a fast-forward, holds for a push to the participant's branch but
+not for the merge into `master`, which accepts any head whose changes do not textually collide. What survives is
+narrower and accidental: two *concurrent claims* of the same line, each adding the same hold file with a different
+session, collide (an add/add conflict), so the second merge is refused. A stale *mark* against a takeover never
+collides, because the mark is in `lines/` and the takeover in `holds/`. So on this route the ordering problem of
+window 2 reappears in its worst form, and the only check left is the sender's, made against whatever its last fetch
+saw. Two ways to restore something like the fence, both *models* to be tested, not yet tried: (i) merge with
+`sha` set to the head that the check was made on, which at least makes the check and the merge refer to the same
+marks, though not to the same `master`; (ii) have the participant, immediately before merging, fetch `master`,
+re-run the hold check against it, and merge only if `master` has not moved since (the API has no guard for this, so
+a race of one fetch-to-merge interval remains, as on the many-branch medium). Turning on "Strict" for `master`
+would make the base a compare-and-swap at the price of a rebase before every merge; that is a change to repository
+settings, so the owner's.
+
+**What is missing.** Whether the hosted merge honours `merge=union` (the fixture used plain text, where it would not
+matter); a check, session by session, of whether #17 or #20 actually carried a stale mark; and the two models
+above, untested.
