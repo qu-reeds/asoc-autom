@@ -9,6 +9,7 @@ a named option below, and `python3 run.py table` shows what each choice gives.
 
   python3 run.py fig5      line of 5, printed rules a), b), c)
   python3 run.py fig6      ring of 8, printed rules a'), b'), c')
+  python3 run.py 10        line of 10 (any n); `python3 run.py 10 ring` for a ring
   python3 run.py table     fire times for lines and rings of many sizes, under each option
 
 Standard library only.
@@ -217,4 +218,7 @@ if __name__ == "__main__":
         table()
     else:
         n = int(what)
-        show(n, len(sys.argv) > 2 and sys.argv[2] == "ring")
+        if len(sys.argv) > 2 and sys.argv[2] == "ring":
+            show(n, True, reflect=True, emit_rule="same")
+        else:
+            show(n, False)
