@@ -345,6 +345,7 @@ def load_holds(cross: bool = True) -> dict[str, dict]:
 
 
 BRANCHES_READ: list[str] = []
+FULL_FETCH: list[bool] = []  # empty: no fetch this run; [False]: the fetch of every branch failed
 
 
 def across_branches(holds: dict[str, dict]) -> dict[str, dict]:
@@ -369,8 +370,11 @@ def across_branches(holds: dict[str, dict]) -> dict[str, dict]:
     writer: dict[tuple[str, str], str] = {}
     contains: dict[str, set[str]] = {}
 
+    def wrote(ref: str, hold_id: str) -> str:
+        return writer.setdefault((ref, hold_id), git("log", "-1", "--format=%H", ref, "--", f"holds/{hold_id}")[1])
+
     def superseded(hold_id: str, ref: str, session: str) -> str:
-        c = writer.setdefault((ref, hold_id), git("log", "-1", "--format=%H", ref, "--", f"holds/{hold_id}")[1])
+        c = wrote(ref, hold_id)
         if not c:
             return ""
         if c not in contains:
@@ -404,17 +408,36 @@ def across_branches(holds: dict[str, dict]) -> dict[str, dict]:
                 continue
             on = r.replace("origin/", "")
             if mine and mine["live"]:
-                if mine.get("on") != on and session not in mine.setdefault("rivals", []):
-                    mine["rivals"].append(session)
+                if mine.get("on") != on and session not in [x["session"] for x in mine.setdefault("rivals", [])]:
+                    rival = {"session": session, "by": meta.get("by", "unknown"), "on": on,
+                             "key": precedence(wrote(r, hold_id), session)}
+                    mine["rivals"].append(rival)
+                    mine["key"] = precedence(wrote(f"origin/{mine['on']}" if mine.get("on") else "HEAD", hold_id),
+                                             mine["session"])
+                    keeper = "this one" if mine["key"] < rival["key"] else f"session {session}"
                     mine["problems"].append(
-                        f"CONTESTED: also held by {meta.get('by', 'unknown')} (session {session}) on {on}, "
-                        f"{meta.get('since', '?')} to {meta.get('until')}. Two holders at once: the later "
-                        "should release and say so in the journal")
+                        f"CONTESTED: also held by {rival['by']} (session {session}) on {on}, "
+                        f"{meta.get('since', '?')} to {meta.get('until')}. The hold written first keeps the "
+                        f"line (ties by the lower session): {keeper} keeps it, the other releases at once")
                 continue
             holds[hold_id] = {"id": hold_id, "by": meta.get("by", "unknown"), "session": session,
                               "since": meta.get("since", ""), "until": meta.get("until", ""), "live": True,
                               "readable": True, "problems": [], "on": on}
     return holds
+
+
+def precedence(commit: str, session: str) -> tuple[int, str]:
+    """Which of two holders on one line keeps it: the hold whose file was written first, by author time
+    (a rebase keeps it, where it renews the commit time), and on a tie the lower session token. Both
+    holders read the same two commits, so both reach the same verdict without speaking."""
+    t = git("log", "-1", "--format=%at", commit)[1] if commit else ""
+    return (int(t) if t.isdigit() else 2 ** 62, session)
+
+
+def yields_to(hold: dict) -> dict | None:
+    """The rival this hold must give way to, if any."""
+    beaten = [r for r in hold.get("rivals", []) if r["key"] < hold.get("key", (0, ""))]
+    return min(beaten, key=lambda r: r["key"]) if beaten else None
 
 
 def load_sources() -> dict[str, dict]:
@@ -678,6 +701,7 @@ def fetch() -> bool:
     # Every branch, not only ours: holds on other branches are read too (across_branches). A fresh clone
     # in some harnesses has no other tracking refs, and reading only what is there would look like success.
     rc, _, err = git("fetch", "--quiet", "--prune", "origin", "+refs/heads/*:refs/remotes/origin/*")
+    FULL_FETCH[:] = [rc == 0]
     if rc != 0:
         rc, _, err = git("fetch", "--quiet", "origin", b)
     if rc != 0 and "couldn't find remote ref" in err.lower():
@@ -840,7 +864,8 @@ def checkpoint(state: dict) -> list[str]:
     out = [f"medium: origin/{branch()} | live holds: {len(live)} of {limits['max_live_holds']} ({who})"]
     done = today_count(state["journal"])
     out[0] += f" | contributions today: {done} of {limits['max_per_day']}"
-    out[0] += f" | holds read on {len(BRANCHES_READ)} branch(es)"
+    out[0] += (f" | holds read on {len(BRANCHES_READ)} branch(es)" if FULL_FETCH == [True] else
+               f" | holds read on {len(BRANCHES_READ)} tracking ref(s) NOT fetched now, possibly stale")
     out[0] += f" | swarm launch target: {max(0, limits.get('swarm_size', 0))}"
     if limits.get("missing"):
         out.append("limits.conf does not give " + ", ".join(limits["missing"]) + " as a plain number (e.g. 'max_live_holds: 6'): "
@@ -863,6 +888,14 @@ def checkpoint(state: dict) -> list[str]:
                        "pushed is theirs to continue, and anything unpushed should wait for a hold of your own.")
         elif hold.get("released_on"):
             out.append(f"YOUR HOLD on {hold_id} was released on {hold['released_on']}: release it here too.")
+        elif yields_to(hold):
+            r = yields_to(hold)
+            out.append(f"YOUR HOLD on {hold_id} is CONTESTED by {r['by']} (session {r['session']}) on {r['on']}, "
+                       "whose hold was written first: it keeps the line. Release yours now and push nothing more on it.")
+        elif hold.get("rivals"):
+            out.append(f"YOUR HOLD on {hold_id} is CONTESTED by session "
+                       + ", ".join(r["session"] for r in hold["rivals"])
+                       + ": yours was written first and keeps the line; the other should release.")
         elif not hold["live"]:
             out.append(f"YOUR HOLD on {hold_id} lapsed at {hold['until']}: renew it before pushing more, or release it.")
     for path, why in manifest_mismatches():
@@ -1022,7 +1055,23 @@ def cmd_claim(args: argparse.Namespace) -> int:
             return 1
         if push():
             remember(hold_id, session)
-            print(f"acquired {hold_id} | session {session} | until {load_holds()[hold_id]['until']}")
+            # A claim committed elsewhere but not yet pushed was invisible above. Look once more, after
+            # a pause long enough for a sibling started in the same burst to push; a contest found now is
+            # settled by precedence() at once, the same way on both sides (lines/medium-and-authority).
+            time.sleep(1.5)
+            fetch()
+            mine = load_holds().get(hold_id, {})
+            rival = yields_to(mine)
+            if rival:
+                git("rm", "--quiet", "--", f"holds/{hold_id}")
+                git("commit", "--quiet", "-m", f"release: {hold_id} ({args.by}, contested: yields to "
+                    f"{rival['session']} on {rival['on']})", "--only", "--", f"holds/{hold_id}")
+                remember(hold_id, None)
+                cmd_sync(argparse.Namespace(quiet=True))
+                print(f"not acquired: {hold_id} was claimed at the same moment by {rival['by']} on "
+                      f"{rival['on']}, whose hold was written first; yours has been released")
+                return 1
+            print(f"acquired {hold_id} | session {session} | until {mine.get('until') or load_holds()[hold_id]['until']}")
             if current and current.get("released_on"):
                 print(f"its previous holder released it on {current['released_on']}, not yet merged here: "
                       "their marks may be there, so read that branch before you start")
