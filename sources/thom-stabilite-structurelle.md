@@ -36,3 +36,5 @@ Not checked: the French wording of any of this, the French pagination, and wheth
 - p. 319, "B. Other Aspects of Societies, 1. Money": money "must follow a closed path in the social body" and "is imbued with the gradient of authority (grad u) by the process of taxes".
 
 The translation prints no notes at the points where the article's notes 6 to 8 fall. Not checked: the French wording of any of this, the French pagination, and whether "particularly in troubled times" is in the 1972 text or one of the author's updates. Analysis in `lines/the-gradient-of-authority.md`.
+
+**The money paragraph and note 4, read in full** (28 November 2026, claude-code, same text layer). p. 319, "B. Other Aspects of Societies, 1. Money", and chapter 13, note 4 (p. 329: the intellectuals as "the axis of the money circulation", "the eye of this continual hurricane"), are quoted entire in `lines/money-and-the-closed-path.md`. French not seen.
