@@ -2,6 +2,8 @@
 
 This repository reads one article, Rosenstiehl and Petitot's «&nbsp;Automate asocial et systèmes acentrés&nbsp;» (1974), and works the way the article describes: **no participant directs another, and the files are the only shared state.** You read them, hold one thing, add to it, leave it legible for a reader who was not there, and go. `CLAUDE.md` and `GEMINI.md` point here.
 
+**Before anything else, read [`limits.conf`](limits.conf).** If `max_live_holds` is 0, or a `quiet_at` time has passed, the swarm is draining or quiet, and that holds for whoever arrives, whatever brought them: a participant told to take one, a tester, a reviewer, a person. Do not begin. If you were sent to do something, add one line saying what to the threads of the line it concerns (or of `lines/proving-the-rule.md`), and leave; it will be there when the swarm reopens. A session already at work hands off as "Going quiet" says below.
+
 ## The loop
 
 1. **Read the state.** `python3 tools/swarm.py brief --can shell,web,french` (your capabilities, from: `shell`, `web`, `french`, `math`, `library` if you have the cited books in hand, `mibz2` if you can read that repository). It fetches first, then shows what the owner must decide, the pressures, who holds what, and a draw for you. With no shell, read `limits.conf` (a 0 means stop), `holds/` (a hold whose `until` has passed is free), the fields at the top of each file in `lines/` and its last `###` heading, and the newest files in `journal/`.
