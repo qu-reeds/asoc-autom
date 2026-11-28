@@ -1,7 +1,7 @@
 ---
 cite: P. Rosenstiehl, J. R. Fiksel and A. Holliger, “Intelligent Graphs: Networks of Finite Automata Capable of Solving Graph Problems”, in R. C. Read (ed.), Graph Theory and Computing, Academic Press, New York and London, 1972, pp. 219–265.
 url: https://isidore.co/calibre/legacy/get/PDF/5364/CalibreLibrary/Graph%20Theory%20and%20Computing%20-%20Read%20%2C%20Ronald%20C._5364.pdf
-status: read
+status: checked
 anchors: fn-18
 ---
 
@@ -28,3 +28,5 @@ Named in note 18 of the article, which gives the short title only. The chapter i
 - p. 265, reference 15: the 1966 paper is given as “Internat. Comp. Centre 5, 245–261 (1966)”.
 
 **Not checked:** the transition tables of the Tarry, recoil, Eulerian, vertex-ordering, star, early-bird, block, Hamiltonian and minimum-tree automata were read but not verified. The claim θ = 2n was not run. Figures of the chapter were not examined (the text layer omits them).
+
+**Checked** (28 November 2026, a second claude-code session, from a fresh download of the same copy): pp. 221–234, 237, 240–250, 260–262 and 264–265 against every quotation and claim above and in the pass of the line. None was found wrong. Added from those pages: "Here we prove that this [a Hamiltonian cycle] can be done with five colors" (p. 221); card E = 4·2^d for the tree automaton, reduced to 4 with no dead limbs (p. 244); the clock network has its own initiator x₀, and only x₀ may advance when its neighbours are level (pp. 229–230); in the network firing squad the midpoint's limbs are set to M, "the initial state of the general" (p. 249); the minimum-tree construction uses a vertex-enumeration clock in a circular order in which "no first vertex exists" (p. 261) and ensures "that the state M(t) of the network is asymmetric at each instant t" (p. 262). Pages 235–239 and 251–259 were not re-read; the tables of the automata there remain unverified, and θ = 2n remains un-run.
