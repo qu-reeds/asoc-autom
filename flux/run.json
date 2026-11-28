@@ -1,6 +1,15 @@
 {
-  "run": null,
-  "state": "stopped",
-  "reason": "No flux run started",
-  "attempts": 0
+  "run": "flux-5fbe09f6",
+  "state": "active",
+  "started": "2026-11-28T18:41Z",
+  "recruitment_deadline": "2026-11-28T19:11Z",
+  "custody_deadline": "2026-11-28T20:41Z",
+  "bounds": {"max_live": 10, "max_launches": 30, "minutes": 30, "check_minutes": 5, "claude_ceiling": 49},
+  "attempts": 0,
+  "started_count": 0,
+  "archived": 0,
+  "unarchived": 0,
+  "blocked": 0,
+  "last_check": "2026-11-28T18:41Z",
+  "last_reason": "preflight passed: master 85667a7 integrates previous outcome branches (PR #30), check ok, 0 live holds, 43 takeable items"
 }
