@@ -50,7 +50,10 @@ their phases, it gives exactly `run.py`'s emitter times for every length 2–48 
 `local.py`), so what remains unbounded is only the family of speeds (fn-16), not the crossing rule. A cold reading reproduced every
 number of that pass, and narrowed it: locality is observed on the configurations the runs visit, not proved,
 and the step misses a meeting of opposite signals at a fractional place at a whole time, which no run of
-length 2–48 contains (the reading of 28 November).
+length 2–48 contains (the reading of 28 November). That case is now handled in `local.py` (as `run.py` always
+handled it); it never occurs in runs of length 2–128, and a reduction shows it would need a new emitter with two
+opposite-going signals within one automaton on the side it emits to, which no run 2–128 contains either (the
+pass of 28 November that answers the reading; the reduction awaits a cold reading).
 
 ## Threads
 
@@ -61,7 +64,9 @@ length 2–48 contains (the reading of 28 November).
 - [ ] fn-16: how finitely many states can emit signals of unboundedly many speeds.
 - [x] Is `run.py`'s reading of rule b) realisable by a finite automaton? (The pass of 28 November, `local.py`: yes for each fixed family of speeds; every cell needs only its own and its two neighbours' S₁…S_m, and the cell-by-cell run gives `run.py`'s emitter times for every length 2–48. The scripts' results do not coincide, and should not: they read different crossings.)
 - [ ] Write `local.py`'s step as an explicit transition table for one fixed family (speeds 1, 3, 7, enough for n ≤ 3) and count its states; compare with Balzer's eight (fn-14). The run observes 46 distinct cell states for n = 8 and 256 for n = 48, which bounds nothing from below.
-- [ ] `local.py`'s step ignores two opposite signals at the same fractional place at a whole time (s = 0 or 1). Handle it, or prove it impossible in these runs (no run of length 2–48 contains one; the reading of 28 November gives an arithmetic instance outside the runs).
+- [x] `local.py`'s step ignores two opposite signals at the same fractional place at a whole time (s = 0 or 1). Handle it, or prove it impossible in these runs. (Handled in step 1; never occurs in runs 2–128; reduced to the invariant in the next thread.)
+- [ ] Prove the invariant the reduction needs: when a cell becomes an emitter and emits towards a neighbour, at most one signal heading towards it stands in the half-open unit interval between them (`local.py census`: true at all 4,812 emissions of runs 2–128). Then the fractional meeting is impossible under `run.py`'s defaults, not only unobserved.
+- [ ] Read the reduction in the pass answering the reading cold, step by step, against `run.py`'s actual order of events (arrivals before crossings at a whole time).
 - [ ] Locality is observed on visited configurations only: prove the step is a function of radius-1 windows (earliest-first consumption of signals is the risk), or let the explicit transition table settle it.
 - [ ] `local.py` covers the line under `run.py`'s defaults only. Extend it to the ring (`reflect`, `reemit`) and check locality there.
 - [ ] Print a space-time diagram with the signals drawn (cells across, time down), as figure 5 does, from either script; `firing_squad.py line` prints only emitters.
@@ -414,3 +419,70 @@ worth saying because it is exactly the decision the article leaves open.
 Lead stated twice, left by a merge (`status` listed them as illegible). Every thread in the stale list has a
 counterpart in the current one; the summary is superseded by "Where it stands" and by the dated passes. They are
 removed in this contribution and remain in the history.
+
+### 2026-11-28 | claude-code | pass
+
+**The thread.** The reading above found a case `local.py`'s step did not handle: two opposite signals at the
+same *fractional* place at a whole time. They fall through both the test for crossings strictly inside a unit
+of time and the test for opposite signals on a whole cell, and would pass through each other unseen. The
+thread asked for the case to be handled, or shown impossible. This pass does the first, and reduces the
+second to one smaller invariant. Everything here concerns `run.py`'s default reading of the line (signals end
+at a crossing or an emitter, no reflection, `when='ceil'`, every new emitter sends every speed); it is a
+**model** result, not a claim about the article's text beyond what the reading above quotes.
+
+**Handled.** `local.py` now also takes, in its first step, two opposite signals that meet at the end of the
+unit of time (s = 1) at a fractional place: both end, and the automata on either side become emitters at
+t + 1. This is what `run.py` already did. Its crossings at a whole time compare exact places (`xa != xb`),
+fractional or not, and a crossing at whole t between two automata makes its pair at ⌈t⌉ = t. So `run.py`
+was never affected; only the cell-by-cell step was incomplete. A meeting at s = 0 would have been the
+previous step's s = 1, and the general's first configuration contains none, so s = 0 needs nothing. Every
+such meeting is recorded as it happens (`EDGE_AT_WHOLE_TIME`).
+
+**Observed** (`python3 lines/signals-and-midpoints/local.py`, `local.py edge 64`, and the same full runs
+without the comparison up to n = 128):
+
+- The earlier results stand unchanged: emitter times agree with `run.py` for every length 2–48 (now 2–64), and
+  no cell needs more than radius 1 at any step of any run 2–48.
+- No meeting at a fractional place at a whole time occurs in any full run of length 2 to 128. The cold
+  reading had probed 2–48; this extends the observation and makes it a count the script prints.
+
+**A reduction (our argument; a proof sketch for a reading to check, not yet checked by anyone else).** Suppose
+a rightward signal A (speed m, born at whole cell a, whole time tₐ) and a leftward signal B (speed p, born at
+b, t_b) meet at a fractional place x* at a whole time t*, both alive until then. Facts used, all from the model:
+every signal is born at a whole cell at a whole time, so it stands on a whole cell only at whole times; a
+signal ends on reaching an emitter; emitters are permanent; a new emitter sends every speed, including speed
+1, in each direction it emits; and it does not emit towards a neighbour that is already an emitter.
+
+1. m and p are at least 3: a speed-1 signal born at a whole point is on a whole cell at every whole time.
+2. Say tₐ ≤ t_b (the other case is the mirror image). Let B₁ be the speed-1 signal born with B. At t_b it is at b,
+   to the right of A; at t* it is at b − (t* − t_b), to the left of x*. So its line crosses A's strictly between
+   t_b and t*. A is alive throughout, so B₁ must have ended first, at some (y, τ) with A(τ) < y < B(τ): by
+   reaching an emitter on a whole cell, or by crossing some rightward signal C.
+3. If y is whole, cell y is an emitter from τ on. Whichever of A and B must pass y to reach x* (one must, x*
+   being fractional) arrives there at a whole time after τ and ends. Contradiction. If y is fractional, cells
+   ⌊y⌋ and ⌈y⌉ are emitters from ⌈τ⌉ on, and the same argument forces x* into the same open unit interval
+   (⌊y⌋, ⌈y⌉), with A(τ) ≥ ⌊y⌋ and B(τ) ≤ ⌈y⌉.
+4. B and B₁ left b together, so B(τ) − B₁(τ) = (τ − t_b)(1 − 1/p) < 1, whence τ − t_b < 3/2. If τ − t_b lay in
+   (1, 3/2), then ⌈y⌉ = b − 1 while B(τ) > b − ½: contradiction. So τ lies in (t_b, t_b + 1), the unit interval
+   is (b − 1, b), and no whole time falls between t_b and τ. Hence A and C, which both stand in [b − 1, b) at
+   τ and cannot have passed the whole cell b − 1 between t_b and τ, already stood in [b − 1, b) at t_b. (C
+   cannot stand on b at t_b and survive: b becomes an emitter then.)
+
+So *a fractional meeting at a whole time requires a cell b that becomes an emitter at a whole time t_b and
+sends signals towards b − 1 (b − 1 not yet an emitter) while at least two signals heading towards b stand in
+[b − 1, b)*, or the mirror image. Arithmetic alone does not exclude the meeting: with m = p = 3, a signal A at
+b − ⅔ at t_b meets B at b − ⅓ at t_b + 1, which is the instance the reading gave, moved to b.
+
+**Observed: the configuration the reduction needs never occurs.** `python3 lines/signals-and-midpoints/local.py
+census 48` counts, at every emission in every run, the opposite-going signals in the adjacent half-open
+unit interval: for lengths 2–48, 478 emissions find none and 222 find one; none finds two. For lengths 2–128,
+3,510 and 1,302; none finds two. So in these runs the fractional meeting is excluded twice over: it is never
+seen, and its necessary condition is never seen either.
+
+**What follows.** The step of `local.py` is now complete for the case the reading found, whatever its
+frequency, and the question "is it impossible?" has become a sharper one: *does a new emitter ever have two
+signals coming at it within one automaton's distance on the side it emits to?* That is a statement about the
+whole light-cone of the general's signals, which this pass does not prove. A plausible route: two such signals
+come from emitters at cells ≤ b − 2, and their speed-1 companions passed b before t_b; whatever made b an
+emitter from the right would first have had to cross those companions. That is a lead, not an argument yet.
+Nothing in this changes the line's account of rule c) or of fn-16.
