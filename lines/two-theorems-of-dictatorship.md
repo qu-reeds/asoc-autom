@@ -22,24 +22,195 @@ lesson for anyone designing rules for a collective, and the companion needs it s
 
 ## Leads
 
-Recollections of the session that opened this line. None has been checked against a source: verify each or strike it.
+Recollections, none checked against a source: verify each or strike it. (The six leads the line opened with are carried, confirmed or answered, by the pass of 2026-11-28.)
 
-- The friendship theorem is due to Erdős, Rényi and Sós (1966); its graphs are the "windmills" of figure 1.
-- It holds for finite societies; infinite ones may escape it.
-- The proof the article points to (fn-2) goes through the eigenvalues of the friendship matrix.
-- The article's steps a, b, c for Arrow (p48) resemble the proof by decisive sets, in which the decisive groups form an ultrafilter.
-- For infinite societies the dictator can become invisible (Kirman and Sondermann, 1972).
-- The article states two axioms where Arrow's theorem is usually given four or five conditions: where have transitivity and independence gone?
+- Wilf's proof (fn-1) is the spectral one that fn-2 describes. Later proofs avoid eigenvalues (Longyear and Parsons, 1972; Huneke, 2002).
+- Guilbaud (1952) is where the argument by decisive groups, and the French vocabulary Kreweras uses, come from.
+- If the collective result need only be free of cycles, or only have a transitive strict part, the dictator weakens to a group with a veto, or to an oligarchy (Gibbard; Brown; Nakamura).
+- In the second edition (1963, chapter VIII) Arrow replaces Conditions 2 and 4 by a condition of unanimity; Kreweras's form follows the first edition.
+- If individuals may be their own friends, societies obeying axiom II without a universal friend may exist (Hammersley, "the love problem").
 
 ## Where it stands
 
-Nothing yet.
+After one pass, not yet read by a second session.
+
+*Established from the sources.* The friendship theorem is Theorem 6 of Erdős, Rényi and Sós (1966, p. 234), a side result in a paper on networks of bounded diameter; it is stated for finite graphs without loops, concludes that the society is k couples around one individual, and is proved there through finite projective planes, not spectra. The article's Arrow is Kreweras's "simplified form" (1963, pp. 29–31) almost word for word: strict rankings, at least three proposals ("hypothèse essentielle", omitted by the article), sovereignty meaning that every ranking is attainable, and "loyauté", which fuses Arrow's Conditions 2 and 3. Transitivity is in the word "ranking"; Arrow's Condition 1 is what the article calls "the uniqueness of the rule for every state of opinion".
+
+*Established by enumeration here* (scripts in `lines/two-theorems-of-dictatorship/`). Up to eight individuals, the only societies obeying the two axioms of friendship are the couples around one individual, in odd sizes only. With three proposals and up to four voters, the rules obeying both of the article's axioms are exactly the dictatorships, one per voter; without sovereignty the only other rules fix one proposal's place in advance and allow a free vote on the remaining pair.
+
+*Which hypotheses carry the conclusions.* For friendship: "exactly one", but also reciprocity (axiom I) and finiteness; each relaxed alone admits a society in which all are alike. For collective choice: the third proposal, the unrestricted state of opinion, sovereignty, finiteness, and the demand that the result be a ranking. The article names one in each theorem.
+
+*Not settled.* Wilf (fn-1) and Monjardet 1971 (fn-5) were not reached. The image files of figures 1 and 2 are the wrong way round relative to their captions; whether the print was is unknown.
 
 ## Threads
 
-- [ ] Exact statements of both theorems, with the hypotheses the article leaves implicit.
-- [ ] For each theorem, the single hypothesis which, relaxed, lets the centre disappear.
-- [ ] How faithful is the article's two-axiom Arrow? Follow fn-3 (Kreweras) and fn-5 (Monjardet).
-- [ ] The reading for design: name a requirement of uniqueness in a shared protocol that would force a hub. Say which register: identity, model or analogy.
+- [x] Exact statements of both theorems, with the hypotheses the article leaves implicit.
+- [x] For each theorem, the single hypothesis which, relaxed, lets the centre disappear. (There are several; each is exhibited.)
+- [ ] Read Monjardet's note of 1971 (fn-5): what does "uniqueness of the rule" mean there, and what has a Galois correspondence to do with it? Not reached online; needs `library` or Gallica.
+- [ ] Read Wilf (fn-1), pp. 307–309: is the spectral proof his, and does he state finiteness?
+- [ ] A cold reading of the pass of 2026-11-28: check its quotations against Erdős–Rényi–Sós, Kreweras and Arrow, and rerun the two scripts.
+- [ ] Settle the order of figures 1 and 2 against the Persée scan of page 47, and carry the result to `translation-notes`.
+- [ ] Enumerate rules whose collective result may contain ties (Arrow's own setting), to see whether the two readings of sovereignty still agree.
+- [ ] Section 4 of the pass gives three design readings (identity, model, analogy). Test the "model" one: is any field or step in this repository a collective ranking in disguise?
+- [ ] Where does the heading's phrase «&nbsp;indécision collective&nbsp;» come from? It is not in Kreweras or in the pages of Arrow read.
 
 ## Passes
+
+### 2026-11-28 | claude-code | pass
+
+This pass goes to the works behind section 1 and reads them: the paper of Erdős, Rényi and Sós that the friendship theorem comes from, the article by Kreweras that note 3 cites, the five conditions in Arrow's own book, and two later papers that say what happens when one hypothesis is removed. It then tests, by exhaustive enumeration on small societies, which hypothesis carries each conclusion. Two scripts are in [`two-theorems-of-dictatorship/`](two-theorems-of-dictatorship/); every number below marked *computed* comes from running them, and the commands are given.
+
+Four kinds of statement are kept apart: what a source says (quoted, with its page), what was computed here, an argument written out here (marked "our argument"), and our reading.
+
+#### 1. The friendship theorem
+
+**What the article says (p46).** A society with a relation of friendship "obeying only the following axioms": I, friendship is mutual; II, "Any two individuals (whether friends or not) have *exactly* one friend in common." By trial and error it finds that the friends of an individual `a` "are even in number and organised in pairs of friends", draws the society in which `a` has four such pairs (figure 1), tries to give the others more than two friends as well (figure 2), and stops: "Here intuition fails us; with a little mathematics one proves that it will not be possible to construct such a society." The theorem: "*If in a society any two individuals have exactly one friend in common, then there exists an individual who is a friend of all the others.*" Note 2 says only that the mathematics is "the spectral analysis of the friendship matrix"; note 1 cites Wilf, not the three authors named in the heading.
+
+**What Erdős, Rényi and Sós printed.** [Their paper of 1966](../sources/erdos-renyi-sos-1966.md) is not about friendship, and the word does not occur in it. It is about a network of airports: "suppose we want to plan a network of direct flights between these airports so that the maximal number of airports to which a given airport can be connected by a direct flight should be equal to k … further it should be possible to fly from every airport to any other by changing the plane at most d−1 times; what is the minimal number of flights by which such a plan can be realized?" (p. 215). The theorem the article uses is the last one of the paper, offered as a side result on graphs without a cycle of length four:
+
+> "THEOREM 6. If G_n is a graph in which any two points are connected by a path of length 2 and which does not contain any cycle of length 4, then n = 2k+1 and G_n consists of k triangles which have one common vertex" (p. 234).
+
+The graphs are finite and "without parallel edges and slings" (p. 215): nobody is their own friend, and there are n individuals. "A path of length 2 between any two points, and no cycle of length 4" is the article's axiom II: at least one common friend, and never two. The conclusion is stronger than the article's: not only is there a universal friend, the whole society is determined (k couples around one individual), and its size is odd.
+
+Their proof is not spectral. It runs (pp. 234–235): take a point of largest valency; if it is joined to all the others, these "have to be connected by pairs" and the graph is the one described; if not, a counting argument shows that every point has the same valency k, "Thus the graph G_n is regular". Then the sets S_i of friends of each individual behave as the lines of a geometry: "if we define the sets of points S_i as lines we obtain a finite plane geometry, with k = P+1 points on a line, and thus having n = P²+P+1 points. But then in this geometry there would exist a one-to-one mapping between points and lines such that no line contains the point corresponding to it, and such a mapping is known [5] to be impossible" (p. 235). Reference [5] is Baer, "Polarities in finite projective planes" (1946), which was not read here. So in the original proof a society with no universal friend would be a finite projective plane in which each individual is matched to the "line" of its own friends, symmetrically, and is not on that line; it is a theorem about such planes that forbids it.
+
+The spectral proof of note 2 is therefore someone else's, and the citation of [Wilf](../sources/wilf-1971.md) in note 1 suggests whose. Wilf's three pages could not be found online and were not read; that the spectral proof is his is a lead, not a finding.
+
+**The spectral argument, written out (our argument).** It can be reconstructed from note 2 and the regularity step above. Suppose a finite society obeys I and II and has no universal friend; by the step quoted, everyone has the same number k of friends. Count the friends of friends of one individual: each of the other n−1 individuals is reached exactly once, so n − 1 = k(k−1). Let A be the friendship matrix (1 where two individuals are friends, 0 elsewhere and on the diagonal). Axiom II and regularity say A² = J + (k−1)·I, where J is the matrix of ones. A² then has the eigenvalue k² once (on the vector of ones) and k−1 on everything orthogonal to it, so A has the eigenvalue k once and otherwise only ±√(k−1), say r times with the plus sign and s times with the minus. The trace of A is zero, so k + (r − s)·√(k−1) = 0. Since k is not zero, r ≠ s, so √(k−1) is rational, hence a whole number h, and h divides k = h² + 1, so h = 1 and k = 2. A society in which everyone has two friends and n = 3 is the triangle, where everyone is a universal friend: a contradiction. The step from "no universal friend" to "regular" is the one that needs care, and it is taken here from the 1966 paper, not rederived.
+
+**Computed.** `python3 lines/two-theorems-of-dictatorship/friendship.py 8` builds every society of n individuals obeying axioms I and II, for n from 1 to 8, with no theorem assumed:
+
+| individuals | societies obeying I and II (labelled) | of which have a universal friend | friends per individual |
+|---|---|---|---|
+| 1 | 1 | 1 | 0 |
+| 3 | 1 | 1 | 2, 2, 2 |
+| 5 | 15 | 15 | 2, 2, 2, 2, 4 |
+| 7 | 105 | 105 | 2 six times, 6 |
+| 2, 4, 6, 8 | 0 | – | – |
+
+This agrees with Theorem 6 as far as it goes. It also shows three things the article's statement passes over. A society of even size cannot obey the axioms at all (the article asks "under what conditions such a society exists" and does not answer; the answer is: only in odd numbers). With three individuals the axioms hold and *everyone* is the universal friend, so the theorem's "there exists" does not mean "exactly one": the first society with a single distinguished individual has five members. And the centre the theorem forces is of depth one: everyone else has exactly two friends, the centre and one partner. The friendship graph is a star of couples, not a tree of command; "entirely hierarchical" (p48) fits it only in the sense that one individual is singled out.
+
+**Which hypothesis carries the conclusion.** Each hypothesis was relaxed alone, and a society without any universal friend exhibited and checked by the same script (part 2 of its output). In every case below all individuals have the same number of friends.
+
+| hypothesis relaxed | society with no universal friend | checked |
+|---|---|---|
+| "exactly one" common friend becomes "exactly two" | 16 individuals on a 4 × 4 board, friends when in the same row or column: 6 friends each, any two have exactly 2 in common | computed |
+| "exactly one" becomes "at most one" | five in a ring: neighbours have none in common, the others one | computed |
+| "exactly one" becomes "at least one" | six individuals, each a friend of all but one (the octahedron): any two have 2 or 4 in common | computed |
+| "any two" becomes "any two who are not friends" (the article stresses "whether friends or not") | the Petersen graph: 10 individuals with 3 friends each; non-friends share exactly one, friends none | computed |
+| axiom I dropped: friendship need not be returned | seven individuals in a circle, each naming as friends those 1, 2 and 4 places on: each names three and is named by three, any two name exactly one person in common, and no naming is returned | computed |
+| the society may be infinite | start from five in a ring and, for every two individuals with no common friend, add a newcomer who is a friend of both; repeat for ever | the first three rounds computed (5 → 10 → 20 → 100 individuals; never two common friends; every earlier pair served); the limit is the construction of [Chvátal, Kotzig, Rosenberg and Davies](../sources/chvatal-kotzig-rosenberg-davies-1976.md) |
+
+On the last row the source is explicit: "Finite friendship graphs were characterized by Erdős, Rényi, and Sós … Thus finite friendship graphs are rather rare. In contrast, we shall show that there are as many nonisomorphic friendship graphs of given infinite cardinal as there are nonisomorphic graphs of that cardinal altogether" (p. 431); and their Lemma 1: "If G contains no cycle of length 4 then ext G is a friendship graph" (p. 431). The paper was received in September 1974, after the article; a 1974 preprint by Chvátal and Kotzig on the countable case is cited in it and was not read.
+
+The article names one rigid axiom, "the uniqueness of the common friend" (p48). The table bears that out and adds to it. Uniqueness is necessary for the result: with "exactly two" the uniform society the authors "were attempting to conceive" in figure 2 exists. But it is not the only load-bearing hypothesis. Finiteness is one, and so is axiom I, the one the article introduces as if it were only a definition ("a and b are thus either friends of one another or not friends"). The fifth row is the 1966 proof read backwards: the seven individuals are the points of the smallest projective plane, and each one's three friends form a line not through that individual. Baer's theorem, as the 1966 paper uses it, says such an arrangement cannot be *symmetric*. So reciprocity is what closes the trap. (Our reading of "common friend" in that row: someone whom both count as a friend. With another reading the example changes.)
+
+**The two figures are exchanged in the files.** *Observed:* the image under the caption "Fig. 1. A friendship network" (`p47-fig1-reseau-amitie.png`) shows three hubs `a`, `b`, `c` with pairs around each and dotted continuations, with the labels `i`, `j` of the second argument; the image under "Fig. 2. An impossible part of a friendship network" (`p47-fig2-reseau-amitie-impossible.png`) shows `a` with four couples, labelled `b, c` and `d, e`. The text needs them the other way round: "Let us, for instance, give *a* four pairs of friends, as shown in figure 1". Whether the 1974 print already had the plates under the wrong captions, or the files were misnamed when cut from the scan, could not be settled: Persée refused the request for the scan (HTTP 403). This belongs to [translation-notes](translation-notes.md), which this session does not hold; it is recorded here and in the journal for whoever takes that line.
+
+#### 2. The theorem "of collective indecision"
+
+**The article's text is Kreweras's, compressed.** Note 3 cites [Kreweras](../sources/kreweras-decisions-collectives.md) before Arrow, and page 48 follows Kreweras's section III, "Le théorème d'Arrow (forme simplifiée)", almost phrase for phrase. Kreweras's axioms (p. 29):
+
+> "I. – Souveraineté de la collectivité : la règle ne doit exclure a priori aucun ordre de préférence collectif; en d'autres termes l'application cherchée doit être surjective."
+>
+> "II. – Loyauté vis-à-vis des individus : si le jeu de la règle à partir d'un certain état de l'opinion conduit à ce que la collectivité préfère x à y, et si dans un nouvel état tous ceux qui individuellement préféraient x à y continuent à faire de même, alors le jeu de la règle à partir de ce nouvel état doit encore conduire la collectivité à préférer x à y."
+
+The article's "état de l'opinion", "groupement décisif pour la préférence", "noyau dictatorial" are his terms (p. 30), and its steps a, b, c are his (A), (B) and (C)–(D), the last two merged. So the lead that asked where the article's two axioms came from has a plain answer: from a teaching article of 1963 in *Mathématiques et sciences humaines*, written to bring Arrow to French readers in the human sciences.
+
+**What the article left out of Kreweras.** Five things, each of which matters to the statement:
+
+1. *At least three proposals.* Kreweras: "nous supposerons (hypothèse essentielle) que ω ≥ 3, et aussi que v ≥ 2 (sans quoi il n'y aurait pas de problème)" (p. 29). The article says "a finite number of proposals, say A, B, C, ..." and never states the bound. With two proposals the theorem is false (below).
+2. *Strict rankings.* Kreweras restricts himself to strict orders, individual and collective ("il ne sera pratiquement plus question que des ordres stricts", p. 27). The article's "ranking" leaves ties unmentioned.
+3. *What sovereignty means.* Kreweras makes it exact: the rule, as a map from states of opinion to rankings, is onto. The article keeps only "the rule excludes no collective choice *a priori*".
+4. *The count.* Kreweras: the rules satisfying both axioms are those "(il y en a exactement v)" that follow one individual (p. 29). The article's conclusion says the same in words ("one of its members, chosen once and for all").
+5. *Kreweras's own caveat.* "Le théorème démontré par Arrow porte en réalité non sur les ordres stricts mais sur les préordres complets, ses hypothèses et ses conclusions sont un peu plus complexes que celles indiquées ci-dessus" (p. 31). The article presents the simplified form as Arrow's theorem without this sentence.
+
+**Against Arrow's own five conditions.** [Arrow's book](../sources/arrow-social-choice.md) (second edition, 1963, chapter III) has five, and they map onto the article as follows.
+
+| Arrow (page) | in the article |
+|---|---|
+| Condition 1 (p. 24): the rule is defined for every logically possible set of individual orderings of some three alternatives | "a rule established *once and for all*" from "the state of opinion", and, in section 2, "the uniqueness of the rule for every state of opinion" (p48) |
+| Condition 2 (p. 26), positive association: if x rises or stays in every individual ordering and nothing else changes, x does not fall socially | inside axiom II |
+| Condition 3 (p. 27), independence of irrelevant alternatives | inside axiom II |
+| Condition 4 (p. 29): "The social welfare function is not to be imposed", where imposed means that for some pair x, y society ranks x at least as high as y whatever anyone thinks (Definition 5, p. 28) | axiom I |
+| Condition 5 (p. 30): "The social welfare function is not to be dictatorial" | not an axiom: it is the conclusion, negated |
+| the social result is an ordering: connected and transitive (Axioms I and II, p. 13) | the single word "ranking" («&nbsp;ordonner&nbsp;») |
+
+So the lead that asked "where have transitivity and independence gone?" is answered: transitivity is carried by the verb "to rank", and independence is folded into the axiom of fairness. Axiom II says that whether A is collectively preferred to B depends only on *who* prefers A to B, and is not lost when that group grows. The first half is Arrow's Condition 3 for pairs; the second is his Condition 2. (Our argument, for strict rankings: given independence, a state in which a larger group prefers A to B can be replaced by one obtained from the old state by raising A in the rankings of the newcomers, which is the change Condition 2 speaks of. So II is equivalent to Conditions 2 and 3 together.) The names are Arrow's too, rearranged: he writes that "Conditions 2 and 4 together correspond to the usual concept of consumer's sovereignty … we might refer to them as expressing the idea of citizens' sovereignty" (p. 30). Kreweras kept "sovereignty" for Condition 4 alone and gave 2 and 3 a new name, «&nbsp;loyauté&nbsp;».
+
+Kreweras's axiom I is stronger than Arrow's Condition 4: every *ranking* must be attainable, not merely every preference between two proposals. The article's wording fits either. The enumeration below shows that, with three proposals and up to four voters, the difference changes nothing.
+
+**Where each hypothesis is used in the proof** (Kreweras, pp. 30–31; the labels are his):
+
+- (A) *Unanimity decides.* If everyone prefers a to b and the rule still puts b first, then by II it puts b before a in every state, "incompatible avec l'axiome I". Uses I and II, nothing else.
+- (B) *A group decisive for one pair is decisive for all.* A state is built in which the group D ranks a, b, x, and the rest b, x, a; D carries a over b, unanimity carries b over x, "Donc aRx, puisque R est une relation d'ordre". Uses a third proposal and transitivity.
+- (C) *Of two groups that divide the collectivity, one is a dictatorial core.* The collective ranking puts either a before b or b before a. Uses strictness.
+- (D) *Of two groups that divide a dictatorial core, one is a dictatorial core.* "puisque R est un ordre et que aRb, on doit nécessairement avoir aRc ou cRb". Uses a third proposal and the fact that the result is a ranking.
+- *The descent.* A core "peut être amenuisé progressivement jusqu'à ne plus pouvoir être partitionné en deux". Uses finiteness of the society.
+
+[Monjardet's proof of 1978](../sources/monjardet-1978.md) states the structure behind this: the proofs of the theorem "reposent sur deux faits fondamentaux : 1° « neutralité » de la fonction d'agrégation et donc unicité de la famille […] des « ensembles décisifs » […]; 2° la famille […] des ensembles décisifs est un ultrafiltre" (p. 291; the omissions are a symbol and reference numbers), and "pour V ensemble fini, un ultrafiltre est la famille des parties de V contenant un élément i particulier de V" (p. 293). Steps (A) and (B) are the first fact; (C) and (D) are the second; the descent is the remark about finite sets. For both facts Monjardet cites, among others, Guilbaud's article of 1952, which is also in Kreweras's bibliography; it was not read here.
+
+**Computed.** By axiom II a rule is fixed by saying, for each ordered pair of proposals, which groups carry it; `python3 lines/two-theorems-of-dictatorship/arrow.py 4` enumerates every such rule on three proposals for one to four voters and keeps those whose result is a ranking in every state of opinion. (The script's docstring gives the reduction.)
+
+| voters | rules obeying II that always give a ranking | never give more than one ranking | give exactly two | give all six | of those, dictatorships |
+|---|---|---|---|---|---|
+| 1 | 13 | 6 | 6 | 1 | 1 |
+| 2 | 32 | 6 | 24 | 2 | 2 |
+| 3 | 117 | 6 | 108 | 3 | 3 |
+| 4 | 1006 | 6 | 996 | 4 | 4 |
+
+Four things follow, for these sizes.
+
+1. Kreweras's count is right: the rules obeying I and II number exactly v, and each is a dictatorship.
+2. The two readings of axiom I (every ranking attainable; no pair settled in advance) select the same rules.
+3. *What fairness alone allows.* Without axiom I there are many more rules, and they are of two kinds only. Six ignore everyone and return a fixed ranking. The rest (996 with four voters) return exactly two rankings (checked rule by rule): the place of one proposal is fixed in advance, at the top or the bottom, and the order of the other two is settled by any vote that respects axiom II, simple majority included. 996 is 6 × 166: six ways of fixing one proposal's place, times the 166 fair and sovereign ways for four voters to decide between two proposals (next point). No rule returns three, four or five rankings. So axiom I is not a formality. Its work is to forbid the arrangement in which a collectivity votes freely on one question because the others are closed to it. Arrow says of his own Definition 5 that "it is at least a model of external control, such as obtains in a colony or an occupied country" (p. 29).
+4. *Two proposals.* With only A and B, axioms I and II are satisfied by 4 rules for two voters, 18 for three and 166 for four, of which only v are dictatorships; simple majority among three is one of them. The "essential hypothesis" the article omits is the one without which there is no theorem.
+
+**Which hypothesis, relaxed, lets the dictator disappear.**
+
+| hypothesis relaxed | what then exists | status |
+|---|---|---|
+| three proposals become two | majority rule, and 165 others for four voters | computed |
+| the rule must answer "every state of opinion" becomes: only states of an admissible kind | under Black's condition, majority rule among an odd number gives a ranking, and an admissible one, in every state | computed for 3, 4, 5 proposals with 3 voters and 3, 4 with 5 voters; stated by Kreweras, p. 33 |
+| axiom I dropped | a free vote on one question, the rest imposed | computed |
+| the society may be infinite | the family of decisive groups is still an ultrafilter, but "un tel ultrafiltre n'est plus nécessairement de la forme" of the groups containing one individual; Monjardet refers to Kirman and Sondermann, "Arrow's Theorem, Many Agents, and Invisible Dictators" (1972) | Monjardet 1978, p. 295; the 1972 paper not read |
+| the collective result need not be a ranking | majority rule (odd numbers) with its cycles: "Plus rien n'interdit alors la démocratie majoritaire … mais pour obtenir que le verbe « choisir » garde le même sens pour les individus et pour la collectivité, on l'a pour ainsi dire vidé de toute espèce de sens" | Kreweras, p. 32 |
+
+The second row is the one the article itself points to. Its phrase for the rigid axiom, "the uniqueness of the rule for every state of opinion" (p48), is Arrow's Condition 1, and Arrow introduces that condition as the one he expects to see weakened: "we may feel on some sort of a priori grounds that certain types of individual orderings need not be admissible" (p. 24). Kreweras's section IV does it. Suppose the proposals lie along an order everyone recognises (a budget, a rate, left to right) and each individual's ranking falls away on both sides of a favourite; then "par composition majoritaire de v ordres blackiens (v étant impair), on trouve bien un ordre, et cet ordre est également blackien" (p. 33). The price is stated on the same page: of the ω! rankings only 2^(ω−1) are admissible, and "La restriction devient rapidement sévère quand [ω] augmente" (the symbol is lost in the text layer of the scan). Majority there is fair, sovereign over the admissible rankings (computed: all are returned) and treats voters alike.
+
+Note 5 attaches the phrase to [Monjardet's note of 1971](../sources/monjardet-1971.md). That note was not reached: a search found only a citation of it (*C. R. Acad. Sci. Paris*, série A, 272, pp. 1522–1525, with "procédure de vote" in the singular), which has not been verified against the volume. What the note says about the uniqueness of the rule remains unknown here.
+
+**The article's words.**
+
+- *"Theorem of collective indecision"* (the heading) is not Kreweras's name, whose heading is "Le théorème d'Arrow (forme simplifiée)", nor Arrow's. *Our reading:* indecision describes Condorcet's effect (note 4: majority "leads to circular preferences") better than Arrow's result, in which the collectivity decides every time, as one of its members would. The body of the article calls the same result "the *dictatorship theorem*". The heading names the disease and the body the cure. Where the heading's phrase comes from was not found.
+- *Note 4* is Kreweras's section II. He adds a measure the article omits: with three proposals the proportion of states of opinion in which majority gives a cycle "ne dépasse jamais 8,8 %" as the number of voters grows, but tends to 100 % as the number of proposals grows (p. 28). Computed here: 12 of 216 states for three voters (5.56 %), 540 of 7,776 for five (6.94 %).
+- *"Fairness towards individuals"* translates «&nbsp;loyauté vis à vis des individus&nbsp;». Barbut's preface to Kreweras glosses the word: "une certaine forme de cohérence, ou de loyauté, vis à vis des opinions émises" (p. 25). The sense is keeping faith with what people have said, a consistency of the rule over time and across states, more than equity between persons; "fairness" suggests the second. A note for [translation-notes](translation-notes.md).
+- *"A society under a dictatorial regime"* (p48). The theorem says that the collective ranking always coincides with one member's. Kreweras says such rules consist in "privilégier un individu particulier … sans tenir aucun compte des autres" (p. 29). Arrow is more careful: "it cannot be claimed that Definition 6 is a true model of actual dictatorship. There is normally an element of consent" (p. 30). "Regime" is the article's word and goes further than either source.
+
+#### 3. Why begin with the antithesis
+
+*What the article says.* The two results show "that certain problems of organisation, whose formulation is entirely non-hierarchical, admit as their sole solution an entirely hierarchical one"; they must not be used "to vindicate a natural centralisation", because "they proceed from rather rigid axioms (the uniqueness of the common friend and the uniqueness of the rule for every state of opinion), which poorly reflect real situations", and because "it is easy to exhibit theorems of 'perfect democracy' as well" (p48).
+
+*Our reading, on the evidence above.* The section does one piece of work for the rest of the article: it fixes the form of argument. Local, symmetric requirements are laid down; a global form follows by proof; nobody chose it. Section 3 uses the same form with the opposite outcome. Beginning with the antithesis shows that the form is neutral: mathematics can force a centre as readily as it can dispense with one, so the acentric results that follow cannot be credited to the method.
+
+The authors' diagnosis, that both centres come from an axiom of uniqueness, survives the checks: relax "exactly one" to "exactly two" and a uniform society exists; restrict the states of opinion and majority rule works. But in each theorem other hypotheses turn out to be just as load-bearing, and the article does not name them: for friendship, reciprocity and finiteness; for collective choice, the third proposal, sovereignty and finiteness. Two of these are the most innocent-looking sentences on their pages ("a and b are thus either friends of one another or not friends"; "A, B, C, ..."). That is a sharper form of the section's own warning: the hypothesis that forces a centre need not be the one that looks like a demand.
+
+The two centres are also different in kind, and "two theorems of dictatorship" joins them by **analogy** only. The universal friend is a position in a network: a vertex adjacent to all others. Arrow's dictator is a property of a function: the output always equals one argument. Nothing in the second theorem is a network, and nothing in the first is a decision. What they share is the logical shape (symmetric premises, a singled-out individual in the conclusion) and one behaviour: each holds for finite societies and fails for infinite ones (sections 1 and 2). Whether that second likeness has a common cause is not established here.
+
+#### 4. The reading for design
+
+A requirement of uniqueness that would force a hub, with its register:
+
+- **Identity.** If the things in a shared workspace are joined by a symmetric relation ("cites", "links to", "shares a member with") and a rule requires that any two of them be joined through *exactly one* third, then, the workspace being finite, the friendship theorem applies as it stands: one of them is joined to all the others, and the rest fall into pairs. This is a statement about a graph and nothing is being modelled. A rule such as "every two documents have exactly one common index entry, and entries are documents" is of this kind. The README's row "Nothing requires that any two things share exactly one common reference" is a correct use of the theorem; it could add that "at most one" and "at least one" are both safe (table in section 1), so the hazard is specifically the conjunction.
+- **Model.** A swarm that must turn its participants' rankings of the open work into one collective ranking, by a rule fixed in advance, for any rankings whatever, with at least three items, is under Arrow's theorem if the rule is to be fair and sovereign in the article's senses. The assumptions of the model: participants have complete strict rankings; the rule sees only those; the output must be a full ranking. This repository does not meet the hypotheses, because it never forms a collective ranking: each participant takes one line, and `brief` draws at random among eligible items. That is the fifth escape in the table of section 2 (the collective result is not a ranking), and Kreweras's remark about it applies: nothing here "chooses" in the sense in which an individual does. Whether a `priority` field set by whoever edits a line is a collective ranking in disguise is a question for [medium-and-authority](medium-and-authority.md).
+- **Analogy**, and where it breaks. "The shared branch is the universal friend of the swarm": every participant reads and writes it, and any two participants are related only through it. The analogy breaks at once: the branch is not an individual of the society (the theorem's centre is one of the friends), the relation is not friendship between peers, and the uniqueness is of the medium, not of a common neighbour for each pair. What the observation does establish is smaller and still worth saying: this swarm has no central *participant*, but it has a central *place*, and the friendship theorem is silent about places. The line that owns this is [contention-and-the-shared-file](contention-and-the-shared-file.md).
+
+#### What could not be done
+
+- Wilf's paper (note 1) was not found online: *not reached*. Whether its proof is the spectral one is unverified.
+- Monjardet's note of 1971 (note 5): *not reached*; a citation with pages was found by search and is unverified.
+- The Persée scan of page 47: *refused* (HTTP 403), so the order of the plates in print is unknown.
+- Baer (1946), Guilbaud (1952), Kirman and Sondermann (1972): cited by the works read, not read themselves.
+- Arrow's chapter VIII (added in 1963), where the conditions are restated, was not read; only pp. 11–15 and 24–30.
+- The enumeration covers three proposals and at most four voters, with strict rankings. Rules whose collective result may contain ties were not enumerated.
+- A run of `friendship.py 9` (the size of the article's figure 1) was started and had not finished when this was written; the table stops at 8.
