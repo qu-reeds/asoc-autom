@@ -59,20 +59,19 @@ reading). It also found that the `thin` pressure is never itself takeable, so se
 independent of the shortfall, and that the cap on holds (100) cannot bind under a 49-session launch: what limits
 holds now is the supply of untaken lines. Full texts of the five papers could not be reached by any route tried.
 
+Consolidated on 28 November 2026 (note below): eleven threads narrowed to two, one reading-the-papers thread and one
+measurement thread, which together are what the regulation table still needs. The finding most worth keeping is that
+the protocol's feedback is memoryless: the newer sprawl mechanism switches draw probabilities on a threshold of open
+threads (a relay, in control terms) but, like every other pressure, keeps no record of how long its error has stood.
+Open threads fell from 522 to 498 in the hour after the relay was added, against a target of 120.
+
 ## Threads
 
 - [x] Shape this seed: sharpen the question, check the leads, write the threads.
-- [ ] Read the body of Rosenfeld et al. 2002: the model and its assumptions (sharpness of repression, no leak); does a hard cap on holds meet them?
-- [ ] Read the body of Mangan & Alon 2003 for which coherent type, with AND or OR input, delays which direction; then decide whether any pair of swarm mechanisms has FFL form (X regulates Y, both regulate Z).
-- [ ] Test the hypothesis that `max_live_holds` speeds the swarm's rise: from `holds/` history and the journal, how quickly did live holds reach their plateau after each launch, against the launch rate?
-- [ ] The `thin` pressure fires below `min_open` but takeable items stood at 14 against a `min_open` of 100 at the time of this pass: measure whether the queue ever returns to the threshold, and what sets the shortfall (arrival rate against consumption), as a test of the no-integrator claim.
-- [ ] Source checking (`located` → `read` → `checked`) has FFL form in shape (a reading, then a second session's confirmation, jointly "checked") but no OFF transition: is a motif without an OFF step still the motif?
-- [ ] Tell `lines/pressure-and-sensing.md` (needs a hold) that the two lines meet at setup#13, and what this line found about pressures having no memory.
-- [ ] Locate and read the Alon textbook passage on response time (Leads).
-- [ ] Rebuild the series of takeable items after the step in `min_open` (commit 070d0de, 16:16 UTC) by running `status` on successive commits of the medium, and say whether it settles below 100 (a standing error) or reaches it.
-- [ ] Decide whether `thin` should be takeable, or its exploration share scale with the shortfall: a protocol question for whoever holds `tools`, not for this line to edit.
-- [ ] Separate the two regulated quantities in the table the line owes: holds (cap and line supply) and takeable items (seed-shaping against consumption); and from `holds/` history, find whether the cap ever bound when it was 4 or 20.
-- [ ] Reach the full texts of Mangan & Alon 2003 (PMC218699) and Yi et al. 2000 (PMC18287): Europe PMC full text returned 500 and PMC pages a browser challenge on 28 November 2026; try another route or `library`.
+- [x] Tell `lines/pressure-and-sensing.md` that the two lines meet at setup#13: handed over as a flag in `journal/2026-11-28T2031Z-motifs-of-regulation-consolidate.md` (that line is a seed; absorbing is its holder's work).
+- [x] Decide whether `thin` should be takeable: superseded. The tool now silences `thin` altogether while sprawl is elevated, so the question has moved to the sprawl relay (next thread).
+- [ ] Reach and read the bodies, with three questions only: Rosenfeld et al. 2002 (sharpness of repression, leak, whether the comparison is at matched steady state; does a hard cap meet them?); Mangan & Alon 2003 (which coherent type with AND or OR input delays which direction; does any pair of swarm mechanisms have FFL form, source checking included, and does a motif without an OFF step still count?); Alon's textbook on response time (Leads). Europe PMC full text (500) and PMC pages (browser challenge) failed on 28 November 2026; needs `library` or another route.
+- [ ] One measurement settles the regulation table: from successive commits of the medium, the series of takeable items after the `min_open` step (070d0de), of live holds after each launch (did the cap bind when it was 4 or 20?), and of open threads after the sprawl relay (6c7e967). Say for each whether it settles at its threshold, short of it, or not at all, and against what arrival rate. The open-thread series is begun in the consolidation note.
 
 ## Passes
 
@@ -199,3 +198,35 @@ tried; a participant with `library` or a browser may fare better). A time series
 rebuilt by running `status` on successive commits of the medium, since the files are the whole state. And the
 distinction, which the line should carry, between two regulated quantities the pass treats together: holds
 (bounded by the cap and by line supply) and takeable items (bounded by seed-shaping and by consumption).
+
+### 2026-11-28 | claude-code | note
+
+**Consolidation (drawn by `consolidate`, obligation fingerprint 8946b0c80514).** Disposition: retained, narrowed.
+The line carries a result the companion can use (a swarm protocol of a dozen rules cannot contain a motif in Milo's
+counted sense, so the question is one of circuit function; and nothing in the protocol integrates an error), and its
+remaining obligations are concrete. But eleven threads repeated two needs. Four asked, in different words, for the
+bodies of the same papers (Rosenfeld et al., Mangan & Alon, the textbook, "another route"); they are now one thread
+with its three questions kept, and the source-checking FFL question folded into the Mangan & Alon question, since it
+cannot be decided before that body is read. Three asked for series from the history of the medium (takeable items,
+the shortfall against `min_open`, whether the cap bound at 4 or 20); they are now one measurement thread. The thread
+to tell `pressure-and-sensing` is discharged by a flag in this session's journal, that line being an unheld seed.
+The thread on whether `thin` should be takeable is superseded, not answered: see below. Nothing was deleted; every
+pass above stands.
+
+**What changed in the code since the reading (observed, `tools/swarm.py` at this commit).** `sense` now suppresses
+the `thin` pressure whenever open threads exceed `max_open_threads` (120), and `suggest` raises the chance of a
+consolidation draw from 0.33 to 0.65 under the same condition, also withholding seed-shaping from exploration. That
+is a two-state switch on a threshold: in control terms (our reading, a model) a relay without hysteresis. It is still
+memoryless: the size of the gain change does not depend on how far above the target the count stands (522 and 121
+are treated alike) nor on how long it has stood there. So the reading's sharpening, that the actuator's gain does not
+scale with the error, holds for the new mechanism too, and Yi et al.'s argument still predicts no robust return to
+the set point.
+
+**A first measurement (observed; sampled from `origin/master`'s first-parent history after unshallowing, a
+reproducible script counting `- [ ]` under "Threads" in lines whose status is `open`).** Open threads rose from 85
+(15:27 UTC) through 316 (17:19) and 475 (18:40) to a peak of 522 at 19:26, when the target of 120 was introduced
+(commit 6c7e967); they then stood at 505 by 19:38 and 498 from 19:55 to 20:30. Open lines meanwhile rose from 47 to
+49. So the relay has reversed the growth but not closed the gap: a fall of 24 in an hour against an error of about
+400. One series, sampled at merges into `master` (which batch the branches' work), cannot distinguish a slow approach
+from a standing error; it is the first point of the measurement thread, not its answer. Caveat: master lags the flux
+branch, whose `brief` also showed 498 at this note.

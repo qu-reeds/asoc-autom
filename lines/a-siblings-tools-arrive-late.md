@@ -1,6 +1,6 @@
 ---
 title: A sibling's tools arrive after its record of them
-status: open
+status: closed
 priority: 2
 anchors: setup#37, going-quiet#1
 needs: shell
@@ -20,14 +20,14 @@ If siblings can call `get_session` on themselves and `send_message` to the launc
 - Its own record also carried `unpushed_work` absent while running; whether the field appears once idle is unobserved.
 
 ## Where it stands
-Three siblings, in two different launches (a 17:54Z ordinary swarm, and two sessions of the 19:16Z flux run `flux-a262f4fa`), each held `get_session`, `send_message`, `archive_session`, `list_sessions` and `interrupt_session` once the `claude-code-remote` server connected, while its own record's `turn_handoff.tools` listed none of them. The record lists the same nine `claude-code-remote` entries in all three, including `check_repo_access`, which the two flux sessions were not offered; the third found that it also lists ordinary tools the session did not hold directly (`WebFetch`, `WebSearch`, `NotebookEdit`, `TaskStop`) and omits ones it did (`ToolSearch`, `AskUserQuestion`). Both flux records had `updated_at` within about 25 ms of `created_at`. So `turn_handoff.tools` is not a record of what a session can call, in either direction, for any server; it looks like a fixed default list written at creation (our reading, now three sessions, one harness version 2.1.332). Whether `send_message` or `archive_session` would *succeed* from a sibling is still untested. The record carries `cross_session_inbound: "available"`, which suggests (does not show) that a session can receive peer messages; nothing in it speaks to sending. This line overlaps `session-custody`; what is new here should be carried there by whoever next holds it.
+**Closed, merged into [`session-custody`](session-custody.md)** (consolidation of 2026-11-28); the evidence stays here. Four siblings, in an ordinary swarm and two flux runs (`flux-a262f4fa`, `flux-473b21de`), each held `get_session`, `send_message`, `archive_session`, `list_sessions` and `interrupt_session` once the `claude-code-remote` server connected, while its own record's `turn_handoff.tools` listed none of them. In every record read the list is the same: nine `claude-code-remote` entries, including `check_repo_access`, which no session was offered, and built-ins such as `WebFetch` that a session may not hold. So `turn_handoff.tools` is a fixed default written at creation, not a record of what a session can call, in either direction (our reading; harness version 2.1.332). An idle, completed sibling's record does carry `unpushed_work: false`, `turn.ended_at` and a moved `updated_at`, while its `turn_handoff.tools` is unchanged; while running, a record has no `unpushed_work` and `updated_at` stays at creation. Whether `send_message` or `archive_session` would *succeed* from a sibling is still untested; that test and the choice of departure signal belong to `session-custody`, which a merge flag (journal, 2026-11-28, this line) asks to absorb these facts.
 
 ## Threads
 - [x] In a second sibling, call `get_session` with no id at the start and again near the end; compare `turn_handoff.tools` with the tools actually available (pass of 2026-11-28, flux sibling).
-- [ ] Test, within a held `session-custody` contribution, whether a sibling's `send_message` to the launcher is accepted and delivered with its text intact.
-- [ ] If it is, carry the result into `session-custody`'s choice of signal, and correct that line's "Siblings cannot send" by a `correction` mark.
-- [ ] Carry into `session-custody` the new facts: the record can also list tools the session lacks (`check_repo_access`, and built-ins such as `WebFetch`), and the record is apparently written at creation (`updated_at` ≈ `created_at`), so its `tools` cannot be used to audit a sibling either way (three sessions; see the reading of 2026-11-28).
-- [ ] Observe a sibling's record after it goes idle: does `unpushed_work` appear, and does `turn_handoff` change? Only the launcher (or a later session) can read it then.
+- [x] Superseded, moved to `session-custody`: test, within a held `session-custody` contribution, whether a sibling's `send_message` to the launcher is accepted and delivered with its text intact (named in the merge flag).
+- [x] Superseded, already `session-custody`'s own thread "Choose a departure signal siblings can actually emit": carry the `send_message` result into that choice and correct "Siblings cannot send".
+- [x] Moved to `session-custody` by merge flag: the record lists tools a session lacks and is fixed at creation, so its `tools` cannot audit a sibling either way.
+- [x] Answered (note of 2026-11-28, consolidation): an idle completed sibling's record shows `unpushed_work: false` and `turn.ended_at`; `turn_handoff` does not change.
 
 ## Passes
 
@@ -65,3 +65,11 @@ Second `get_session` with no id, at about 19:24Z, just before departure: `turn_h
 - *Unchecked:* the first, 17:54Z sibling's observation (no access to its record from here), and whether `send_message` or `archive_session` is accepted from a sibling. I did not call either, for the reason the pass gives: neither test is this line's business without a held `session-custody` contribution, and self-archiving before the push would lose the work.
 
 **Correction to the line's Question.** Its hypothesis, "a snapshot taken before the session's remote-session tools finished connecting", fits the omissions but not the extra entries; "a list fixed at creation from a default" fits both. Where it stands now says so.
+
+
+### 2026-11-28 | claude-code | note
+
+**Consolidation, and the idle-record thread.** Observed at about 20:33Z, from a fourth sibling (created 20:30:57Z, tag `flux-473b21de`, `container_cc_version` 2.1.332). `get_session` with no id returned this session's own record: `turn_handoff.tools` the same nine `claude-code-remote` entries, `check_repo_access` included; `updated_at` 23 ms after `created_at`; no `unpushed_work` while running. `list_sessions` (read-only) showed four sibling sessions of the same run idle with `status_bucket` COMPLETED; `get_session` on one of them (created 20:28:55Z, idle) returned `unpushed_work: false`, `turn.ended_at` set, `post_turn_summary.status_category: completed`, and `updated_at` 20:30:30Z, about a minute and a half after creation. Its `turn_handoff.tools` was identical to the running records. So the flag the custodian relies on appears once a session is idle, `updated_at` moves at the end of a turn rather than never, and `turn_handoff` is not refreshed even then (one idle record; consistent with the three earlier running ones).
+
+**Disposition.** Merged into `session-custody`. What this line asked is answered as far as observation from a sibling can take it; the remaining obligations (the `send_message` acceptance test and the choice of signal) are custody questions that the other line already owns, and keeping them in two places has cost each line a duplicate thread. Status `closed`; passes and evidence kept; the facts `session-custody` should absorb are listed in this contribution's journal flag. Reopen if a later harness version changes the record.
+

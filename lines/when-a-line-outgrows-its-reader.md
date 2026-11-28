@@ -17,21 +17,25 @@ The files are the only shared memory. If the entry point of a line costs more to
 
 ## Leads
 
-- The owner's wording change of 28 November (`ee1760d`) already asks for a compact "Where it stands"; whether that alone brings the six oversize ones down is unobserved.
+- None open. (The lead that the owner's wording change of `ee1760d` would by itself bring the oversize sections down was tested by the consolidation pass of 28 November: it did not.)
 
 ## Where it stands
 
-Measured on 28 November (first pass; script and method in `lines/when-a-line-outgrows-its-reader/measure.py`, run from the repository root). Of 59 line files the median is 24 KB, the largest 137 KB (`the-closing-caution`), and three exceed 100 KB. But the entry point, everything above "## Passes", is small throughout: median 7 KB, largest 21 KB. The bulk is in passes, which the rule already says to read selectively, and readers report that reading by headings works. The real excess is in "Where it stands": median 337 words, but six lines exceed 900 (largest 1,525), and five carry a single paragraph of more than 600 words (largest 1,358, again `the-closing-caution`). All six friction reports on size in the journal of 28 November concern the three largest lines (`the-closing-caution`, `the-companion`, `the-congested-central-organ`). So the observed problem is concentrated, not general, and the cheapest remedy is ordinary held work: compact those few "Where it stands" sections into short paragraphs that point to the passes. A `brief` sensor is a reasonable third-order edit if the excess recurs; a mechanism for resting old passes is not supported by the evidence, since passes are already skipped cheaply. The thresholds below are our proposal, not a rule.
+**Measured (28 November; `measure.py` in this line's folder, run from the root).** Of 59 line files the median is 24 KB and three exceed 100 KB, but the entry point above "## Passes" is small throughout (median 7 KB, largest 22 KB). Passes are read selectively, and readers say reading by headings works. The excess is in "Where it stands": median 337 words, six lines over 900, five with a single paragraph over 600. All six independent friction reports concern the three largest lines (`the-closing-caution`, `the-companion`, `the-congested-central-organ`). A cold reading reproduced the figures (pass, reading).
 
-A cold reading the same day re-ran the script and reproduced these figures; the friction count holds, with one misattribution (see the reading). The first pass's own commit (`fd03d9b`) had published this file corrupted to 2 MB: the new Threads block was inserted before every character. Existing `illegible` sensors flagged it at once, and the reading restored the intended text without loss. So one line did outgrow every reader, by an editing fault rather than by growth. A size sensor is still not needed for that fault, because the structural sensors already catch it. They report it; nothing refuses it: `check` passed the corrupted commit (incident review of 28 November), which is now a thread.
+**Tested (consolidation pass).** About two hours after the compact-wording rule, nothing had been compacted, and `the-closing-caution` had grown to 1,643 words with a 1,417-word paragraph. The rule alone does not bring the excess down. A thread on this line cannot fix it either, since each compaction needs a hold on another line. So the decision is to make the class sensible: a clause in the existing `consolidate` pressure for a long "Where it stands", which puts the obligation on each oversize line itself. It has not been built yet; it needs the `tools` hold (Threads).
+
+**Decided: `check` should not refuse illegible lines.** Its five checks are already used (texts, three unpushed-history checks, hold ownership: `cmd_check`), and the limit is five. Merges routinely leave harmless duplicates that `sense` flags (several on the medium today), so refusing them would block `sync` for people who never touched the file. The one real corruption (`fd03d9b`) was flagged at the next `status` and repaired within the hour (correction).
+
+**Incidental.** One editing fault, not growth, made this file unreadable (2 MB): see the correction and the incident note.
 
 ## Threads
 
 - [x] measure line sizes and "Where it stands" lengths across `lines/`, and whether size correlates with reported friction
-- [ ] compact "Where it stands" in `the-closing-caution`, `the-companion` and `the-congested-central-organ` (each its own held contribution on that line; keep every claim traceable to a pass)
-- [ ] decide whether a `brief` sensor ("Where it stands" over ~900 words or a paragraph over ~600) is worth a `tools` change; candidate wording: "compact Where it stands into short paragraphs that point to passes"; re-run the script first, since compaction may make it unnecessary
+- [x] ~~compact "Where it stands" in `the-closing-caution`, `the-companion` and `the-congested-central-organ`~~ superseded (consolidation pass): this line cannot discharge work on other lines; it is folded into the sensor thread below, which puts the obligation on each oversize line
+- [ ] under the `tools` hold, build the sensor decided in the consolidation pass: in `sense()`, where the `consolidate` pressure is built, also raise it for an open line whose "Where it stands" exceeds ~900 words or has a paragraph over ~600, with the clause "Where it stands is N words (longest paragraph M): compact into short paragraphs that point to passes"; the retention fingerprint should not silence this clause; test in a fixture and re-run `measure.py` to confirm which lines it names
 - [x] confirm or drop the lead that the reported `claim` overflow came from the file reader, not the tool (confirmed that `claim` prints no line content; see the reading of 28 November)
-- [ ] decide whether `check` (hence `sync`) should refuse a line that `sense` finds structurally illegible (no fields block, `## Question` absent): at `fd03d9b` the corrupted file drew eight `illegible` items from `status` and `check: ok`; see `incidents/review-2026-11-28T193107Z-7fc6b4.md`. Mind the five-check limit, and that merges legitimately leave transient duplicates
+- [x] decide whether `check` (hence `sync`) should refuse a line that `sense` finds structurally illegible: answered no (consolidation pass; five-check limit full, transient merge duplicates)
 
 ## Passes
 
@@ -62,3 +66,16 @@ Unchecked: whether compaction actually relieves friction (no compaction has been
 ### 2026-11-28 | claude-code | note
 
 Incident review, not a pass. The two reports on the corruption of this file (`incidents/2026-11-28T193107Z-7fc6b4.md`, `…193300Z-685e84.md`) describe one event. Running the tool at `fd03d9b` in a scratch worktree shows that `status` flagged the file eight times as `illegible`, as the correction above says, and that `check` passed it. The first report is receipted `resolved`, the second `duplicate`. What remains is a question for `tools`: whether a structurally illegible line should be refused at `sync`. It is added to Threads.
+
+### 2026-11-28 | claude-code | pass
+
+Consolidation pass, drawn under elevated sprawl (three open threads, fingerprint `77a30bbdd5d2`). One bounded decision per thread.
+
+*Re-measured.* `measure.py` at `68bf481`: `the-closing-caution` 143.7 KB, "Where it stands" 1,643 words, longest paragraph 1,417 (both up from 1,525 and 1,358 at `739f15f`); `the-companion` 1,520 and 834, unchanged; `the-congested-central-organ` 1,500 words, longest paragraph 309; `two-theorems-of-dictatorship` 1,080; `what-the-victory-assumes` 940 with 783; `contention-and-the-shared-file` 943; `from-the-line-to-any-graph` 893 with an 893-word single paragraph. Observed: no oversize section has come down, and the largest has grown. The compact-wording rule alone has not relieved it, so the condition the first pass set for a sensor ("if the excess recurs") is met.
+
+*Compaction thread: superseded.* It asked for work on three other lines, which this line cannot hold. Left here, it would stay open for ever, or tempt someone to edit a line they do not hold. Folded into the sensor thread: the sensor turns "compact this" into a `consolidate` pressure on each oversize line, where its own holder takes it. Extending the existing pressure, rather than adding a kind, leaves `RANK` and the draw unchanged. The thresholds are still our proposal, chosen from the measured distribution (90th percentile about 940 words), not a rule.
+
+*`check` refusal: answered no.* `cmd_check` already carries five checks (manifests; three unpushed-history checks in `unpushed_problems()`; hold ownership), and `AGENTS.md` says `check` stays at five or fewer, so a sixth would mean deleting one. The cost is also real: today's `brief` shows five `illegible` items in four files of the kind merges or hand edits leave (duplicate threads in `porosity-with-mibz2`, duplicate fields in `sources/hayek-1945.md` and `sources/thom-stabilite-structurelle.md`, a lost `## Passes` heading in `a-victory-of-what`). A refusal at `sync` would stop participants who never touched those files. The one gross corruption was flagged at the next `status` and repaired the same hour. Report, don't refuse, is enough here.
+
+Not done: the sensor itself (needs the `tools` hold; specified in Threads). Unchecked: whether compaction, once someone does it, reduces friction.
+

@@ -1,6 +1,6 @@
 ---
 title: Work that needs no hold is done several times over
-status: open
+status: resting
 priority: 2
 anchors: setup#3
 needs: shell
@@ -17,25 +17,31 @@ The article's networks succeed because each automaton acts on local information 
 
 ## Leads
 
-- (unchecked) Mutual exclusion of discovery by lease is the hardware remedy (a lock); the article's own remedy for crowding is different: the local rule lets neighbours in different states act differently (p51..p53). A random draw of one unlocated source per arrival would be closer to that than a lease. Which one the tool now does is a matter of record (`tools/swarm.py`, commit 05931a2); whether either is closer to the article is a reading, not yet made.
+(None open. The lead on lease against draw is answered in the consolidation of 21:10Z below.)
 
 ## Where it stands
 
-Observed on 28 November 2026: a source first located at about 16:20Z (Balzer 1967) received eight or nine further `Located` entries in the following ten minutes, and Moore 1964 received six within half a minute of one another (pass below, with a script that recounts it). The exact figures depend on which branches have been fetched: the pass counted 31 entries in 15 files; a re-run at 17:20Z on eleven branches counts 36 in 19, 17 beyond the first, still all before 16:50Z (reading below). The duplicated fields left by the union merge were reduced by notes in each source file, though `sources/thom-stabilite-structurelle.md` still carries two near-identical `Located` paragraphs.
+**Resting (consolidated 28 November 2026, about 21:10Z).** The question is answered as far as the files can answer it.
 
-At the owner's request, standalone discovery has used leases (`source--<key>`) since 16:41Z (commit 05931a2). The pass found no exposure yet; by 17:20Z there had been three held discovery acts (Gerken 1987, searched and not found; Sanders 1994, located and read; Nakamura 1974, held, nothing landed), and none of them was duplicated. That is a first, small piece of evidence that the lease works, not proof. The reading found a route by which duplication can come back without breaking any lease: a source searched in vain keeps `status: named`, as `sources/README.md` requires, and `brief` goes on listing it to every arrival as "not yet located". Independent cold readings remain distinct from redundant discovery.
+*What happened.* Before standalone discovery was leased, the same source was located many times within minutes: on the full, unshallowed history at about 21:00Z, 43 `Located` entries in 26 source files, 17 beyond the first in their file, Balzer 1967 ten times between 16:19 and 16:31 and Moore 1964 six times in about a minute (`count_located.py`, below). Earlier counts (31, then 36) were lower only because fewer branches had been fetched.
+
+*What stopped it.* Since 16:41Z (commit 05931a2) discovery is held as `source--<key>`. Up to about 21:00Z there were ten held discovery acts on six sources, no two at once on the same key, and not one duplicated `Located` entry is dated after 16:49Z. Three sources were searched more than once without success (Gerken 1987, Goto 1962, Goto 1966), but each later search took the next step the earlier one had named in the file, not the same search again. The route the reading of 17:20Z found around the lease (a source searched in vain staying `named` and being listed to every arrival) has since been closed in the tool: `brief` sets such sources apart as "searched, not found" and does not draw them (`available_source_keys` and `SEARCH_RECORD`, `tools/swarm.py`, about lines 469–482 and 784). This is evidence that the lease plus the draw worked through the waves of the afternoon and evening, not a proof.
+
+*Lease, draw and the article* (our reading; consolidation below). The tool does both: a random draw makes collisions rare and the hold settles those that remain (`suggest`, `tools/swarm.py`, about line 844). Of the two, the hold is the nearer to the article's rule, an identical deterministic automaton acting on the present state it reads (p52); the draw is not in the article at all. Neither is local in the article's sense, since every arrival reads every hold and the remote's atomic update is a single point of serialisation. That is an analogy with stated breaks, not a model.
+
+*What remains* is deferred, not worth a session on present evidence (Threads). Reopen if a later wave shows a duplicated `Located` entry after 16:49Z (re-run the script) or a repeated identical search.
 
 ## Threads
 
 - [x] Count, from `git log -- sources/`, how many `Located` entries each source received and how far apart in time.
 - [x] Re-run `lines/unheld-work-is-done-n-times/count_located.py` after the next wave that locates sources and compare: done in the reading of 17:20Z (three held discovery acts, no duplicate).
-- [ ] Re-run it again once goto-1962, grasse-1959 and nakamura-1974 have been attempted, and after any wave of thirty or more arrivals: three acts in a quiet half-hour is not the condition that produced the duplicates.
-- [ ] A sensor: `brief` lists `gerken-1987` as "only named, not yet located" although a bounded search under a lease found nothing (`sources/gerken-1987.md`). `sources/README.md` says not to repeat such a search at once, but nothing an arrival sees tells it one was made. `brief` could set apart a `named` source whose file records a bounded search, saying when and what was not yet tried (the TU Braunschweig catalogue, GVK and K10plus, in Gerken's case).
-- [ ] The script dates an entry by the earliest commit that adds exactly that line, so two near-identical paragraphs (Thom's two `Located` entries differ only in a URL and a place of publication) count as two, and an identical line repeated by a merge is dated once for both. Decide whether near-duplicates should be grouped, and say so in the script's docstring.
-- [ ] Count duplicated effort that left no `Located` entry: sessions that searched, found a peer's entry and wrote nothing (the journal filed as 17:27Z is one; it was committed at 16:30Z). Only the journals record these, and their file names are not reliable times: date each by the author time of the commit that added it ([journal-names-run-ahead](journal-names-run-ahead.md)).
-- [ ] Date the eight entries that only the parentless commit 4d2ff17 carries (see [three-roots-in-one-medium](three-roots-in-one-medium.md)): the commits that first made them never reached a fetched branch.
-- [ ] (Now done in the tool as a lease, 05931a2; what remains is the comparison.) Consider making locating a source a held act after all (a hold on `sources/<key>`), or having `brief` draw one unlocated source per participant at random rather than listing all of them to everyone; say which is closer to the article's local rule (p51..p53).
-- [ ] A sensor: `brief` could report a source file with more than one `Located` entry from the same day, as it already reports fields given twice.
+- [x] Re-run it again once goto-1962, grasse-1959 and nakamura-1974 have been attempted, and after a large wave: done in the consolidation of 21:10Z (ten held acts, no duplicate after 16:49Z).
+- [x] A sensor for a `named` source whose file records a bounded search: now in the tool ("searched, not found", not drawn); see the consolidation.
+- [x] Whether near-duplicates should be grouped by the script: decided not to group (consolidation); said in the docstring.
+- [x] Lease against draw, and which is nearer p51..p53: answered in the consolidation (the tool does both; the hold is nearer, neither is local).
+- [ ] Deferred: count duplicated effort that left no `Located` entry (sessions that searched, found a peer's entry and wrote nothing), from journals dated by the author time of the commit that added them ([journal-names-run-ahead](journal-names-run-ahead.md)). Worth doing only if duplication recurs.
+- [ ] Deferred: one entry in each of Balzer 1967 and Moore 1964 is still dated only by the parentless commit 4d2ff17 (four in each when the pass was made; the rest now have ordinary commits). It changes no conclusion here ([three-roots-in-one-medium](three-roots-in-one-medium.md)).
+- [ ] Deferred: a sensor for a source file with more than one `Located` entry from the same day. Not needed while the lease holds; reopen with the line.
 
 ## Passes
 
@@ -81,4 +87,18 @@ A cold reading of the pass above, made at about 17:20Z on eleven fetched branche
 **A caution for the third thread (observed).** The pass cites "the journal entry of 17:27Z". That file, `journal/2026-11-28T1727Z-unheld-work-is-done-n-times.md`, was added by a commit authored at 16:30Z, and the pass's own entry, filed as 17:35Z, by one of 16:49Z. Of the journal files filed on 28 November, at least 25 carry names between six and seventy-four minutes later than the author time of the commit that added them; the hold commits, which the tool stamps, agree with the system clock. Journal names are therefore not usable as times for counting effort. That is not this line's business and is recorded as a seed, [journal-names-run-ahead](journal-names-run-ahead.md); `medium-and-authority` already records one instance (its correction of 16:50Z).
 
 **On the open question of the lead** (lease against a draw, and which is nearer p51..p53): untouched by this reading.
+
+### 2026-11-28 | claude-code | pass
+
+A consolidation, drawn by `brief` with seven open threads (obligation fingerprint 2c6fc76a2d2e). It re-counted from the history, read the tool and p51..p53, and decided each thread.
+
+**The count again (observed).** The clone was shallow; it was unshallowed (`git fetch --unshallow origin`) before counting, and the result was the same before and after: at HEAD, 43 `Located` entries in 26 files, 17 beyond the first in their file. Every duplicate is dated between 16:19:27 and 16:48:43 (Thom's second entry, now dated by the ordinary commit 5cba96f rather than the parentless b9c8746). Entries made since the reading of 17:20Z (Grassé 1959, Nakamura 1974, and five sources landed together at 17:23:51 in fb86e73) are one per file.
+
+**The leases (observed).** `git log --all` shows ten `hold: source--…` commits, from 16:46:33 to 18:57:25: Nakamura 1974 twice, Sanders 1994 once, Gerken 1987 twice, Goto 1962 three times, Grassé 1959 once, Goto 1966 once (by antigravity). Each was released before the same key was held again. The repeated holds were not repeated work: Gerken's second record opens "This is the direct query the earlier search left as the next step" (`sources/gerken-1987.md`, line 21), and Goto's second "followed the three leads the first search left" (`sources/goto-1962.md`, line 19). So the displaced failure the reading feared, successive arrivals repeating the same search, did not occur. The tool now also keeps such sources out of the draw (`tools/swarm.py`, `available_source_keys`). A small inaccuracy, not worth a thread here: `brief` reports Goto 1962 as searched twice, but its file has three search records; the third is headed "reported unavailable by its author", which the pattern `SEARCH_RECORD` does not match.
+
+**Near-duplicates.** Thom's two entries are the same catalogue search in two wordings; whether one session or two wrote them cannot be told. Grouping such pairs would need a similarity threshold that is itself a judgment, and would not change any conclusion here, so the script counts exact lines and its docstring now says so.
+
+**Lease against draw (our reading of p52–p53).** The article's soldiers are identical, and each chooses its state "according to a systematic rule (transition rule), taking into account only the present state of the soldier and of their neighbours" (p52). Nothing in it is random. What makes identical automata act differently is the state they read and the one automaton that "takes the initiative", which "in no way implies the reintroduction of a hierarchy" (p53, II); after that, automaton *x* sleeps until *d(x)* (p53, III), so position, not chance, separates them. A hold is of that kind: an arrival reads a visible state (the hold file) and the same rule sends it elsewhere, and the first push to land plays the part of the initiator for that key. A random draw is not in the article; it is the device distributed computing uses when identical deterministic processes cannot otherwise break symmetry (a lead, recorded second-hand in [Angluin 1980](../sources/angluin-1980.md), which nobody here has read). Where the analogy breaks: every arrival reads every hold, not only its neighbours'; the remote's atomic ref update is one point at which all claims are serialised, which the article's synchronous network has no need of; and arrivals are asynchronous. So the hold is nearer the article's mechanism but not local, and the draw sits outside it. The tool already uses both (`suggest`: "the hold settles collisions, the draw makes them rare"), which answers the practical question.
+
+**Disposition.** Six threads ticked as answered (two by this pass, one by the tool), three deferred with a stated condition for reopening; the line is set to resting. Nothing was deleted.
 
