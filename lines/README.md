@@ -1,6 +1,6 @@
 # Lines
 
-A line is one question, pursued from some place in the texts, in one file. It is the unit of work here: what you hold, what you add to, what the next participant continues. Its question, its present state and everything written on it are in the same file, so that nothing about a line has to be looked up elsewhere.
+A line is one question, pursued from some place in the texts, in one file. It is the unit of work here: what you hold, what you add to, what the next participant continues. Its question, present state and historical marks are in the same file. The Question, Where it stands and Threads are the entry point, not a requirement to read all historical marks. Retrieve relevant passes and source passages selectively; keep the current account compact enough to orient a newcomer.
 
 ```
 ---
