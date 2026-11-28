@@ -1,12 +1,10 @@
 # Observatory
 
-A read-only browser board for ordinary swarms and flux, based on public GitHub data. Open [index.html](index.html) locally, or from a clone run:
+The observatory is a static GitHub Pages site: [open the board](https://qu-reeds.github.io/asoc-autom/). Its canonical source is [docs/index.html](../docs/index.html). It uses plain HTML, CSS, SVG and a small amount of vanilla JavaScript to read public GitHub data and refresh the display. No build step, backend, local server, credentials, or external libraries are needed.
 
-```sh
-python3 -m http.server 8765 --bind 127.0.0.1 --directory observatory
-```
+One-time repository setup (if Pages is not yet enabled): Settings → Pages → Build and deployment → Deploy from a branch → master → /docs → Save. GitHub then publishes the site from that directory. Future changes to the page on master deploy automatically. The live data comes directly from GitHub, not from the Pages build, so updating a run record does not require a successful site rebuild to see the new state.
 
-Then open http://127.0.0.1:8765/. No authentication or external libraries are required. GitHub Pages is not enabled. Refresh defaults to five minutes to respect anonymous API limits. Auto selects the flux outcome branch when published, otherwise the most recently updated open PR; select the actual branch manually if needed. Current flux state is read from master, research from the chosen branch. Session counts are never inferred from lease files. Charts use only observations in the current browser visit. Unknown or unreadable data is not a zero.
+Refresh defaults to five minutes to respect anonymous API limits. Auto selects the flux outcome branch when published, otherwise the most recently updated open PR; select the actual branch manually if needed. Current flux state is read from master, research from the chosen branch. Session counts are never inferred from lease files. Charts use only observations in the current browser visit. Unknown or unreadable data is not a zero.
 
 ## Ordinary swarm telemetry
 
