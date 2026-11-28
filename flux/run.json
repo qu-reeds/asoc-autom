@@ -1,22 +1,22 @@
 {
-  "run": "flux-a262f4fa",
-  "state": "stopped",
-  "started_at": "2026-11-28T19:16:00Z",
-  "deadline": "2026-11-28T19:46:00Z",
-  "custody_deadline": "2026-11-28T21:16:00Z",
+  "run": "flux-473b21de",
+  "state": "active",
+  "started_at": "2026-11-28T20:28:00Z",
+  "deadline": "2026-11-28T20:58:00Z",
+  "custody_deadline": "2026-11-28T22:28:00Z",
   "bounds": {
-    "max_live": 10,
+    "max_live": 20,
     "max_launches": 30,
     "minutes": 30,
     "check_minutes": 5,
     "claude_ceiling": 49
   },
-  "outcome_branch": "claude/flux-a262f4fa",
-  "attempts": 30,
-  "started": 30,
-  "archived": 30,
+  "outcome_branch": "claude/flux-473b21de",
+  "attempts": 0,
+  "started": 0,
+  "archived": 0,
   "unarchived": 0,
   "blocked": 0,
-  "updated_at": "2026-11-28T19:56:00Z",
-  "reason": "stopped: allowance exhausted 19:41Z, all 30 archived 19:55Z, integrated; summary in flux/summary-flux-a262f4fa.md"
+  "updated_at": "2026-11-28T20:28:00Z",
+  "reason": "active: preflight ok at b8c16e0; prior run stopped and integrated; no open PRs or unmerged branches; no new feedback since cursor; ~49 unheld lines"
 }
