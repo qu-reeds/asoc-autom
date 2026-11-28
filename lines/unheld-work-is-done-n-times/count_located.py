@@ -8,7 +8,10 @@ An entry is a line of the file at <rev> that begins with a bold label containing
 Each such line is dated by the earliest *author* date of a non-merge commit, on any fetched
 branch, whose diff adds exactly that line. Author dates are used because a rebase resets the
 committer date. A parentless (root) commit adds every line of every file it contains, so it
-dates a line only when no ordinary commit adds it (this history has three root commits).
+dates a line only when no ordinary commit adds it (this history has several root commits).
+Near-duplicates are not grouped: two paragraphs that differ by a word count as two entries,
+and an identical line re-added by a merge is dated once. Grouping would need a similarity
+threshold that is itself a judgment. Run on an unshallowed clone (git fetch --unshallow).
 """
 import re, subprocess, sys
 from collections import defaultdict
