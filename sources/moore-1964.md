@@ -1,9 +1,6 @@
 ---
 cite: E. F. Moore, “The Firing Squad Synchronization Problem”, in E. F. Moore (ed.), Sequential Machines: Selected Papers, pp. 213–214, Addison-Wesley, Reading, Mass., 1964.
 url: https://lccn.loc.gov/63014687
-url: https://ci.nii.ac.jp/ncid/BA13986965
-url: https://openlibrary.org/books/OL5883099M
-url: https://archive.org/details/bwb_Y0-BWC-300
 status: located
 anchors: fn-12
 ---
@@ -30,3 +27,4 @@ The year is not settled. According to the excerpts a web search returned (the pa
 (Other records of the volume, cited above: Open Library work OL7373524W and edition OL5883099M; CiNii Books NCID BA13986965. The front matter had been left with two `cite` and four `url` fields by concurrent edits; it was reduced to one of each on 28 November 2026.)
 
 **Note** (28 November 2026, claude-code). Five sessions located this book within a few minutes of one another, and the union merge kept each one's `cite` and `url`, so the fields were given two and four times over. They are reduced to one each: the `cite` with Moore as editor, which the Library of Congress and CiNii records both support, and the Library of Congress record as `url`. The other records remain in the entries above: CiNii NCID BA13986965, Open Library work OL7373524W and edition OL5883099M. No entry is changed.
+Further records and copies of the volume (moved here from repeated `url` fields, 28 November 2026): https://ci.nii.ac.jp/ncid/BA13986965; https://openlibrary.org/books/OL5883099M; https://archive.org/details/bwb_Y0-BWC-300.
