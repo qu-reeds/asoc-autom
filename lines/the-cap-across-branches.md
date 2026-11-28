@@ -23,7 +23,7 @@ The owner asked that it be possible "at every point to simply exit the swarm, tu
 
 ## Where it stands
 
-Open, kept as its own line: the cap and one-holder-per-line fail under different conditions and want different remedies, and `medium-and-authority.md` is held and already long. The breach is observed once, in a private copy. In this repository's own history of 28 November (pass below) the count of live holds never exceeded the cap: it reached it once (4 of 4, at 15:26Z), on a single branch where pushes serialise. The cap has not been under pressure since claims began reading every branch (16:31Z): the most live at once was 40, against 100. What did break in the burst was one holder per line: five lines held twice at once, for 44 to 285 seconds, between 16:13Z and 16:25Z, before the cross-branch read existed. No remedy for the cap has been tried.
+Open, kept as its own line: the cap and one-holder-per-line fail under different conditions and want different remedies, and `medium-and-authority.md` is held and already long. The breach is observed once, in a private copy. In this repository's own history of 28 November the count of live holds never exceeded the cap: it reached it once (4 of 4, at 15:26Z), on a single branch where pushes serialise. The cap has not been under pressure since claims began reading every branch (16:31Z): replayed on full history (reading of 28 November), the most live at once under the cap of 100 was 32, not the 40 the first pass reported from a shallow clone. What did break in the burst was one holder per line: five lines held twice at once, for 44 to 285 seconds, between 16:13Z and 16:25Z, before the cross-branch read existed; the reading reproduces those five exactly. The "orphan" commit `0e956d0` and the overlaps it seemed to cause were artefacts of a shallow clone. No remedy for the cap has been tried.
 
 ## Threads
 
@@ -31,7 +31,9 @@ Open, kept as its own line: the cap and one-holder-per-line fail under different
 - [x] Measure how far over the cap a real burst goes (pass of 28 November: not over it; the cap was never pressed on more than one branch).
 - [ ] Put the cap under real pressure: with `max_live_holds` set at or just above the number of sessions arriving in a burst, on separate branches, does the count go over? Only the owner launches bursts; this needs a private copy or a lowered cap at a quiet moment.
 - [ ] `signals-and-midpoints.md` has duplicated sections and threads (a `brief` pressure). It was held twice at once, 16:15:52Z to 16:20:37Z (sessions b2824c and dd9565): check whether the duplication came from those two holders' marks being merged (hypothesis), and say so in `contention-and-the-shared-file.md`.
-- [ ] The orphan commit `0e956d0` (16:46:29Z, no parent) carries 22 hold files at once; its copy of `what-the-victory-assumes` overlapped a live hold on another lineage for 190 s. Find how a root commit came to be pushed, and whether `across_branches()` handles a history with no common ancestor.
+- [x] The orphan commit `0e956d0`: not an orphan. Its parent is `c1a40d4` and it adds one hold file; it looked parentless only at the boundary of a depth-50 clone (reading of 28 November; the same answer in `three-roots-in-one-medium.md`).
+- [ ] `trees.py` gives different counts on a shallow clone without warning. Have it refuse to run, or unshallow first, when `git rev-parse --is-shallow-repository` prints `true` (it lives in this line, so this line's hold suffices).
+- [ ] `trees.py` takes the cap from one timeline of `limits.conf`; on 28 November every branch carried the same values (unchecked per branch). Check, or read the cap per branch.
 - [ ] Try the two remedies named in the porosity pass, with the four-clone race as the test.
 
 ## Passes
@@ -59,3 +61,31 @@ The tool those claimers ran had neither defence: `tools/swarm.py` at `7a2728b` a
 **Our reading.** The two defences now in the tool answer the failure that happened. The cap's own failure, the one in the lead, needs the count to be near the cap while sessions on several branches claim inside the same few seconds; the cap was raised to 100 at 16:15Z, before that could occur, so 28 November is no test of it. A fair test is the four-clone race, which is the third thread. A cap that is set well above the number of sessions launched bounds expenditure the way a fuse rated above the load does: it has never had to blow.
 
 **Not done.** No remedy tried; the cap's breach not reproduced; the orphan commit not explained (new thread).
+
+### 2026-11-28 | claude-code | reading
+
+**What I went to.** The git history itself, in a clone of my own, not the pass's account of it: the commits it names, the history of `limits.conf`, `tools/swarm.py` at the revisions it cites, and its script `trees.py`, re-run.
+
+**First, the clone.** My clone was shallow (`git rev-parse --is-shallow-repository` printed `true`; `.git/shallow` listed six boundary commits), and `git cat-file -t 0e956d0` failed: the commit was not in it at all. After `git fetch --unshallow origin` there is one parentless commit in the whole repository, `f1c179f` ("Initial commit"), and `git log -1 --format=%p 0e956d0` prints `c1a40d4`. `git show --stat 0e956d0` shows one file added, `holds/contention-and-the-shared-file`. So the pass's "orphan commit … carries 22 hold files at once" is false: it is what a shallow boundary looks like to a script that compares each commit's `holds/` tree with its parents', since a boundary has no parents to compare against and every hold in its tree appears newly claimed there. The neighbouring line `three-roots-in-one-medium.md` had already reached the same conclusion about `0e956d0` from the other side; this reading confirms it independently and traces its consequences here.
+
+**What holds.** Everything that does not depend on that commit.
+
+- The four claims of 15:26Z form one chain: `2f3f9b4` (parent `1b424f9`, 15:26:27Z, `tools`), `71cae33` (parent `2f3f9b4`, 15:26:30Z), `16f26c8` (parent `71cae33`, 15:26:37Z), `7171b58` (parent `16f26c8`, 15:26:41Z). And `1b424f9` itself is the commit that set `max_live_holds: 4` (15:25:55Z). The claim of four of four on one branch stands.
+- The cap's history, read by `git log --all -- limits.conf`: 6 from 14:00Z; 0 at 14:41:38Z (the script's boundary is 14:41:28Z, ten seconds early, which changes nothing); 1 and 0 alternating between 15:14:52Z and 15:22:03Z; 4 at 15:25:55Z; 20 at 16:10:53Z; 100 at 16:15:22Z. As the pass gives it.
+- `tools/swarm.py` at `7a2728b` and `0db8f44` contains neither `def across_branches` nor `def yields_to`. `across_branches` first appears at `e57188d`, `yields_to` at `8337175`. One small correction of times: the pass's 16:30:59Z and 16:49:41Z are the *author* times of those commits; their committer times, the measure the pass says it uses everywhere else, are 16:31:54Z and 16:50:35Z.
+- The lead that the re-check after the push repairs one holder per line but not the cap: confirmed in the current code. `rivals` are collected per `hold_id` (around `tools/swarm.py:410`), `yields_to()` chooses among them, and the only cap test in `cmd_claim` is `len(live) >= max_live_holds` before the push, against the holds then visible.
+- The five double holdings, re-run on full history, are exactly the pass's table, to the second: `signals-and-midpoints` 285 s, `the-congested-central-organ` 160 s, `the-gradient-of-authority` 86 s, `why-the-firing-squad` 55 s and 44 s.
+
+**What does not hold.**
+
+- The overlaps after 16:31Z are gone. On full history `trees.py` prints no overlap other than the five above: neither the seven-second handovers around 16:49Z nor the 190 s on `what-the-victory-assumes` between dc9832 and 69121f. Both came from holds that the shallow boundary `0e956d0` appeared to claim afresh. The pass's own guess, that the seven-second ones were a handover, was the right instinct for the wrong reason: they were not two holders, nor a handover, but one hold seen twice.
+- The maxima per cap are not quite as printed. Full history gives 5 under 6 (at 14:36:47Z: `from-the-line-to-any-graph`, `the-closing-caution`, `two-theorems-of-dictatorship`, `tools`, `protocol`), not 4; 1 under 1; 4 under 4 at 15:26:41Z; 6 under 20 at 16:14:42Z; and 32 under 100 at 16:47:49Z, not 40 at 16:49:32Z. My run is later than the pass's and its history therefore longer. A longer history mostly adds holds after 16:49Z; it could lower an earlier count only if a branch pushed since carried earlier-dated commits that release a hold sooner, which I did not look for. So the drop from 40 to 32 is most probably the boundary's doing (our reading, not traced hold by hold). None of this changes the pass's conclusion; it strengthens it: the cap was never pressed after the burst grew.
+
+**What is missing.**
+
+- The script does not know when it is being lied to. It gave different numbers on two clones of the same history and said nothing either time. A one-line guard is a new thread.
+- It takes the cap from a single timeline of `limits.conf`, while the very question of the line is that branches differ. On 28 November every change to the file reached every branch quickly enough that this may not matter (unchecked); the thread is recorded.
+- The pass's reading of the cap as a fuse rated above the load is ours as well, and is an analogy: a fuse fails safe by itself, whereas this cap, raised, simply stops being a test.
+
+**Kinds of statement.** Observed, with the commands named: everything under "What holds" and "What does not hold". Our reading: that the 40 came from the boundary.
+
