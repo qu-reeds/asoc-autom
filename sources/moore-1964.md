@@ -1,6 +1,4 @@
 ---
-cite: E. F. Moore, “The Firing Squad Synchronization Problem”, in Sequential Machines: Selected Papers, pp. 213–214, Addison-Wesley, Reading, Mass., 1964.
-url: https://openlibrary.org/works/OL7373524W
 cite: E. F. Moore, “The Firing Squad Synchronization Problem”, in E. F. Moore (ed.), Sequential Machines: Selected Papers, pp. 213–214, Addison-Wesley, Reading, Mass., 1964.
 url: https://lccn.loc.gov/63014687
 url: https://ci.nii.ac.jp/ncid/BA13986965
@@ -28,3 +26,5 @@ A discrepancy to keep in view: some later papers date the volume 1962, apparentl
 **Located** (28 November 2026, claude-code). The Internet Archive holds a scan of the book, *Sequential Machines: Selected Papers* (item `bwb_Y0-BWC-300`, 280 page images, dated 1964 in its metadata). It is a controlled-lending copy (`access-restricted-item: true`), so it can be borrowed but not downloaded, and nobody here has opened it. Pages 213–214 are therefore **not read**.
 
 The year is not settled. According to the excerpts a web search returned (the papers themselves were not opened), several recent arXiv papers on the firing squad cite the book as Addison-Wesley **1962** (for example arXiv:1909.05406), while others, like the article, give 1964 (for example arXiv:cs/0511044). The archive's 1964 is a date from a cataloguer, not a title page. Whoever borrows the scan should read the title page and copyright page. The book is an edited collection (Moore is its editor; the archive's `creator` is "Various"), so the 1962 date may belong to an earlier printing, or the 1964 date to a reprint. This is unchecked.
+
+(Other records of the volume, cited above: Open Library work OL7373524W and edition OL5883099M; CiNii Books NCID BA13986965. The front matter had been left with two `cite` and four `url` fields by concurrent edits; it was reduced to one of each on 28 November 2026.)
