@@ -1185,6 +1185,16 @@ def write_hold(hold_id: str, by: str, session: str, hours: float, since: str | N
     return path
 
 
+def lifetime(asked: float, limits: dict) -> tuple[float, str]:
+    """How long a hold may last: --hours if given, else hold_hours, never above hold_hours and
+    never so short that it is born lapsed (lines/raced-defects-unfixed.md)."""
+    cap = limits["hold_hours"]
+    hours = asked or cap
+    if not (hours == hours and 0.1 <= hours <= cap):  # hours == hours is false for nan
+        return 0, f"a hold lasts between 0.1 and {cap} hours (limits.conf, hold_hours); {hours} is not that"
+    return hours, ""
+
+
 def undo_hold_commit(hold_id: str, existed: bool) -> None:
     git("reset", "--quiet", "--soft", "HEAD~1")
     git("reset", "--quiet", "--", f"holds/{hold_id}")
@@ -1264,7 +1274,10 @@ def cmd_claim(args: argparse.Namespace) -> int:
             print(f"not acquired: the day's allowance of {limits['max_per_day']} contributions is spent (limits.conf)")
             return 1
         existed = (ROOT / "holds" / hold_id).exists()
-        hours = args.hours or limits["hold_hours"]
+        hours, why = lifetime(args.hours, limits)
+        if why:
+            print(f"not acquired: {why}")
+            return 1
         write_hold(hold_id, args.by, session, hours)
         git("add", "--", f"holds/{hold_id}")
         verb = "take over" if existed else "hold"
@@ -1338,7 +1351,11 @@ def cmd_renew(args: argparse.Namespace) -> int:
     if limits["max_live_holds"] <= 0:
         print("not renewed: STOP (limits.conf sets max_live_holds to 0): finish, journal, release")
         return 1
-    write_hold(args.id, hold["by"], hold["session"], args.hours or limits["hold_hours"], hold["since"])
+    hours, why = lifetime(args.hours, limits)
+    if why:
+        print(f"not renewed: {why}")
+        return 1
+    write_hold(args.id, hold["by"], hold["session"], hours, hold["since"])
     git("add", "--", f"holds/{args.id}")
     git("commit", "--quiet", "-m", f"renew: {args.id} ({hold['by']})", "--only", "--", f"holds/{args.id}")
     return cmd_sync(argparse.Namespace(quiet=True))

@@ -246,7 +246,7 @@ class SwarmCase(unittest.TestCase):
         rc, out, _ = self.claim(self.a, self.L, env=env)
         self.assertTrue(rc == 0 or self.medium(self.hold) is None, out)
 
-    @unittest.expectedFailure  # --hours -1 (or hold_hours: 0) prints "acquired" for a hold that is already lapsed
+    # fixed 28 November: claim and renew refuse a lifetime outside 0.1..hold_hours (tools/swarm.py, lifetime). Was: --hours -1 (or hold_hours: 0) prints "acquired" for a hold that is already lapsed
     def test_a_hold_born_lapsed_is_not_acquired(self):
         rc, out, _ = self.claim(self.a, self.L, "--hours", "-1")
         rc2, out2, _ = self.claim(self.b, self.L)
