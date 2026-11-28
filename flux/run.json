@@ -1,6 +1,6 @@
 {
   "run": "flux-a262f4fa",
-  "state": "active",
+  "state": "draining",
   "started_at": "2026-11-28T19:16:00Z",
   "deadline": "2026-11-28T19:46:00Z",
   "custody_deadline": "2026-11-28T21:16:00Z",
@@ -13,10 +13,10 @@
   },
   "outcome_branch": "claude/flux-a262f4fa",
   "attempts": 30,
-  "started": 29,
+  "started": 30,
   "archived": 20,
-  "unarchived": 9,
+  "unarchived": 10,
   "blocked": 0,
-  "updated_at": "2026-11-28T19:40:56Z",
-  "reason": "admitting 30 (final allowance)"
+  "updated_at": "2026-11-28T19:41:19Z",
+  "reason": "allowance exhausted (30/30) at 19:41Z; recruitment stopped; custody-only until 21:16Z. flux_max_live raised to 20 by owner for the next run"
 }
