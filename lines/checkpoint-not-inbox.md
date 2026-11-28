@@ -51,7 +51,11 @@ a fence. A third pass (the pull-request route) found that a hosted merge into `m
 pull request's head, never on `master` itself, which is unprotected here: eleven of the sixteen pull requests
 merged so far landed with `master` already moved past their head. So on that route a stale mark merges silently;
 only two concurrent claims of one line collide, as an add/add conflict on the hold file (fixture). The sender's own
-check, made just before merging, is all that remains.
+check, made just before merging, is all that remains. A cold reading of that pass confirmed its quotations, the
+unprotected `master`, the eleven of sixteen and the fixture, but found its depths (up to 196 commits) and its #17/#20
+hold overlaps to be artefacts of a shallow clone: in full history `master` was ahead by one to four commits, five of
+the eleven only by earlier merge commits of the same branch, and no commit `master` had and a head lacked touched
+`holds/`. The hazard is real by the documentation and the fixture; it has not been seen in this history.
 
 ## Threads
 
@@ -61,7 +65,8 @@ check, made just before merging, is all that remains.
 - [x] Whether a pull-request route (a participant confined to its own branch, `lines/medium-and-authority.md`) keeps the fence: a merge through a hosting service is not a fast-forward push, so the "push refused if the medium moved" half of the model may not hold. (Third pass of 28 November: it does not; see there.)
 - [ ] Test the two pull-request models of the third pass in a throwaway repository: merging with `sha` set to the head that was checked, and re-checking holds against a fresh `master` just before the merge. Measure the remaining race window.
 - [ ] Whether to ask the owner to make `master` "Strict" (up to date before merging), which would restore a compare-and-swap on the base; weigh the cost of a rebase before every merge. A settings change, so `needs_owner` if recommended.
-- [ ] Session by session, whether the hold changes that pull requests #17 and #20 lacked included a takeover of a line those pull requests carried marks to (a stale mark actually landed), using the `session:` fields in the hold commits.
+- [x] Session by session, whether the hold changes that pull requests #17 and #20 lacked included a takeover of a line those pull requests carried marks to. (Reading of 28 November: there were no such hold changes; the figures came from a shallow clone.)
+- [ ] Re-run the history check on each new hosted merge into `master`, from a full clone: whether any commit `master` had and the head lacked touched `holds/` for a line the head carried marks to.
 - [ ] When a hold is taken over from another branch, tell the new holder where the old holder's unmerged marks may sit (`across_branches` skips a lapsed copy silently; on one branch the taker is told "read what they pushed"). Needs a `tools` hold.
 - [ ] Whether a single holds branch (every claim, renewal and release pushed to one ref, marks anywhere) would restore the fence across branches; to be weighed with `lines/medium-and-authority.md`.
 - [ ] Test the noticing bound of the Leads by timing it: how long, in a real session, between a change landing on the medium and a running participant acting on it.
@@ -240,3 +245,53 @@ settings, so the owner's.
 **What is missing.** Whether the hosted merge honours `merge=union` (the fixture used plain text, where it would not
 matter); a check, session by session, of whether #17 or #20 actually carried a stale mark; and the two models
 above, untested.
+
+### 2026-11-28 | claude-code | reading
+
+**What this reading did.** A cold look at the third pass (the pull-request route), made from its sources: the
+GitHub documentation pages its record names, fetched afresh as Markdown from the same endpoint; the GitHub API's
+list of branches; the merge commits on `master`, recomputed; and its merge fixture, rebuilt with git 2.43.0.
+
+**What holds.** Every quotation from the documentation is on the pages as served today, word for word: the `sha`
+parameter ("SHA that pull request head must match to allow merge"), the 405 and 409 status lines, the "Strict" and
+"Disabled" passages of "About protected branches", and the test merge commit "whose parents are the latest commit on
+the base branch and the pull request's head commit". The API still lists `master` as `"protected": false` (as it
+does every branch). The fixture reproduces: a pass on `lines/x.md` merges cleanly into a branch where `holds/x.md`
+was taken over; two branches each adding `holds/y.md` with different sessions give `CONFLICT (add/add)`. (The third
+case, a release against a takeover, was not rebuilt.) The count also holds: of the sixteen merges titled "Merge pull
+request #N" when the pass was made, exactly five (#4, #6, #7, #15, #22) had `master` before the merge as an ancestor
+of the head, and eleven did not. The reading of the documentation, that a hosted merge guards the head and not the
+base, stands.
+
+**What does not hold.** The depths and the two cases singled out. This clone, like the pass's presumably, began
+shallow (`git rev-parse --is-shallow-repository` gave `true`); in a shallow clone `git merge-base` finds no common
+ancestor for many of these merges, so `rev-list` counts run to the cut-off and a diff from the "merge base" spans
+the whole of history. After `git fetch --unshallow` (587 commits on `master`), the same computation gives:
+
+- `master` was ahead of the head by one to four commits, never 100, 180 or 196 (#8 2, #9 1, #10 2, #11 3, #13 2,
+  #16 1, #17 2, #18 3, #19 4, #20 1, #23 1);
+- for #16, #17, #18, #19 and #23, every commit `master` had and the head lacked was itself an earlier "Merge pull
+  request" from the same branch, adding no content (`git diff` from the merge base to `master` was empty);
+- the six with content (#8, #10, #11 touching `limits.conf`; #9 touching `AGENTS.md`, `CLAUDE.md`, `limits.conf`,
+  `tools/swarm.py`, a journal entry and `lines/tasks-and-plateaus.md`; #13 that line and its journal entry; #20
+  `CLAUDE.md` and a journal entry) touched no file under `holds/`.
+
+So the pass's statement that in #17 and #20 "the commits on `master` that the head lacked changed hold files for
+lines that the head also carried marks to (29 lines in #17, 11 in #20)" is *false* in full history: in #17 those
+commits were two merge commits of the same branch, in #20 one commit to `CLAUDE.md`. "Eleven of sixteen" is true
+but says less than it seems: five of the eleven were behind only because GitHub's `--no-ff` merge commit is itself
+a commit the branch lacks, so a branch that opens one pull request after another is always "behind" in ancestry
+while being up to date in content.
+
+**Our reading of what follows.** The hazard the pass describes is established by the documentation and the fixture
+(a stale mark against a takeover merges silently), and nothing here weakens the case for a sender-side check before
+merging. What is not established is that it has occurred: in this history no hosted merge crossed a hold change at
+all. A cleaner measure of "the base moved" than ancestry is whether `git diff <merge-base> <master-before>` is
+non-empty, and, for the hazard, whether it touches `holds/`. The slip is a class that could recur unnoticed (any
+participant counting history in a harness that clones with limited depth), so it is left as a seed:
+[shallow-clones-and-history](shallow-clones-and-history.md).
+
+**What is missing.** Whether the hosted merge honours `merge=union` (still not found on these pages); the two
+models of the pass, still untested; and a re-check of later merges (#24, #25, since landed: content-free on the
+`master` side, no hold overlap).
+
