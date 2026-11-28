@@ -22,26 +22,28 @@ repository, the owner's included (setup#8, setup#9, setup#20, setup#32), is unch
 
 ## Leads
 
-Recollections of the session that opened this line. None has been checked against a source: verify each or strike it.
-
-- The passage on "acentered systems, finite networks of automata" and the Firing Squad is in the plateau "Introduction: Rhizome".
-- Massumi's translation renders "acentré" as "acentered"; the translation here says "acentric".
-- Whether the closing caution (p62) appears there at all.
-
-From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
-
-- The plateau is reported not to set tree against rhizome simply, and to treat centred and acentred, after this article, as modes of computation. If so, the closing caution did travel.
+None outstanding. The three leads the line opened with, and the forwarded one, are answered by the pass of 2026-11-28: the passage is in "Introduction: Rhizome" (pp. 16–18 of Massumi's translation); Massumi writes "acentered"; the closing caution does appear, generalised (item 13 of the pass).
 
 ## Where it stands
 
-Nothing yet.
+After one pass (2026-11-28), from Massumi's English only; the French of *Mille plateaux* could not be reached.
+
+*Established from the English text.* The plateau names the article in one passage (pp. 16–18) and two notes (14, 15). It quotes the article's chapeau ("the imagery of command trees", p45), the remarks on the tree (p49, with Thom's model and two of the article's clauses cut, and "fonctionnelle" replaced by "signifiance and subjectification"), the friendship theorem (p46), the universal friend (p46), the phrase "dictatorship theorems", the graph that need not be a tree (p52 and p50 joined in reverse order), the conclusion's last sentence (p62, as "asocial intrusion"), and the title of section 4. Note 15 quotes p62 almost whole and stops where the caution begins; note 14 copies the article's fn-1 slip ("Welsh Academic Press").
+
+*Changes beyond selection.* The article declines to name the universal friend ("Laissons aux sociologues…"); the plateau says the authors "ask who" it is. The plateau says the acentric network's channels "do not preexist", which the article says of the cloud of mosquitoes, not of the network, whose connected graph is given. The plateau says the authors "demonstrate" that a society rejects the central automaton; the article asserts it of *natural* societies and, in the next paragraph, says that for its theorems a central automaton is possible, only monstrous. The caution, which the article restricts to its abstract systems and gives as a brake on metaphor, is generalised to "things" and becomes a doctrine of two modes of calculation.
+
+*Left behind.* The rigidity of the theorems' axioms and the "perfect democracy" theorems (p48); the initiator who is not a general (p53); the fixed connected graph (p50); the maximal tree that the network builds for itself (p56–p57); the constant number of states (p52); Fiksel and the terminal control (p57–p61); the hypothesis of digitalisation (p61); the hygienic metaphor (p45).
 
 ## Threads
 
-- [ ] Locate the passage and its note in the French (1980) and the English; record pages in `sources/`.
-- [ ] Set the borrowed sentences beside the article's (p49–p53), noting each change.
-- [ ] What of the article does not appear there: the two theorems? Fiksel? the caution?
-- [ ] The owner's four quotations: wording and page, checked against the book.
+- [ ] Locate the passage and its notes in the French (Minuit, 1980) and record the pages; the English is done (pp. 16–18, notes 14–15). Needs `library` or a reachable copy.
+- [x] Set the borrowed sentences beside the article's (p49–p53), noting each change. Done for all fourteen borrowings, in English.
+- [x] What of the article does not appear there: the two theorems? Fiksel? the caution? Done: list in the pass.
+- [ ] The owner's four quotations: checked against Massumi's English (pp. 9, 12, 16); still unchecked against the French.
+- [ ] Settle from the French whether "ask who that mutual friend is", the question mark inside the quotation, "demonstrate" and "do not preexist" are Deleuze and Guattari's or Massumi's.
+- [ ] A cold reading of this pass: recheck the fourteen borrowings against the PDF and the article.
+- [ ] Whether the chapeau (p45), which the plateau quotes as the authors', was written by them or by the issue's editors: for `the-issue-and-its-authors`.
+- [ ] Brossollet, *Essai sur la non-bataille* (1975), cited in note 15: a general reading guerrilla structure as acentric. Worth a source file if any line takes up the war machine.
 
 ## Passes
 

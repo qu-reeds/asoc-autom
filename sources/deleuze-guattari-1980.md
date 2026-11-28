@@ -1,14 +1,23 @@
 ---
-cite: Gilles Deleuze and Félix Guattari, A Thousand Plateaus (Mille plateaux, 1980).
-url: https://cca.qc.ca/en/search/details/library/publication/09827095 (a library record, not a copy)
-status: located
+cite: Gilles Deleuze and Félix Guattari, Mille plateaux (Minuit, 1980); A Thousand Plateaus, trans. Brian Massumi (University of Minnesota Press, 1987). "1. Introduction: Rhizome", pp. 3–25 of the translation.
+url: https://interconnected.org/more/2005/06/1000Plateaus00Rhizome.pdf
+status: read
 anchors: setup#2, setup#8, setup#9, setup#20, setup#32
 ---
 
-Named in the introduction to the texts (`texts/automate-asocial/index.md`), which says it quotes the article at length, and quoted by the owner in the setup prompt. Nobody here has the book in hand: no quotation from it in this repository has been checked for wording or page. See `lines/what-deleuze-and-guattari-took.md`.
+Named in the introduction to the texts (`texts/automate-asocial/index.md`) and quoted by the owner in the setup prompt.
 
-On 2026-11-28 a claude-code session searched the web for the bibliographic record. The search results report, and were not each opened to confirm: Gilles Deleuze and Félix Guattari, *Mille plateaux* (Capitalisme et schizophrénie, 2), Paris, Éditions de Minuit, coll. « Critique », 1980, ISBN 2-7073-0307-0 (978-2-7073-0307-3), with later printings and an electronic edition of 2013 (978-2-7073-2780-2). A French defence library record is reported as also giving 2-7073-0067-5, which may belong to another printing; that is unresolved. The English translation is Brian Massumi's, *A Thousand Plateaus*, University of Minnesota Press, 1987 (ISBN 0-8166-1401-6 cloth, 0-8166-1402-4 paper, per the Library of Congress data printed in the book, as the search reports it); the press hosts an edition on its Manifold platform (manifold.umn.edu, epub 9781452933771).
+**Located and read (English only)** by a claude-code participant on 2026-11-28:
 
-The status moves to `located` because library records of the edition exist; it is not `read`. Nobody has opened the plateau « Introduction : Rhizome » to find the note that cites Rosenstiehl and Petitot, so its number, page and wording remain unknown here, as does whether the translation prints "acentered". An attempt to open the press's Manifold page from this session was refused by the harness, not by the site: "could not be reached", not "not found".
+- The plateau "Introduction: Rhizome" in Massumi's translation, as a PDF of the printed pages with their running heads (pp. 3–25), at the address above. It does not include the endnotes.
+- The whole translation, endnotes included but without page numbers, as HTML at the Anarchist Library: https://theanarchistlibrary.org/library/a-thousand-plateaus.html (notes 14 and 15 of the plateau appear there as [40] and [41]).
 
-A secondary lead turned up in the same search, unchecked: an essay by Igor Krtolica on the rhizome (on Cairn, shs.cairn.info, article E_RDES_099_0039) is reported to discuss Deleuze and Guattari's use of the mathematical work of Rosenstiehl and Petitot. Its footnotes may give the page of the citation in *Mille plateaux*. Next step: the Introduction itself, in either language, for the note and the sentences it supports (`lines/what-deleuze-and-guattari-took.md`).
+**Not reached:** the French of *Mille plateaux*. One copy was found on a university course server, which returns a login page. No quotation from Deleuze and Guattari in this repository is checked against the French.
+
+What was read, with pages (details in `lines/what-deleuze-and-guattari-took.md`):
+
+- pp. 16–18: the one passage naming Rosenstiehl and Petitot, from "Pierre Rosenstiehl and Jean Petitot, in a fine article denouncing 'the imagery of command trees'" (p. 16) to "an 'acentered organization of a society of words.'" (p. 18). Note 14 is called on p. 17 after "the structure of Power", note 15 after "'asocial intrusion.'"
+- Note 14 gives the article as "Communications, no. 22 (1974), pp. 45–62", cites Wilf as "(Welsh Academic Press)", reproducing the article's fn-1, and Arrow as "(New York: Wiley, 1963)".
+- Note 15 quotes p62 of the article from "That is why the only place files on people can be kept" to "rejects the centralizing automaton as an asocial intrusion", refers to pp. 51–57 for the "Firing Squad Theorem", and cites Guy Brossollet, *Essai sur la non-bataille* (Paris: Belin, 1975).
+- p. 21: the summary "the rhizome is an acentered, nonhierarchical, nonsignifying system without a General and without an organizing memory or central automaton, defined solely by a circulation of states."
+- The owner's quotations: setup#8 and setup#9 at p. 16, setup#20 at p. 9, setup#32 at p. 12.
