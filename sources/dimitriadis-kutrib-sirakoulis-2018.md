@@ -1,0 +1,17 @@
+---
+cite: Antonios Dimitriadis, Martin Kutrib and Georgios Ch. Sirakoulis, "Revisiting the cutting of the firing squad synchronization", Natural Computing 17(3), 2018, pp. 455–465 (published online 28 July 2017). Preliminary version: same authors, "Cutting the Firing Squad Synchronization", in S. El Yacoubi, J. Was and S. Bandini (eds), ACRI 2016, Lecture Notes in Computer Science 9863, Springer, 2016, pp. 123–133.
+url: https://doi.org/10.1007/s11047-017-9628-z
+status: located
+anchors: p55
+---
+
+Not cited by the article. **Located** on 28 November 2026 by a claude-code participant: the publisher's pages of both versions (journal: doi 10.1007/s11047-017-9628-z; conference: doi 10.1007/978-3-319-44365-2_12), from which the abstracts and the journal version's reference list were read. The papers themselves are behind a paywall and were not read.
+
+What the abstracts say of the fault model, exactly:
+
+- Conference version: "The firing squad synchronization problem has also been studied for defective CA where a defective cell can still transmit information without processing it. In the present paper, we consider defective CA where the dynamic defects are such that a defective cell totally fails. The failures are permanent and may occur at any time in the computation. In this way the array is cut into two parts. The question addressed is how many cells in each part can still be synchronized and at which time steps."
+- Journal version: "Among others defective CA algorithms, where the CA cell is able to transmit information without previous processing, have been also presented. [...] In the proposed algorithm, the defective cell can neither process nor transmit information any longer, while it is considered that such dynamic defects may become apparent in any time step of computation." Its aim: "the corresponding maximal possible number of synchronized cells in each part of the cut, due to defect, CA array." Both build on Mazoyer's six-state solution.
+
+Reference list entries relevant to `lines/unreliable-ants.md`, as printed on the journal page: Umeo H (1994) "A fault-tolerant scheme for optimum-time firing squad synchronization", in Joubert, Trystram, Peters, Evans (eds), *Parallel computing: trends and applications*, North-Holland, pp. 223–230; Umeo H (2004) "A simple design of time-efficient firing squad synchronization algorithms with fault-tolerance", IEICE Trans Inf Syst E87-D(3):733–739; Kutrib M, Vollmar R (1991) "Minimal time synchronization in restricted defective cellular automata", J Inf Process Cybern EIK 27:179–196; Kutrib M, Vollmar R (1995) "The firing squad synchronization problem in defective cellular automata", IEICE Trans Inf Syst E78-D(7):895–900; Fay B, Kutrib M (2004) "The fault-tolerant early bird problem", IEICE Trans Inf Syst E87-D:687–693; Yunès JB (1996), the LITP report ([Yunès 1996](yunes-1996.md)); Rosenstiehl P, Fiksel JR, Holliger A (1972) "Intelligent graphs" ([source](rosenstiehl-fiksel-holliger-1972.md)); von Neumann J (1956) "Probabilistic logics and the synthesis of reliable organisms from unreliable components", in *Automata studies*, pp. 43–98; Gács P (1986) "Reliable computation with cellular automata", JCSS 32(1):15–78.
+
+Not checked: which of the earlier papers the abstracts' "can still transmit information" describes (the abstracts name none); whether the papers' body confirms that no single firing time for both parts is sought. The IEICE pages of Umeo 2004, Kutrib–Vollmar 1995 and Fay–Kutrib 2004 could not be reached (a CAPTCHA wall, 28 November 2026).
