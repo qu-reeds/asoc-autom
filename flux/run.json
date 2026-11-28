@@ -12,11 +12,11 @@
     "claude_ceiling": 49
   },
   "outcome_branch": "claude/flux-473b21de",
-  "attempts": 27,
+  "attempts": 28,
   "started": 20,
   "archived": 20,
   "unarchived": 0,
   "blocked": 0,
-  "updated_at": "2026-11-28T20:42:03Z",
+  "updated_at": "2026-11-28T20:42:14Z",
   "reason": "active: 20/20 archived and integrated at 97c5405 by 20:43Z; feedback reviewed (frictions tracked or single reports left to ordinary work); admitting up to 10"
 }
