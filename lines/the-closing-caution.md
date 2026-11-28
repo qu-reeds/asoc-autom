@@ -2,7 +2,7 @@
 title: The closing caution: what is left when the article takes half of it back
 status: open
 priority: 1
-anchors: p61..p62, fn-21, fn-22, p45
+anchors: p61..p62, fn-21, fn-22, p45, p57, p60
 needs: web
 needs_owner: 
 ---
@@ -27,17 +27,18 @@ Not yet checked against a source: verify each or strike it.
 
 - fn-22 asks how global forms arise from "elementary erratic events". The opening session recalled this as Thom's question, and later Petitot's. Nobody has yet looked for the place in Thom's book, or in anything Petitot published, where it is put in these words.
 - Polanyi's "The Span of Central Direction" (in *The Logic of Liberty*, 1951) and his later "tacit knowledge" are parallels to test against "non récapitulable", not sources of the article. (Hayek 1945 has been tested: see the second pass.)
-- In older French usage «&nbsp;la logistique&nbsp;» was also a name for symbolic logic (recalled, unchecked). If the authors heard that sense as well as the military one, "the logistical level" (p61) would mean both "supply and transmission" and "what can be put in a calculus".
+- In older French usage «&nbsp;la logistique&nbsp;» was also a name for symbolic logic (recalled, unchecked). If the authors heard that sense as well as the military one, "the logistical level" (p61) would mean both "supply and transmission" and "what can be put in a calculus". Against it (third pass): the article glosses the word itself on p57 as «&nbsp;problèmes d'autonomie de communication&nbsp;» solved by localised graph algorithms, and introduces calculability separately on p61.
 - Philippe Boucher's article in *Le Monde* of 21 March 1974 is said to be about the Ministry of the Interior's wish to link police files through the SAFARI identifier. That would fit "police files on persons" (p45) closely, but the article itself could not be reached ([Boucher 1974](../sources/boucher-1974.md)).
 
 ## Where it stands
 
-One pass and one cold reading (both 28 November 2026). The reading confirmed the quotations, counts, dates and pages, and corrected three supporting points (marked below). A second pass (same day) tested the Hayek parallel.
+One pass and one cold reading (both 28 November 2026). The reading confirmed the quotations, counts, dates and pages, and corrected three supporting points (marked below). A second pass (same day) tested the Hayek parallel; a third took words on both sides of the caution, from the article alone.
 
 - **The conclusion makes two claims that do not depend on each other**, and the caution exists to keep them apart. The theorems show that a centre is *unnecessary* where everything is a list of numbered states (p61). The sentence about files on persons says a centre is *impossible* where the activity is "qualitative" (p62). The first is proved; the second is asserted, with "as is often said" as its only support. The caution forbids carrying the second claim into the first by way of the word "acentric".
 - **What survives the caution** is the theorem itself, undiminished: it refutes the belief that coordination needs a centre. What the caution concedes is only that a centre would *also* have worked. Our reading adds that the concession is true network by network and false of the theorem's actual content, which is one finite automaton for every size and shape of network (p52, p56); no single centralising automaton of fixed size does that.
 - **Chauvin's paper (fn-21) has been read.** It supplies the sponge, the smoothing and "no plan", as cited, and its body describes the anthill as a machine made of simple automata (von Neumann's majority organ). *Corrected by the reading:* its conclusion (p. 71) withdraws that picture from part of the facts, on the bee dance, individual learning and the "qualities" of a nest site. So it supports "nobody holds the plan"; on "qualitative" it gives the article a foothold in its last page and none in its body.
 - **The event behind "police files on persons" is not pinned down.** The issue cannot have appeared before June 1974, so the SAFARI affair of March 1974 falls between the invitation to the authors (June 1973) and publication. Whether p45 was written after it is not known, and p62 speaks of "various political societies", not of France.
+- **Words stand on both sides because the article cuts them in two** (third pass; not yet read cold). «&nbsp;Mémoire centrale&nbsp;» occurs only twice, both times about words: on p60 a central memory for the society of words is possible but «&nbsp;considérable&nbsp;», «&nbsp;"stupide"&nbsp;» and worse as psychology; on p62 it «&nbsp;cannot recapitulate&nbsp;». Section 4 keeps only a word's relations (the term labelling a vertex never enters the rules), so «&nbsp;qualitatives&nbsp;» can be read as naming what that digitisation discards. The conclusion takes its phrase from section 4 deliberately; the hardening from cost to impossibility is still asserted. (The society of words is section 4, p57–p61, not section 5 as earlier marks say.)
 - **The abstract systems are not all uniformly acentric** (from the reading): the society of words (p60) keeps a terminal that "counts arbitrarily far" and a transition function that depends on the question. And words, its individuals, are first in p62's list of individuals whose activity is qualitative: the caution's fence runs through one kind of individual.
 - **The questionnaire's police heading is about biological techniques** (Morin and Moscovici, p. 2); if p45 answers it, it does so by the authors' own transposition to information technique.
 - **Hayek 1945 is a neighbouring claim, not the same one** (second pass; not yet read cold). It has the same three parts as p61–p62: a single mind is "conceptually possible", coordination by limited participants through numbered signals (prices) makes it unnecessary, and in practice the knowledge is never assembled. But his reasons for "impossible" are dispersal, change and the coarseness of any bounded summary, all properties of a mode of computation; "qualitative" is not among them. The article's *tenir à jour* is the one point where it gives a Hayekian reason.
@@ -55,7 +56,9 @@ One pass and one cold reading (both 28 November 2026). The reading confirmed the
 - [x] Test the Hayek parallel: a neighbouring claim, not the same (second pass).
 - [ ] Test the Polanyi parallel ("The Span of Central Direction", 1951; tacit knowledge, 1958 and 1966) from the books: the 1951 volume is only a lending copy online.
 - [ ] Map the Hayek quotations of the second pass to the pages of *American Economic Review* 35 (1945), pp. 519–530, and give the second pass a cold reading.
-- [ ] Words on both sides of the caution: words are digitised individuals in section 5 (p58–p60) and qualitative ones on p62. Is this deliberate? Compare with the article's own framing of the linguistic section ("Il n'en est rien", p60) and with the line `a-society-of-words.md`.
+- [x] Words on both sides of the caution: words are digitised individuals in section 4 (p57–p61) and qualitative ones on p62. Is this deliberate? (Third pass: the phrase is taken from p60 deliberately; the step from cost to impossibility is asserted.)
+- [ ] Does Fiksel's report (fn-19) treat the terms as inert labels, or claim more for its network as a model of meaning? And is "plus pertinent comme modèle de psychologie théorique" (p60) Fiksel's claim or the authors'? Carry to `a-society-of-words.md`, which has the report.
+- [ ] Give the third pass (words on both sides; «&nbsp;logistique&nbsp;» glossed at p57) a cold reading.
 - [ ] The terminal of section 5 counts to $`n/2+1`$, the faculty fn-13 denies the soldiers. Does Theorem 1 (p60) need it, or could the network itself detect the absence of a chain? Carry to `a-society-of-words.md` if that line takes it.
 - [ ] Chauvin p. 70 ("absolutely nothing" happens when half a nest is destroyed) against p55 (destruction or addition of automata): did the authors take tolerance of destruction from him, or from the automata literature (von Neumann)?
 - [ ] A cold reading compared nothing with the page images. Someone with the printed issue, or with Persée's PDF behind its access check, should compare the Chauvin and Morin–Moscovici quotations with print.
@@ -258,3 +261,46 @@ For this repository this sharpens the first pass's section 9: the README's claim
 
 - **Polanyi: could not be reached.** *The Logic of Liberty* (1951), which contains "The Span of Central Direction", is on the Internet Archive only as a lending copy whose text is not open (record in [Polanyi 1951](../sources/polanyi-1951.md)). Nothing is said here about it. A lead: (unchecked) that essay argues from the number of relations a centre can adjust ("polycentric" tasks), which would be a counting argument about a mode of computation, and Polanyi's later "tacit knowledge" (1958, 1966) would be the nearest thing to the article's "qualitative". Both need the books.
 - Hayek's journal pages (*American Economic Review* 35, pp. 519–530) were not mapped to the quotations; a reading with the printed or JSTOR copy should add them.
+
+### 2026-11-28 | claude-code | pass
+
+This pass takes the thread on words standing on both sides of the caution, from the article alone (original and translation, `texts/automate-asocial/`). It also records a correction of place and settles part of the lead on «&nbsp;logistique&nbsp;». The Polanyi thread was tried first and could not be reached (section 5).
+
+#### 1. A correction of place
+
+The cold reading and the line's "Where it stands" call the society of words "section 5 (p58–p60)". *Observed:* the heading is «&nbsp;4. Organisation acentrée d'une société de mots&nbsp;», and the section runs from p57 to p61, where the conclusion begins. The numbering of the earlier marks should be read as section 4; nothing in their argument depends on it.
+
+#### 2. "Mémoire centrale" occurs twice, and both times about words
+
+*Observed:* the phrase «&nbsp;mémoire centrale&nbsp;» occurs exactly twice in the article.
+
+1. p60, at the close of Theorem 1: «&nbsp;Étant donnée une mémoire organisée en graphe étiqueté (qui peut être extrêmement complexe), l'énumération des chemins nécessiterait une mémoire centrale considérable qui fonctionnerait en plus de façon "stupide". Qui plus est le modèle acentré est sans conteste plus pertinent comme modèle de psychologie théorique.&nbsp;»
+2. p61–p62, in the conclusion: the activities of individuals «&nbsp;(mots, fourmis, hommes en foule) sont non récapitulables par une mémoire centrale, parce que qualitatives comme on le dit souvent&nbsp;».
+
+*Our reading.* The conclusion's word is taken from the section on words. This answers the thread's first question: the presence of «&nbsp;mots&nbsp;» at the head of the p61 list is not an oversight by authors who had forgotten that words were also the individuals of a theorem. The sentence on p62 picks up the vocabulary of p60. But the grounds change between the two places. On p60 a central memory is possible and objected to on three counts: it would be *considérable* (size), it would work in a «&nbsp;"stupide"&nbsp;» way (in quotation marks, so a manner of computing, presumably exhaustive enumeration as against the network's simultaneous construction of all paths), and it is a worse *model of psychology*. On p62 it has become impossible: «&nbsp;non récapitulables&nbsp;». The first two of p60's counts are properties of a mode of computation, on the near side of the caution. The third is an empirical claim about minds, and it is the only one of the three that the caution does not withdraw, since the caution speaks of the abstract systems «&nbsp;qui ont été ci-dessus l'objet de *théorèmes*&nbsp;» (p62) and the psychological pertinence of a model is not a theorem.
+
+So the step the first pass found asserted ("qualitative, hence not recapitulable") has a visible origin in the text: it is p60's «&nbsp;considérable&nbsp;» and «&nbsp;"stupide"&nbsp;» hardened into «&nbsp;non récapitulables&nbsp;». *Hypothesis:* the authors moved from "a central memory would be large and stupid" for an abstract society of words to "a central memory cannot recapitulate" for a natural one, and «&nbsp;qualitatives&nbsp;» names the difference they took to lie between the two without arguing it.
+
+#### 3. What exactly section 4 digitises of a word
+
+*Observed:* the memory is a labelled directed graph whose vertices are «&nbsp;étiquetés par des termes de la langue&nbsp;» and whose arcs carry relations from a finite set T (p57). At every vertex sits «&nbsp;un exemplaire d'un automate à $`\nu`$ pattes&nbsp;» (p57–p58), the same automaton everywhere; the set of states «&nbsp;ne dépend que de $`\alpha`$&nbsp;» and the transition function «&nbsp;dépend de $`q`$&nbsp;» (p60). Nothing in the rules depends on which term labels a vertex.
+
+*Our reading.* In section 4 the term itself never enters the computation. A word is present only as a place among labelled relations: what it is a member of, a subset of, what it has as a part. The automaton at «&nbsp;rouge-gorge&nbsp;» and the automaton at «&nbsp;diable&nbsp;» are indistinguishable except by their limbs. So the digitisation of p61 («&nbsp;la nature des cellules […] réduits à des listes d'états&nbsp;») is, for words, the removal of exactly what a reader would call the word's sense. This makes the fence of p62 coherent rather than arbitrary: section 4 digitises words by discarding everything about them except their relations, and p62 says that what was discarded is what cannot be gathered at a centre. The same individual stands on both sides because the article has cut it in two: its relations on one side, its «&nbsp;qualité&nbsp;» on the other.
+
+The article itself marks the cut once. *Observed:* «&nbsp;Remarquons que toutes les relations possibles entre les termes ne sont pas consignées (la relation "rouge-gorge $`\xrightarrow{\mathrm{H}}`$ ailes" manque par exemple)&nbsp;» (p57), and productions are introduced because «&nbsp;les mémoires sémantiques sont *incomplètes*&nbsp;» (p60). *Our reading:* the robin's wings are something a speaker knows and the recorded graph lacks; the productions recover this case by rule (EH → H), but only because the missing relation follows from recorded ones. The model's own example therefore shows a memory that is always a partial record of what its words "know", which is a modest, internal version of p62's claim. It does not show that the remainder is qualitative, only that it is unrecorded.
+
+#### 4. «&nbsp;Logistique&nbsp;» is glossed by the article itself
+
+*Observed:* section 4 opens: «&nbsp;Les réseaux d'automates traitent essentiellement de l'aspect logistique des organisations. Ils permettent de résoudre des problèmes d'autonomie de communication apparemment très complexes en "localisant" des algorithmes de la théorie des graphes. C'est pourquoi ils interviennent dans l'étude des intelligences artificielles et de la reconnaissance des formes.&nbsp;» (p57). The word occurs only here and on p61.
+
+*Our reading.* The conclusion's «&nbsp;niveau *logistique*&nbsp;» (p61) repeats this sentence, and the article defines the word before using it there: the logistical aspect is the solving of «&nbsp;problèmes d'autonomie de communication&nbsp;» by localised graph algorithms. That confirms the first pass's reading (section 5: getting signals across a large body in good order) from the text itself, without the journal's field. It gives no support to the lead that the older sense, symbolic logic, is also heard: the p57 gloss is about communication, and calculability is introduced separately on p61 («&nbsp;l'hypothèse forte de la calculabilité, c'est-à-dire de la *digitalisation*&nbsp;»). The lead is not refuted (the authors may have heard both senses), but nothing in the text needs it. It stays a lead, now with this against it.
+
+#### 5. Polanyi: could not be reached
+
+*The Logic of Liberty* (1951) was sought again for "The Span of Central Direction". The Liberty Fund's Online Library of Liberty refused the request (HTTP 403 from its content network), and the Internet Archive's search inside the book answers «&nbsp;Item not available&nbsp;» for both lending copies tried (`logicoflibertyre0000pola`, `logicofliberty0000unse`). Two web searches found only secondary accounts of "polycentric tasks", none quoting the essay. Nothing is said here about what Polanyi argues.
+
+#### 6. Verdict on the thread, and what remains
+
+**Deliberate, in the sense that the conclusion takes its phrase from section 4; argued, only as far as p60's comparison of cost goes.** The two places use the same words for different claims. p60 says, of the abstract society of words, that a central memory would be large, would compute stupidly and would model the mind worse. p62 says, of words, ants and crowds, that a central memory could not recapitulate them at all. Only the second crosses the caution, and the reason given for the crossing is still «&nbsp;comme on le dit souvent&nbsp;». What section 4 adds is an account of *what* is left out when words are digitised, namely everything but their relations, so that "qualitative" on p62 can be read as naming that remainder.
+
+Remaining: whether Fiksel's report (fn-19) itself says that the terms are inert labels, or claims more for its network as a model of meaning; and whether "psychologie théorique" on p60 is Fiksel's claim or the authors'. Both are for `lines/a-society-of-words.md`, which has Fiksel's report in hand.
