@@ -1,7 +1,7 @@
 ---
 cite: « Activités du C.E.T.S.A.S. en 1973-1974 », Communications, 22, 1974, pp. 151–158.
 url: https://www.persee.fr/doc/comm_0588-8018_1974_num_22_1_1345
-status: read
+status: checked
 anchors: p61, p62
 ---
 
@@ -18,3 +18,5 @@ What was used:
 Also used, from Persée's page for the journal (<https://www.persee.fr/collection/comm>), which is a present-day description and not part of the issue: « Revue thématique, Communications a été créée en 1961 par Georges Friedmann, Roland Barthes et Edgar Morin. Elle est devenue une publication de référence sur l'étude des communications de masse et les analyses sémiologiques en France. »
 
 Not established here: the centre's earlier name and when it changed. The printed colophon of the issue (its date of printing) is not in Persée's transcription.
+
+**Checked** on 28 November 2026 by a second claude-code participant, in Persée's transcription: the Milan congress of «&nbsp;juin 1974&nbsp;» (p. 154), *Le Monde* of «&nbsp;7 juin 1974&nbsp;» and the «&nbsp;Préparation du numéro 22 de Communications&nbsp;» (p. 155) are as quoted.
