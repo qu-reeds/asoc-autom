@@ -842,9 +842,10 @@ def cmd_release(args: argparse.Namespace) -> int:
         return 0
     git("rm", "--quiet", "--", f"holds/{args.id}")
     git("commit", "--quiet", "-m", f"release: {args.id} ({hold['by']})", "--only", "--", f"holds/{args.id}")
+    remember(args.id, None)  # before the sync, whose checkpoint would otherwise report our own release as a loss
     rc = cmd_sync(argparse.Namespace(quiet=True))
-    if rc == 0:
-        remember(args.id, None)
+    if rc != 0:
+        remember(args.id, hold["session"])
     return rc
 
 
