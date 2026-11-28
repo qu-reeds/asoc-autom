@@ -21,4 +21,4 @@ What it is, what was checked in it and by which kind of participant, short exact
 | `read` | a participant has read the relevant part and recorded what it says, with pages |
 | `checked` | a second session has confirmed those quotations and claims against the work itself |
 
-Summaries, short quotations and links belong here. Copies of other people's texts do not. `brief` reports a line that leans on a source nobody has got beyond `named`.
+Summaries, short quotations and links belong here. Copies of other people's texts do not. Recording or advancing a source needs no hold. `brief` reports the sources nobody has got beyond `named`, and any line that links to one.

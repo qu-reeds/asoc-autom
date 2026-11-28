@@ -33,11 +33,15 @@ ROOT = Path(__file__).resolve().parent.parent
 ARTICLE = ROOT / "texts" / "automate-asocial" / "translation.md"
 STATUSES = ("seed", "open", "resting", "closed")
 PASS_KINDS = ("pass", "reading", "correction", "note")
-HOLDABLE_EXTRAS = ("tools", "protocol", "texts", "companion")
+HOLDABLE_EXTRAS = ("tools", "protocol", "texts")
 SOURCE_STATUSES = ("named", "located", "read", "checked")
 DEFAULT_LIMITS = {"max_live_holds": 6, "hold_hours": 3, "min_open": 3, "max_open": 18, "max_per_day": 40}
 HEADING = re.compile(r"^###\s+(\d{4}-\d{2}-\d{2})\s*[|·]\s*([\w.+-]+)\s*[|·]\s*([a-z]+)\b")
 ATTRIBUTION = re.compile(r"co-authored-by|claude-session|claude\.ai/code|generated (with|by)", re.I)
+AGENT_EMAIL = re.compile(r"noreply@anthropic\.com|@openai\.com|\[bot\]|copilot|cursoragent|gemini-cli|antigravity", re.I)
+AGENT_NAMES = {"claude", "claude code", "codex", "chatgpt", "gemini", "antigravity", "cursor agent", "copilot"}
+RULE_FILES = ("AGENTS.md", "CLAUDE.md", "GEMINI.md", "limits.conf", "tools/swarm.py")
+SECTIONS = ("Question", "Where it stands", "Threads", "Passes")
 
 
 # ---------------------------------------------------------------- small helpers
@@ -63,10 +67,13 @@ def stamp(t: dt.datetime) -> str:
 
 
 def unstamp(s: str) -> dt.datetime | None:
-    try:
-        return dt.datetime.strptime(s.strip(), "%Y-%m-%dT%H:%MZ").replace(tzinfo=dt.timezone.utc)
-    except (ValueError, AttributeError):
-        return None
+    text = (s or "").strip().replace(" UTC", "Z")
+    for form in ("%Y-%m-%dT%H:%MZ", "%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%dT%H:%M", "%Y-%m-%d %H:%MZ", "%Y-%m-%d %H:%M"):
+        try:
+            return dt.datetime.strptime(text, form).replace(tzinfo=dt.timezone.utc)
+        except ValueError:
+            continue
+    return None
 
 
 def read(path: Path) -> str:
@@ -153,14 +160,19 @@ def today_count(journal: list[dict]) -> int:
 
 # ---------------------------------------------------------------- the state
 
-def load_limits() -> dict[str, int]:
-    limits = dict(DEFAULT_LIMITS)
-    meta, _ = parse_fields(read(ROOT / "limits.conf"))
-    for key, value in meta.items():
-        try:
-            limits[key] = int(value)
-        except ValueError:
-            pass
+def load_limits() -> dict:
+    """Lenient to read ('key: 3', 'key = 3', 'key: 3 until Monday'). The stop switch fails
+    closed: if max_live_holds cannot be read, it is 0."""
+    limits: dict = dict(DEFAULT_LIMITS)
+    seen = set()
+    for raw in read(ROOT / "limits.conf").splitlines():
+        m = re.match(r"^\s*([A-Za-z_]+)\s*[:=]\s*(-?\d+)", raw)
+        if m:
+            limits[m.group(1)] = int(m.group(2))
+            seen.add(m.group(1))
+    limits["unreadable"] = "max_live_holds" not in seen
+    if limits["unreadable"]:
+        limits["max_live_holds"] = 0
     return limits
 
 
@@ -220,6 +232,10 @@ def load_lines(known_anchors: set[str]) -> dict[str, dict]:
                     anchors.append(a)
                 else:
                     problems.append(f"anchor {a!r} is not a place in the texts")
+        for section in SECTIONS:
+            n = len(re.findall(rf"^## {re.escape(section)}\s*$", body, re.M))
+            if n != 1:
+                problems.append(f"'## {section}' appears {n} times (a merge kept both sides, or it was removed): tidy by hand")
         try:
             priority = int(meta.get("priority", "3") or 3)
         except ValueError:
@@ -230,7 +246,6 @@ def load_lines(known_anchors: set[str]) -> dict[str, dict]:
             "path": path.relative_to(ROOT).as_posix(),
             "title": meta.get("title", path.stem),
             "status": status,
-            "kind": meta.get("kind", "inquiry"),
             "priority": priority,
             "needs": items(meta.get("needs", "")),
             "needs_owner": meta.get("needs_owner", "").strip(),
@@ -251,14 +266,16 @@ def load_holds() -> dict[str, dict]:
         meta, problems = parse_fields(read(path))
         until = unstamp(meta.get("until", ""))
         if until is None:
-            problems.append("no readable 'until' (treated as lapsed)")
+            problems.append("no readable 'until' (write it as 2026-11-28T17:05Z): treated as held until a "
+                            "person fixes or deletes the file")
         holds[path.name] = {
             "id": path.name,
             "by": meta.get("by", "unknown"),
             "session": meta.get("session", ""),
             "since": meta.get("since", ""),
             "until": meta.get("until", ""),
-            "live": bool(until and until > now()),
+            "live": until is None or until > now(),
+            "readable": until is not None,
             "problems": problems,
         }
     return holds
@@ -327,8 +344,16 @@ def sense(state: dict) -> list[dict]:
             add("owner", ln["id"], ln["needs_owner"])
     for h in holds.values():
         if not h["live"]:
-            add("stranded", h["id"], f"hold by {h['by']} lapsed at {h['until'] or '?'}: take it over, "
-                "starting from what its holder pushed", take=h["id"] in lines)
+            ln = lines.get(h["id"])
+            blocked = bool(ln) and (bool(ln["needs_owner"]) or ln["status"] == "closed")
+            if blocked or not ln:
+                add("stranded", h["id"], f"hold by {h['by']} lapsed at {h['until']}, and it cannot be taken "
+                    f"over with claim: delete holds/{h['id']} by hand")
+            else:
+                add("stranded", h["id"], f"hold by {h['by']} lapsed at {h['until']}: take it over, "
+                    "starting from what its holder pushed", take=True, priority=ln["priority"])
+    if len(live) > state["limits"]["max_live_holds"] > 0:
+        add("crowded", "holds/", f"{len(live)} live holds, and limits.conf allows {state['limits']['max_live_holds']}")
     for ln in lines.values():
         if ln["id"] in live or ln["needs_owner"] or ln["status"] in ("closed", "seed"):
             continue
@@ -348,6 +373,11 @@ def sense(state: dict) -> list[dict]:
                 add("unsourced", ln["id"], f"cites sources/{key}.md, which does not exist")
             elif sources[key]["status"] == "named":
                 add("unsourced", ln["id"], f"leans on sources/{key}.md, which nobody has yet located or read")
+    named = [key for key, src in sources.items() if src["status"] == "named"]
+    if named:
+        add("unsourced", f"{len(named)} source(s)", "only named, not yet located: " + ", ".join(named[:10])
+            + (" ..." if len(named) > 10 else "") + ". Locating one needs no hold: find it, record where, "
+            "set its status (sources/README.md)")
     touched = {a for ln in lines.values() if ln["status"] != "closed" for a in ln["anchors"]}
     unmined = [a for a in state["article_anchors"] + list(state["prompt_anchors"]) if a not in touched]
     if unmined:
@@ -454,11 +484,98 @@ def push() -> bool:
     return git("push", "--quiet", "-u", "origin", f"HEAD:{b}")[0] == 0
 
 
-def unpushed_attribution() -> list[str]:
+def base_range() -> str:
     b = branch()
-    base = f"origin/{b}..HEAD" if git("rev-parse", "--verify", "--quiet", f"origin/{b}")[0] == 0 else "HEAD"
-    log = git("log", "--format=%h %an <%ae> | %cn <%ce>%n%B%x00", base)[1]
-    return [c.strip().splitlines()[0] for c in log.split("\x00") if c.strip() and ATTRIBUTION.search(c)]
+    return f"origin/{b}..HEAD" if git("rev-parse", "--verify", "--quiet", f"origin/{b}")[0] == 0 else "HEAD"
+
+
+def behind() -> int:
+    out = git("rev-list", "--count", f"HEAD..origin/{branch()}")[1]
+    return int(out) if out.isdigit() else 0
+
+
+def is_agent(name: str, email: str) -> bool:
+    return name.strip().lower() in AGENT_NAMES or bool(AGENT_EMAIL.search(f"{name} <{email}>"))
+
+
+def owner_identity() -> tuple[str, str]:
+    root = git("rev-list", "--max-parents=0", "HEAD")[1].splitlines()
+    if not root:
+        return "", ""
+    return git("log", "-1", "--format=%an", root[-1])[1], git("log", "-1", "--format=%ae", root[-1])[1]
+
+
+def ensure_identity() -> None:
+    """A clone that would commit as an agent, or as nobody, commits as the owner instead
+    (AGENTS.md, 'Identity'). A person's own identity is left alone."""
+    name, email = git("config", "user.name")[1], git("config", "user.email")[1]
+    if name and email and not is_agent(name, email):
+        return
+    owner_name, owner_email = owner_identity()
+    if owner_name and owner_email:
+        git("config", "user.name", owner_name)
+        git("config", "user.email", owner_email)
+        print(f"(this clone now commits as {owner_name}: AGENTS.md, 'Identity')")
+
+
+def manifest_mismatches() -> list[tuple[str, str]]:
+    out: list[tuple[str, str]] = []
+    for manifest in sorted(ROOT.glob("*/manifest.tsv")):
+        for row in read(manifest).splitlines():
+            cells = row.split("\t")
+            if len(cells) < 2 or row.startswith("#") or cells[0] == "path":
+                continue
+            target = manifest.parent / cells[0]
+            if blob_id(target) != cells[1]:
+                rel = target.relative_to(ROOT).as_posix()
+                out.append((rel, f"no longer matches {manifest.relative_to(ROOT).as_posix()} (a text kept as received "
+                                 "was changed: restore it, or record the new version in the manifest and say why)"))
+    return out
+
+
+def unpushed_problems() -> list[str]:
+    """What must not reach the medium, looked for in the commits not yet pushed: this is the
+    one moment at which it can still be undone."""
+    out: list[str] = []
+    b, rng = branch(), base_range()
+    log = git("log", "--format=%h%x01%an%x01%ae%x01%cn%x01%ce%x01%B%x00", rng)[1] if rng != "HEAD" else ""
+    for commit in log.split("\x00"):
+        cells = commit.strip().split("\x01")
+        if len(cells) < 6:
+            continue
+        h, an, ae, cn, ce, body = cells[:6]
+        if ATTRIBUTION.search(body):
+            out.append(f"commit {h} carries AI attribution in its message: reword it")
+        if is_agent(an, ae) or is_agent(cn, ce):
+            out.append(f"commit {h} is by {an} <{ae}>, an agent's identity: run `python3 tools/swarm.py identity`, "
+                       f"then `git rebase origin/{b} --exec 'git commit --amend --no-edit --reset-author'`")
+    if rng != "HEAD":
+        rewritten = git("log", "--diff-filter=MD", "--name-only", "--format=", rng, "--", "journal/")[1]
+        for name in sorted(set(rewritten.splitlines())):
+            if name and not name.endswith("README.md") and git("cat-file", "-e", f"origin/{b}:{name}")[0] == 0:
+                out.append(f"{name}: a journal entry already on the medium is rewritten or deleted. "
+                           "Restore it and put the correction in a new entry")
+        touched = set(git("diff", "--name-only", rng)[1].splitlines())
+        out += [f"{path}: {why}" for path, why in manifest_mismatches() if path in touched]
+    return out
+
+
+def refresh() -> tuple[bool, str, list[str]]:
+    """integrate(), and say which of the rule files changed under us."""
+    before = git("rev-parse", "HEAD")[1]
+    ok, how = integrate()
+    after = git("rev-parse", "HEAD")[1]
+    changed: list[str] = []
+    if ok and before and after and before != after:
+        changed = [f for f in git("diff", "--name-only", before, after, "--", *RULE_FILES)[1].splitlines() if f]
+    return ok, how, changed
+
+
+def announce(changed: list[str]) -> None:
+    if changed:
+        print("CHANGED on the medium since your last checkpoint: " + ", ".join(changed)
+              + ". Read them again before going on." + (" The tool itself changed: run it again."
+                                                        if "tools/swarm.py" in changed else ""))
 
 
 def checkpoint(state: dict) -> list[str]:
@@ -471,6 +588,9 @@ def checkpoint(state: dict) -> list[str]:
     out = [f"medium: origin/{branch()} | live holds: {len(live)} of {limits['max_live_holds']} ({who})"]
     done = today_count(state["journal"])
     out[0] += f" | contributions today: {done} of {limits['max_per_day']}"
+    if limits.get("unreadable"):
+        out.append("limits.conf is missing, or max_live_holds in it is not a plain number: read as 0 (stop). "
+                   "Write e.g. 'max_live_holds: 6'.")
     if limits["max_live_holds"] <= 0:
         out.append("STOP: limits.conf sets max_live_holds to 0. Finish the mark you are making, "
                    "write your journal entry, release, and leave. Take nothing new.")
@@ -485,6 +605,8 @@ def checkpoint(state: dict) -> list[str]:
                        "pushed is theirs to continue, and anything unpushed should wait for a hold of your own.")
         elif not hold["live"]:
             out.append(f"YOUR HOLD on {hold_id} lapsed at {hold['until']}: renew it before pushing more, or release it.")
+    for path, why in manifest_mismatches():
+        out.append(f"BROKEN: {path} {why}")
     return out
 
 
@@ -495,15 +617,18 @@ def cmd_brief(args: argparse.Namespace) -> int:
     if not args.offline:
         fetched = fetch()
         if fetched and not args.no_merge:
-            ok, how = integrate()
+            ok, how, changed = refresh()
             if not ok:
                 print(f"checkpoint: {how}")
+            announce(changed)
     state = load_state()
     pressures = ranked(sense(state))
-    can = set(items(args.can)) if args.can else None
+    can = set(items(" ".join(args.can))) if args.can else None
     print("\n".join(checkpoint(state)))
     if not fetched:
         print("(not fetched: this is your local copy, which may be stale; an unreachable origin grants nothing)")
+    elif behind():
+        print(f"(this checkout is {behind()} commit(s) behind the medium: what follows is stale until you sync)")
     owner = [p for p in pressures if p["kind"] == "owner"]
     if owner:
         print("\nNeeds the owner (only the owner can decide these; do not work around them):")
@@ -524,8 +649,13 @@ def cmd_brief(args: argparse.Namespace) -> int:
         print("\nHeld now:")
         for h in live:
             print(f"  {h['id']} by {h['by']} until {h['until']}")
-    print("\nA draw for you: " + suggest(state, pressures, can))
-    print("Then: python3 tools/swarm.py claim <id> --by <your kind>   (AGENTS.md has the loop)")
+    limits = state["limits"]
+    if limits["max_live_holds"] <= 0 or len(live) >= limits["max_live_holds"] \
+            or today_count(state["journal"]) >= limits["max_per_day"]:
+        print("\nNo draw: limits.conf allows no new hold just now.")
+    else:
+        print("\nA draw for you: " + suggest(state, pressures, can))
+        print("Then: python3 tools/swarm.py claim <id> --by <your kind>   (AGENTS.md has the loop)")
     return 0
 
 
@@ -556,13 +686,19 @@ def cmd_claim(args: argparse.Namespace) -> int:
         print("not acquired: an id is lower-case letters, digits and hyphens")
         return 1
     session = "%06x" % random.getrandbits(24)
+    ensure_identity()
     for attempt in range(6):
         if not fetch():
             print("not acquired: origin is unreachable, and a hold only exists once it is pushed")
             return 1
-        ok, how = integrate()
+        ok, how, changed = refresh()
+        announce(changed)
         if not ok:
             print(f"not acquired: {how}")
+            return 1
+        bad = unpushed_problems()
+        if bad:
+            print("not acquired: your unpushed commits must be put right first:\n  " + "\n  ".join(bad))
             return 1
         state = load_state()
         limits, holds, lines = state["limits"], state["holds"], state["lines"]
@@ -580,6 +716,10 @@ def cmd_claim(args: argparse.Namespace) -> int:
             print(f"not acquired: {hold_id} is closed (reopen it with a reason first)")
             return 1
         current = holds.get(hold_id)
+        if current and not current["readable"]:
+            print(f"not acquired: holds/{hold_id} exists and its 'until' cannot be read, so it stands. "
+                  "Its holder, or a person, must fix or delete it")
+            return 1
         if current and current["live"]:
             print(f"not acquired: {hold_id} is held by {current['by']} until {current['until']}")
             return 1
@@ -627,8 +767,10 @@ def own_hold(hold_id: str, session: str) -> tuple[dict | None, str]:
 
 
 def cmd_renew(args: argparse.Namespace) -> int:
+    ensure_identity()
     fetch()
-    ok, how = integrate()
+    ok, how, changed = refresh()
+    announce(changed)
     if not ok:
         print(f"not renewed: {how}")
         return 1
@@ -647,8 +789,10 @@ def cmd_renew(args: argparse.Namespace) -> int:
 
 
 def cmd_release(args: argparse.Namespace) -> int:
+    ensure_identity()
     fetch()
-    ok, how = integrate()
+    ok, how, changed = refresh()
+    announce(changed)
     if not ok:
         print(f"not released: {how}")
         return 1
@@ -666,19 +810,20 @@ def cmd_release(args: argparse.Namespace) -> int:
 
 
 def cmd_sync(args: argparse.Namespace) -> int:
-    bad = unpushed_attribution()
-    if bad:
-        print("not pushed: these commits carry AI attribution, which this repository does not record "
-              "in git metadata (AGENTS.md, 'Identity'). Reword them first:\n  " + "\n  ".join(bad))
-        return 1
+    ensure_identity()
     for attempt in range(6):
         if not fetch() and git("rev-parse", "--verify", "--quiet", f"origin/{branch()}")[0] == 0:
             print("not pushed: origin is unreachable. Your commits are safe locally; sync again later")
             return 1
-        ok, how = integrate()
+        ok, how, changed = refresh()
+        announce(changed)
         if not ok:
             print(f"not pushed: {how}")
             return 2
+        bad = unpushed_problems()
+        if bad:
+            print("not pushed: put these right first (nothing has left your clone):\n  " + "\n  ".join(bad))
+            return 1
         if push():
             state = load_state()
             if not getattr(args, "quiet", False):
@@ -723,8 +868,11 @@ def census_counts(state: dict) -> dict[str, int]:
 
 
 def cmd_census(args: argparse.Namespace) -> int:
+    fetch()
     state = load_state()
     print("\n".join(checkpoint(state)))
+    if behind():
+        print(f"(this checkout is {behind()} commit(s) behind the medium: the counts are stale until you sync)")
     counts = census_counts(state)
     print("contributions recorded in journal/: "
           + (", ".join(f"{n} {k}" for k, n in sorted(counts.items())) or "none yet"))
@@ -738,6 +886,8 @@ def render_status(state: dict) -> str:
     out = ["# Status", "",
            f"Generated {stamp(now())} by `python3 tools/swarm.py status` from the files of this repository.",
            "A tracing of the state, not the state: never edit it, never commit it; regenerate it.", ""]
+    if behind():
+        out += [f"**This checkout is {behind()} commit(s) behind the medium: what follows is stale. Run `sync` first.**", ""]
     out += checkpoint(state)
     counts = census_counts(state)
     out += ["", "Contributions so far: " + (", ".join(f"{n} {k}" for k, n in sorted(counts.items())) or "none yet")
@@ -776,40 +926,26 @@ def cmd_status(args: argparse.Namespace) -> int:
 def cmd_check(args: argparse.Namespace) -> int:
     """The hard invariants, kept few. Everything else is a pressure, not a failure."""
     broken: list[str] = []
-    # 1. The texts and the verbatim prompts are byte-exact against their manifests.
-    for manifest in sorted(ROOT.glob("*/manifest.tsv")):
-        for row in read(manifest).splitlines():
-            cells = row.split("\t")
-            if len(cells) < 2 or row.startswith("#") or cells[0] == "path":
-                continue
-            target = manifest.parent / cells[0]
-            if blob_id(target) != cells[1]:
-                broken.append(f"{target.relative_to(ROOT)} no longer matches {manifest.relative_to(ROOT)} "
-                              "(a text changed: restore it, or record the change and its reason in the manifest)")
-    # 2. The journal is append-only: an entry is never rewritten once it is in the medium.
-    rewritten = git("log", "--diff-filter=MD", "--name-only", "--format=", "--", "journal/")[1]
-    for name in sorted(set(rewritten.split())):
-        if not name.endswith("README.md"):
-            broken.append(f"{name} was modified or deleted after it was written (the journal is append-only)")
-    # 3. No AI attribution in the git metadata of commits not yet pushed.
-    broken += [f"unpushed commit carries AI attribution: {c}" for c in unpushed_attribution()]
-    # 4. A hold is a readable lease.
+    # 1. The texts and the owner's words are byte-exact against their manifests.
+    broken += [f"{path} {why}" for path, why in manifest_mismatches()]
+    # 2-4. Nothing unpushed rewrites the journal, changes a text, or carries an agent's
+    #      identity or attribution into git metadata.
+    broken += unpushed_problems()
+    # 5. A hold says who holds it.
     for h in load_holds().values():
         if not h["by"] or h["by"] == "unknown" or not h["session"]:
             broken.append(f"holds/{h['id']} does not say who holds it (by, session)")
-    for line in broken:
+    for line in dict.fromkeys(broken):
         print(f"broken: {line}")
-    print("check: " + ("ok" if not broken else f"{len(broken)} invariant(s) broken"))
+    print("check: " + ("ok" if not broken else f"{len(set(broken))} invariant(s) broken"))
     return 1 if broken else 0
 
 
 def cmd_identity(args: argparse.Namespace) -> int:
-    root = git("rev-list", "--max-parents=0", "HEAD")[1].splitlines()
-    if not root:
+    name, email = owner_identity()
+    if not name:
         print("no root commit found")
         return 1
-    name = git("log", "-1", "--format=%an", root[-1])[1]
-    email = git("log", "-1", "--format=%ae", root[-1])[1]
     git("config", "user.name", name)
     git("config", "user.email", email)
     print(f"this clone now commits as {name} <{email}> (the repository owner, as in its first commit)")
@@ -820,7 +956,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
     p = sub.add_parser("brief")
-    p.add_argument("--can", default="", help="your capabilities, comma-separated (e.g. shell,web,french)")
+    p.add_argument("--can", nargs="*", default=[], help="your capabilities, e.g. --can shell,web,french")
     p.add_argument("--offline", action="store_true")
     p.add_argument("--no-merge", action="store_true", help="fetch, but leave your checkout as it is")
     p.set_defaults(fn=cmd_brief)

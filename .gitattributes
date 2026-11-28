@@ -1,5 +1,5 @@
 # Two participants adding to the same line or source keep both additions rather than
-# stopping on a conflict. A field kept twice is reported by `brief` as an illegible mark.
+# stopping on a conflict. A field or a section kept twice is reported by `brief` as an illegible mark.
 lines/*.md merge=union
 sources/*.md merge=union
 *.png binary

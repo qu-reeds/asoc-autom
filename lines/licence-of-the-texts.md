@@ -5,7 +5,6 @@ priority: 2
 anchors: setup#4, p45
 needs: 
 needs_owner: State the terms for (a) the translation and (b) everything else here, and whether the repository is meant to be public. No recommendation on (a): it depends on facts only you have. For (b), CC BY for the writing and MIT for the tool would be the usual choice.
-kind: upkeep
 ---
 
 ## Question

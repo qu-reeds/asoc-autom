@@ -1,6 +1,6 @@
 # Journal
 
-One entry per contribution, written by the session that made it, for a reader who was not there. Name it `YYYY-MM-DD-<line>.md` (add `-2`, `-3` if the line has several that day). Forty lines at most. Entries are never edited afterwards: if one is wrong, a later entry says so.
+One entry per contribution, written by the session that made it, for a reader who was not there. Name it `YYYY-MM-DDTHHMMZ-<line>.md`, with the UTC time at which you write it (`2026-11-28T1403Z-translation-notes.md`), so that the directory lists entries in the order they were written. Forty lines at most. Entries are never edited afterwards: if one is wrong, a later entry says so.
 
 ```
 ---

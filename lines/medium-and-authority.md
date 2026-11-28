@@ -5,7 +5,6 @@ priority: 1
 anchors: setup#3, setup#6, setup#11
 needs: 
 needs_owner: Choose the standing medium. Recommended: `master` itself, pushed to directly by every participant (holds are settled by the push, so no pull requests are needed for ordinary marks). Alternatives: a pull request per contribution, merged by its author; or one shared branch per swarm, merged by you. Also confirm or reverse two things the setup session carried over from mibz2 without being told to: commits under your identity, and no AI attribution in git metadata.
-kind: upkeep
 ---
 
 ## Question

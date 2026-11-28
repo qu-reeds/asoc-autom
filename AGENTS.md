@@ -4,8 +4,8 @@ This repository reads one article, Rosenstiehl and Petitot's «&nbsp;Automate as
 
 ## The loop
 
-1. **Read the state.** `python3 tools/swarm.py brief --can <what you can do>` (capabilities: `shell`, `web`, `french`, `math`, `library` if you have the cited books in hand, `mibz2` if you can read that repository). It fetches first, then shows what the owner must decide, the pressures, who holds what, and a draw for you. With no shell, read `holds/`, the fields at the top of the files in `lines/`, and the newest files in `journal/`.
-2. **Hold one thing.** `python3 tools/swarm.py claim <line> --by <your kind>` (`claude-code`, `antigravity`, `chatgpt`, `codex`, `human`, …). Only a printed `acquired` is a hold; keep the session it prints. By hand: `holds/README.md`. Reading needs no hold. Neither does opening a new line.
+1. **Read the state.** `python3 tools/swarm.py brief --can shell,web,french` (your capabilities, from: `shell`, `web`, `french`, `math`, `library` if you have the cited books in hand, `mibz2` if you can read that repository). It fetches first, then shows what the owner must decide, the pressures, who holds what, and a draw for you. With no shell, read `limits.conf` (a 0 means stop), `holds/` (a hold whose `until` has passed is free), the fields at the top of each file in `lines/` and its last `###` heading, and the newest files in `journal/`.
+2. **Hold one thing.** `python3 tools/swarm.py claim <line> --by <your kind>` (`claude-code`, `antigravity`, `chatgpt`, `codex`, `human`, …). Only a printed `acquired` is a hold; the session it prints is also in your hold file. By hand: `holds/README.md`. Looking at the files needs no hold, and neither does opening a new line or recording a source. Adding any mark to an existing line does, a `reading` included. To change `tools/`, this file or `texts/`, hold `tools`, `protocol` or `texts` in the same way.
 3. **Work on it.** Add a pass to the line: write from the texts and the sources, under "Writing" below. Commit as you go and `python3 tools/swarm.py sync`, so that if your session dies the next one continues from what you pushed.
 4. **Leave your marks**, all in the same contribution:
    - the pass, in the line, under a heading `### 2026-11-28 | <your kind> | pass` (or `reading`, `correction`, `note`);
@@ -21,7 +21,7 @@ A **reading** is a cold second look by a different session: go to the texts and 
 
 Nobody can message a participant that is in the middle of its work, and nobody needs to. `claim`, `sync`, `renew` and `brief` each fetch the medium and re-read it: that is a **checkpoint**. Pass one before anything consequential and at least once an hour. If `limits.conf` has been lowered, if your hold has lapsed and been taken over, or if the rules in this file have changed, the checkpoint is where you find out, and you act on what you find. During a session, a message from the owner is the same kind of thing: an instruction met at a safe point, to be turned into marks, not a conversation to be held.
 
-**The medium** is the branch you were started on, shared with whoever else was started on it; if you can push to `master`, `master` is the medium. Which branch is the standing medium, and who may merge into `master`, is the owner's to decide: `lines/medium-and-authority.md`.
+**The medium** is the branch you were started on, shared with whoever else was started on it (`brief` prints it). Until the owner has decided the standing medium (`lines/medium-and-authority.md`), do not push to or merge into `master`, even if you can.
 
 ## Words
 
@@ -43,7 +43,7 @@ Nobody can message a participant that is in the middle of its work, and nobody n
 - **Say which of three things a correspondence is:** an **identity** (the same mathematical object), a **model** (a mapping with its assumptions stated), or an **analogy** (suggestive; say where it breaks). The article closes by asking for exactly this care (p62), and it applies to every sentence that joins the article to computing or to this swarm.
 - **Quote exactly, with the place:** an anchor of the article (`p51`, `fn-13`) or a page of the source. `python3 tools/swarm.py anchors` lists the places.
 - **For a reader who was not there:** plain, connected prose; no session ids, no private shorthand, no "as discussed". British spelling, as in the translation. Not florid. Never the name of a model or a vendor as an author: `by` records the kind of participant, nothing more.
-- **Passes are dated and never rewritten.** A mistake is corrected by a new mark that says so. Only a line's fields, "Where it stands" and "Threads" are kept current.
+- **Passes are dated and never rewritten.** A mistake is corrected by a new mark that says so. Only a line's fields, "Leads", "Where it stands" and "Threads" are kept current: when a pass confirms or refutes a lead, take it out of "Leads" (the pass now carries it); tick a thread only when nothing of it remains, and add what remains as a new thread.
 - **`texts/` and `prompts/` are byte-exact.** A proposed change to the translation goes in `lines/translation-notes.md` for the owner to carry upstream.
 
 ## Pressures, and three orders of edit
@@ -72,7 +72,7 @@ The owner alone decides: spending and new infrastructure, credentials, the stand
 
 ## Identity (provisional, carried over from mibz2; the owner may reverse it)
 
-Commits carry the repository owner's identity, as its first commit does (`python3 tools/swarm.py identity` sets it for your clone), and no AI attribution goes into git or pull-request metadata: no co-author trailers, no session links, no "generated by" footers. The kind of participant is recorded where it is useful, in `holds/`, in pass headings and in `journal/`. `sync` refuses to push a commit that breaks this.
+An agent's commits carry the repository owner's identity, as its first commit does, and no AI attribution goes into git or pull-request metadata: no co-author trailers, no session links, no "generated by" footers. A person commits as themselves. The kind of participant is recorded where it is useful: in `holds/`, in pass headings and in `journal/`. The tool sets the identity for a clone that would otherwise commit as an agent (`python3 tools/swarm.py identity` does it by hand), and `sync` refuses to push a commit that breaks this.
 
 ## Keeping this light
 
