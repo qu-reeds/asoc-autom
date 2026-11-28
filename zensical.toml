@@ -6,6 +6,8 @@ repo_name = "qu-reeds/asoc-autom"
 repo_url = "https://github.com/qu-reeds/asoc-autom"
 docs_dir = ".site-build/docs"
 site_dir = "site"
+# A line.md and a line/ directory can coexist without colliding at line/index.html.
+use_directory_urls = false
 # Intentionally no nav: Zensical discovers the projected directory tree.
 extra_css = ["assets/stylesheets/extra.css", "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"]
 extra_javascript = ["https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js", "assets/javascripts/katex.js"]

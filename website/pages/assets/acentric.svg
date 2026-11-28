@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400" role="img" aria-labelledby="title">
+  <title id="title">Interlacing paths — an acentric field</title>
+  <defs>
+    <pattern id="paper" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 7L8 7" stroke="#756e5d" stroke-width=".3" opacity=".15"/></pattern>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="17" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <clipPath id="field"><rect width="1120" height="400"/></clipPath>
+  </defs>
+  <rect width="1120" height="400" fill="#f1eee3"/>
+  <rect width="1120" height="400" fill="url(#paper)"/>
+  <g clip-path="url(#field)" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink)">
+    <g stroke="#104e50" stroke-width="1.15" opacity=".72">
+      <path d="M-30 66C124 24 179 165 297 167S454 31 563 51 678 227 827 198 1018 73 1150 115"/>
+      <path d="M-30 80C119 39 173 175 296 181S454 45 562 65 678 241 830 212 1022 87 1150 129"/>
+      <path d="M-30 94C116 56 164 190 294 195S456 59 561 79 682 255 832 226 1027 101 1150 143"/>
+      <path d="M-30 108C107 72 157 204 293 209S460 73 560 93 686 269 836 240 1032 117 1150 157"/>
+      <path d="M-20 290C105 348 185 282 251 237S364 180 429 252 525 381 647 324 704 135 787 115 942 241 1138 302"/>
+      <path d="M-20 304C106 362 192 292 259 248S369 194 439 263 530 393 656 335 717 145 796 128 951 252 1138 316"/>
+      <path d="M-20 318C105 376 201 304 267 260S378 208 449 274 538 405 665 347 729 157 805 142 958 265 1138 330"/>
+    </g>
+    <g stroke="#96704c" stroke-width="1.3" opacity=".78">
+      <path d="M77 -28C107 89 259 75 352 122S412 253 529 244 636 112 724 89 842 157 912 138 1004 23 1086 -22"/>
+      <path d="M91 -28C120 82 269 62 360 110S427 240 535 231 637 98 721 76 841 144 906 125 991 17 1072 -22"/>
+      <path d="M105 -28C133 75 280 49 368 98S440 226 541 218 639 84 718 63 840 131 900 112 979 11 1058 -22"/>
+      <path d="M142 424C206 305 191 163 310 112S485 146 510 272 660 411 748 294 808 214 865 257 992 363 1115 375"/>
+      <path d="M156 424C220 306 205 177 317 125S472 153 497 275 649 424 735 288 801 201 874 245 1000 349 1120 361"/>
+    </g>
+    <g stroke="#26352e" stroke-width="2.35" opacity=".86">
+      <path d="M-26 187C93 141 159 248 265 218S405 83 498 123 574 312 680 288 799 153 889 183 1018 270 1146 224"/>
+      <path d="M235 -18C185 85 329 92 352 182S253 338 359 420"/>
+      <path d="M731 -20C645 71 753 166 716 248S576 334 610 425"/>
+      <path d="M1003 -20C1016 75 872 115 930 219S1041 298 1000 420"/>
+    </g>
+    <g stroke="#a04731" stroke-width="2.5">
+      <path d="M-10 226C123 269 208 106 303 88S465 227 550 194 596 58 695 69 828 286 940 296 1031 180 1130 169"/>
+      <path d="M18 363C176 380 260 323 299 278S339 242 379 258 422 337 504 348 635 270 699 273 774 364 868 348 998 317 1128 362"/>
+    </g>
+  </g>
+  <g fill="#f1eee3" stroke="#26352e" stroke-width="1.5">
+    <circle cx="265" cy="218" r="4.5"/><circle cx="498" cy="123" r="4.5"/><circle cx="680" cy="288" r="4.5"/><circle cx="889" cy="183" r="4.5"/>
+  </g>
+  <g fill="#a04731"><circle cx="303" cy="88" r="4"/><circle cx="550" cy="194" r="4"/><circle cx="695" cy="69" r="4"/><circle cx="940" cy="296" r="4"/></g>
+  <path d="M24 23h34m-34 0v34M1096 23h-34m34 0v34M24 377h34m-34 0v-34M1096 377h-34m34 0v-34" stroke="#6f7668" stroke-width="1" fill="none"/>
+</svg>

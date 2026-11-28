@@ -1,8 +1,8 @@
 # Observatory
 
-The observatory is a static GitHub Pages site: [open the board](https://qu-reeds.github.io/asoc-autom/). Its canonical source is [docs/index.html](../docs/index.html). It uses plain HTML, CSS, SVG and a small amount of vanilla JavaScript to read public GitHub data and refresh the display. No build step, backend, local server, credentials, or external libraries are needed.
+The observatory is a static page within the Zensical site: [open the board](https://qu-reeds.github.io/asoc-autom/observatory/live.html). Its canonical source is [docs/index.html](https://github.com/qu-reeds/asoc-autom/blob/master/docs/index.html). It uses plain HTML, CSS, SVG and a small amount of vanilla JavaScript to read public GitHub data and refresh the display. No build step, backend, local server, credentials, or external libraries are needed.
 
-One-time repository setup (if Pages is not yet enabled): Settings → Pages → Build and deployment → Deploy from a branch → master → /docs → Save. GitHub then publishes the site from that directory. Future changes to the page on master deploy automatically. The live data comes directly from GitHub, not from the Pages build, so updating a run record does not require a successful site rebuild to see the new state.
+The website build copies the board unchanged to observatory/live.html. Set Settings → Pages → Source → GitHub Actions for the full Zensical site. The former master /docs branch deployment remains a fallback until that switch. The live data comes directly from GitHub, not from the Pages build, so updating a run record does not require a successful site rebuild to see the new state.
 
 Refresh defaults to five minutes to respect anonymous API limits. Auto selects the flux outcome branch when published, otherwise the most recently updated open PR; select the actual branch manually if needed. Current flux state is read from master, research from the chosen branch. Session counts are never inferred from lease files. Charts use only observations in the current browser visit. Unknown or unreadable data is not a zero.
 
