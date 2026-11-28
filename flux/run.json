@@ -10,13 +10,13 @@
     "claude_ceiling": 49
   },
   "attempts": 30,
-  "archived": 20,
-  "unarchived": 10,
+  "archived": 29,
+  "unarchived": 1,
   "blocked": 0,
   "outcome_branch": "claude/flux-flux-5fbe09f6",
   "started_at": "2026-11-28T18:41:00Z",
   "deadline": "2026-11-28T19:11:00Z",
-  "reason": "allowance exhausted (30/30 attempts) at 19:02Z; recruitment stopped; custody-only sweeps until 20:41Z",
+  "reason": "draining; 29 archived, 1 working (holds signals-and-midpoints); integrated at 19:1x; two merge-wrong-base incidents from custodian's preflight merges (shallow clone, now unshallowed)",
   "started": 30,
-  "updated_at": "2026-11-28T19:02:51Z"
+  "updated_at": "2026-11-28T19:09:58Z"
 }
