@@ -9,14 +9,14 @@
     "check_minutes": 5,
     "claude_ceiling": 49
   },
-  "attempts": 20,
-  "archived": 10,
-  "unarchived": 10,
+  "attempts": 21,
+  "archived": 20,
+  "unarchived": 0,
   "blocked": 0,
   "outcome_branch": "claude/flux-flux-5fbe09f6",
   "started_at": "2026-11-28T18:41:00Z",
   "deadline": "2026-11-28T19:11:00Z",
-  "reason": "checkpoint 18:53: live cap 10; next check 18:59Z",
+  "reason": "checkpoint 18:59: 20 archived, integrated at b22f5a2; admitting 21",
   "started": 20,
-  "updated_at": "2026-11-28T18:53:33Z"
+  "updated_at": "2026-11-28T19:00:10Z"
 }
