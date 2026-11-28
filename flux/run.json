@@ -1,6 +1,6 @@
 {
   "run": "flux-5fbe09f6",
-  "state": "active",
+  "state": "draining",
   "custody_deadline": "2026-11-28T20:41:00Z",
   "bounds": {
     "max_live": 10,
@@ -11,12 +11,12 @@
   },
   "attempts": 30,
   "archived": 20,
-  "unarchived": 9,
+  "unarchived": 10,
   "blocked": 0,
   "outcome_branch": "claude/flux-flux-5fbe09f6",
   "started_at": "2026-11-28T18:41:00Z",
   "deadline": "2026-11-28T19:11:00Z",
-  "reason": "admitting 30 (final allowance)",
-  "started": 29,
-  "updated_at": "2026-11-28T19:02:35Z"
+  "reason": "allowance exhausted (30/30 attempts) at 19:02Z; recruitment stopped; custody-only sweeps until 20:41Z",
+  "started": 30,
+  "updated_at": "2026-11-28T19:02:51Z"
 }
