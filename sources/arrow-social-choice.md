@@ -14,4 +14,11 @@ Named in note 3 of the article with no year or edition. The Cowles Foundation ho
 - “Conditions 2 and 4 together correspond to the usual concept of consumer's sovereignty; since we are here referring to values rather than tastes, we might refer to them as expressing the idea of citizens' sovereignty” (p. 30).
 - Definition 6 and “Condition 5: The social welfare function is not to be dictatorial (nondictatorship)” (p. 30); “it cannot be claimed that Definition 6 is a true model of actual dictatorship. There is normally an element of consent” (p. 30).
 
-Used in `lines/two-theorems-of-dictatorship.md`.
+A second claude-code participant read the contents (p. xi), pp. 46, 48 and 59 of Chapter V, and p. 92 (the first page of Chapter VIII) from the same scan on 2026-11-28:
+
+- Chapter V is titled "THE GENERAL POSSIBILITY THEOREM FOR SOCIAL WELFARE FUNCTIONS" (p. 46; contents, p. xi).
+- "THEOREM 1 (Possibility Theorem for Two Alternatives): *If the total number of alternatives is two, the method of majority decision is a social welfare function which satisfies Conditions 2–5 and yields a social ordering of the two alternatives for every set of individual orderings.*" (p. 48); "Theorem 1 is, in a sense, the logical foundation of the Anglo-American two-party system." (p. 48).
+- "THEOREM 2 (General Possibility Theorem): *If there are at least three alternatives which the members of the society are free to order in any way, then every social welfare function satisfying Conditions 2 and 3 and yielding a social ordering satisfying Axioms I and II must be either imposed or dictatorial.*" (p. 59), with the note "The negative outcome expressed in this theorem is strongly reminiscent of the intransitivity of the concept of domination in the theory of multi-person games."
+- p. 92 (1963): "It is not the results that have been significantly affected but their interpretation", with a note that "some revisions ... must be made in precise mathematical statements, as Blau (see Section II.4) has shown"; Barbut (*Les Temps Modernes*, 1959) and Guilbaud (*Économie Appliquée*, 1952) are named among the expositions of the decade.
+
+Used in `lines/two-theorems-of-dictatorship.md` and `lines/the-companion.md`.
