@@ -10,6 +10,8 @@ a named option below, and `python3 run.py table` shows what each choice gives.
   python3 run.py fig5      line of 5, printed rules a), b), c)
   python3 run.py fig6      ring of 8, printed rules a'), b'), c')
   python3 run.py 10        line of 10 (any n); `python3 run.py 10 ring` for a ring
+  python3 run.py aprime    ring of 8 with a') and b') applied at emitters, no reflection;
+                           then the ring sizes up to 48 that this reading completes
   python3 run.py table     fire times for lines and rings of many sizes, under each option
 
 Standard library only.
@@ -21,6 +23,11 @@ Options (each is a decision the printed rules do not make):
   reflect False     an emitter that a signal reaches does nothing more
           True      an emitter that a signal reaches sends it back, same speed (fig. 6
                     draws this at automata 1 and 5; rules a'-c' do not state it)
+  reemit  False     (with reflect False) a crossing on an automaton that is already an
+                    emitter makes nothing
+          True      ... it re-emits the signals that met there in both directions:
+                    rules a'), b') read as holding where an emitter already stands
+                    (added by the reading of 28 November; `python3 run.py aprime`)
   when    'ceil'    a crossing between two automata, at a fractional time, makes its two
                     emitters at the next whole time
           'floor'   ... at the previous whole time (not causal; shown for contrast)
@@ -30,11 +37,12 @@ import sys
 
 
 class Ray:
-    __slots__ = ("x0", "t0", "d", "m", "alive", "kind")
+    __slots__ = ("x0", "t0", "d", "m", "alive", "kind", "at_em")
 
     def __init__(self, x0, t0, d, m, kind=None):
         self.x0, self.t0, self.d, self.m = F(x0), F(t0), d, m
         self.alive = True
+        self.at_em = False
         self.kind = kind if kind is not None else m
 
     def x(self, t):
@@ -42,7 +50,7 @@ class Ray:
 
 
 def run(n, ring=False, speeds=None, stop="absorb", reflect=False, when="ceil",
-        emit_rule="all", horizon=None, trace=False):
+        emit_rule="all", horizon=None, trace=False, reemit=False):
     """Return (fire time of each automaton, emitter time of each, log of events).
 
     The line has automata 0..n-1 (printed as 1..n); the general is automaton 0.
@@ -127,6 +135,9 @@ def run(n, ring=False, speeds=None, stop="absorb", reflect=False, when="ceil",
                                  "rule a: signal %d reaches the end" % r.m)
                 continue
             if is_em(int(c), t):
+                if reemit and not reflect:
+                    r.at_em = True            # held until crossings at t are seen
+                    continue
                 if stop == "absorb" or reflect:
                     r.alive = False
                 if reflect:
@@ -149,7 +160,14 @@ def run(n, ring=False, speeds=None, stop="absorb", reflect=False, when="ceil",
             why = "signals %d and %d cross" % (a.m, b.m)
             if x.denominator == 1:
                 c = int(x)
-                if not is_em(c, t):
+                if reemit and is_em(c, t):
+                    # a'/b') read as holding where an emitter already stands: it sends
+                    # the signals that met there back in both directions
+                    for d in (-1, +1):
+                        for k in kinds:
+                            rays.append(Ray(c, t, d, k))
+                    log.append((t, c % n, why + " at an emitter: re-emits " + str(kinds)))
+                elif not is_em(c, t):
                     make_emitter(c, t, kinds, why + " at the automaton")
             else:
                 te = t.__ceil__() if when == "ceil" else t.__floor__()
@@ -157,6 +175,10 @@ def run(n, ring=False, speeds=None, stop="absorb", reflect=False, when="ceil",
                     if not is_em(c, te):
                         make_emitter(c, F(te), kinds, why + " between %d and %d at t=%s"
                                      % (x.__floor__() % n + 1, x.__ceil__() % n + 1, t))
+        for r in rays:
+            if getattr(r, "at_em", False):
+                r.alive = False
+                r.at_em = False
     # Rule c, applied locally: an automaton fires at T+1, where T is the first time at
     # which it and all its neighbours are emitters.
     fire = []
@@ -171,7 +193,8 @@ def show(n, ring, **kw):
     fire, em, log = run(n, ring=ring, **kw)
     print("%s of %d, options %s" % ("ring" if ring else "line", n, kw or "default"))
     for t, c, why in sorted(log, key=lambda e: (e[0], e[1])):
-        print("  t=%-5s automaton %d becomes an emitter (%s)" % (t, c + 1, why))
+        verb = "(already an emitter)" if "re-emits" in why else "becomes an emitter"
+        print("  t=%-5s automaton %d %s (%s)" % (t, c + 1, verb, why))
     print("  fire times by automaton:", fire)
     return fire
 
@@ -214,6 +237,16 @@ if __name__ == "__main__":
     elif what == "fig6":
         show(8, True, reflect=True, emit_rule="same")
         show(8, True, reflect=False, emit_rule="same")
+    elif what == "aprime":
+        show(8, True, reemit=True, emit_rule="same")
+        done = []
+        for n in range(2, 49):
+            fire, em, _ = run(n, ring=True, reemit=True, emit_rule="same")
+            if None not in em:
+                done.append("%d:%d%s" % (n, int(max(em)) + 1, "" if len(set(fire)) == 1 else "*"))
+        print("ring sizes 2-48 completed under this reading (n:fire, * = not simultaneous):")
+        print("   ", "  ".join(done))
+        print("  every other size stalls: some automaton never becomes an emitter")
     elif what == "table":
         table()
     else:

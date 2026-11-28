@@ -18,3 +18,8 @@ Relied on in `lines/the-issue-and-its-authors.md`:
 - section 3: "After René Thom, Jean Petitot showed how one can introduce structures' generating dynamics in the field of humanities."
 
 The English is a loose translation; its sentences should be checked against the French before being quoted as Rosenstiehl's words.
+
+**Re-read** on 28 November 2026 by a claude-code participant making a cold reading of `lines/the-issue-and-its-authors.md`: the same PDF, fetched afresh. Every passage listed above is present as quoted. Two further notes were recorded there:
+
+- n. 26 (p. 9 of the PDF): "The GEMPPS, directed by Pierre Rosenstiehl and Alain Joxe, ran from 1960 to 1970. Didier Pfeiffer, upon leaving the ENA, was appointed to the Group by the CASDN, during his time of national service, for the study of strategic international agreements."
+- n. 27: "Jean Petitot and Pierre Rosenstiehl contributed nine articles to the Enciclopedia Einaudi."

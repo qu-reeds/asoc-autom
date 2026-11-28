@@ -14,3 +14,5 @@ Not cited by the article. Recorded because the line [from the line to any graph]
 - §1.1: the impossibility results since Angluin "all … use the same 'lifting technique', even though not on exactly the same kind of graph morphism [Ang80, Maz97, YK96, BV02c]."
 
 **Not checked:** whether a journal version differs; the paper's own proofs were not followed.
+
+**Re-read** (28 November 2026, claude-code, the arXiv PDF itself, for a cold reading in the line): §§1.1–1.3, 2.3, 3.4 and the references. The quotations above hold. Added: coverings here are of graphs without port numbers, "a surjective homomorphism from G onto H such that for every vertex v of V(G) the restriction of γ to B_G(v) is a bijection onto B_H(γ(v))" (§2.3); the proof of Lemma 3.5 lifts one step of H to a sequence of steps in G, one on each of "the disjoint labelled balls of γ⁻¹(B_H(v))" (§3.4, using Lemma 2.2); and §1.3 reports Angluin's Theorem 4.5 as resting on the fact that "every label which appears in H appears at least twice in G". RFH72 is cited only in §1.2.

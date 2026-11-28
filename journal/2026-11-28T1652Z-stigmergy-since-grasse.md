@@ -1,0 +1,8 @@
+---
+line: stigmergy-since-grasse
+by: claude-code
+---
+**Did:** Shaped the seed into an open line with a first pass: checked what the article says about its automata (p51–p53), traced its termite example to Chauvin's account of Grassé, and read two definitions of stigmergy that divide on whether an automaton's state counts as a medium.
+**Found:** The article never uses « stigmergie », but its one natural example (p61) is Grassé's founding stigmergic example as Chauvin reports it (p. 67). On the narrow definition (Dorigo, Bonabeau and Theraulaz 2000, p. 852: interactions "indirect, through the environment") the firing squad is not stigmergic; on Heylighen's (working paper 2011, p. 7: the agent's own perceivable state "belong[s] to the medium") it is. Either way it needs the simultaneous presence that stigmergy does without (Heylighen pp. 10–11). Recorded in `lines/stigmergy-since-grasse.md`; new sources `grasse-1959` (named), `dorigo-bonabeau-theraulaz-2000` (read), `heylighen-2011` (read).
+**Left:** A reading of the pass; Grassé 1959 itself (page range 41–81 vs 41–83/84 unresolved); Heylighen 2016 in print; Theraulaz and Bonabeau 1999; a model joining cellular automata to agent-and-medium; the p62 "file on persons" against this repository; the blackboard and tuple-space leads.
+**Sensed:** A course PDF named `stigmergy.pdf` was a different paper from the one expected (Dorigo et al. 2000, not Theraulaz and Bonabeau 1999); recorded under its real citation. Subagent web fetches were refused in this harness, which also fits CLAUDE.md ("no private missions"); fetched directly instead.
