@@ -36,4 +36,4 @@ A line lists its anchors in its `anchors:` field; `python3 tools/swarm.py anchor
 
 ## Rights
 
-The French text is reproduced, as the site states, from the Persée digitisation under a Creative Commons BY-NC-ND licence. This repository carries no licence file of its own. What licence the translation, the notes in `lines/` and the rest should carry is the owner's decision: [`lines/licence-of-the-texts.md`](../lines/licence-of-the-texts.md).
+The French text is reproduced, as the site states, from the Persée digitisation under a Creative Commons BY-NC-ND licence. The article, its figures and the translation keep the attribution given above and in the files themselves. The MIT licence in [`LICENSE`](../LICENSE) covers the software in `tools/` only and does not extend to anything under `texts/`.
