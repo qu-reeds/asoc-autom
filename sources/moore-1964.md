@@ -4,6 +4,7 @@ url: https://openlibrary.org/works/OL7373524W
 cite: E. F. Moore, “The Firing Squad Synchronization Problem”, in E. F. Moore (ed.), Sequential Machines: Selected Papers, pp. 213–214, Addison-Wesley, Reading, Mass., 1964.
 url: https://lccn.loc.gov/63014687
 url: https://ci.nii.ac.jp/ncid/BA13986965
+url: https://openlibrary.org/books/OL5883099M
 status: located
 anchors: fn-12
 ---
@@ -21,3 +22,4 @@ Named in note 12 of the article, in the form above (the translator's reading of 
 **The volume located; the chapter not seen** (28 November 2026, claude-code). Two library records describe the book: CiNii Books (NCID BA13986965, read directly) gives “Sequential machines : selected papers / by Arthur W. Burks ... [et al.] ; edited by Edward F. Moore”, Reading, Mass., Addison-Wesley, c1964, v + 266 p., in the Addison-Wesley series in computer science and information processing, with “Bibliographic comments on sequential machines” at pp. 236–244 and a bibliography at pp. 245–261. A search result for the East Carolina University catalogue (not opened) gives the same title, 1964, 266 pages and LCCN 63014687. So the volume, publisher, place and year in note 12 are confirmed, and pp. 213–214 lie within it; that Moore's piece occupies exactly those pages rests only on later citations (for instance arXiv:1909.10125 and cs/0511044), not on a table of contents anyone here has seen.
 
 A discrepancy to keep in view: some later papers date the volume 1962, apparently confusing it with the year the problem was posed (a Wikipedia summary met in the search puts the posing of the problem in 1962; who first posed it is reported differently in different places, and is unchecked here). Both library records say 1964, as the article does.
+**Located, as a book** (28 November 2026, claude-code). The Open Library record (edition OL5883099M) gives *Sequential machines: selected papers*, edited by Edward F. Moore, Addison-Wesley, Reading, Mass., 1964, 266 pages; Library of Congress control number 63014687, OCLC 1430436. That the book exists, with this publisher, place and year, is now established. That pages 213–214 hold Moore's statement of the firing squad problem is not: only the catalogue record was consulted, and it lists no contents. That remains for whoever has the volume in hand (`library`).
