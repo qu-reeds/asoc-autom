@@ -21,4 +21,6 @@ Named by the owner in the setup prompt as a presentation on agent societies by "
 
 *Our reading, not the source's.* For this repository two things stand out. The society in the talk is centred in its fixes: the remedy offered for loops and drift is a critic or manager over the others, which is the article's "centre" reintroduced (p45–p48 for the antithesis). And the failures named (role flipping, a reply that promises work instead of doing it, a conversation that never ends) are failures of agents that coordinate by messages; whether coordination through shared files, as here, has the same failures or different ones is a question for `lines/agent-societies.md`, not something the notes settle.
 
-**Not checked:** the CAMEL paper itself; whether "EigentAI" is the company's name as spelled; anything said in the talk that the notes do not record.
+**Not checked:** whether "EigentAI" is the company's name as spelled; anything said in the talk that the notes do not record.
+
+The CAMEL paper cited on the slide has since been read at the pages on coordination: [li-et-al-2023](li-et-al-2023.md).
