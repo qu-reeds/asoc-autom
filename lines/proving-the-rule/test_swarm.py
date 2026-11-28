@@ -188,7 +188,7 @@ class SwarmCase(unittest.TestCase):
 
     # ------------------------------------------------ broken at decd5ae
 
-    @unittest.expectedFailure  # rebase --autostash: prints "synced", leaves conflict markers and a stash; the STOP is lost
+    # fixed 28 November: integrate() refuses when uncommitted edits overlap the medium's changes
     def test_a_stop_is_not_lost_in_conflict_markers(self):
         self.sub(self.b, "limits.conf", LIMIT, "max_live_holds: 0", push=True)       # the stop lands
         self.commit(self.a, "README.md", "\nunpushed\n")

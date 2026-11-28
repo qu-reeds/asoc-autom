@@ -718,12 +718,23 @@ def integrate() -> tuple[bool, str]:
     behind = git("rev-list", "--count", f"HEAD..origin/{b}")[1]
     if behind in ("", "0"):
         return True, "up to date"
+    # An uncommitted edit to a file the medium also changed would come back from the autostash as
+    # conflict markers while rebase still exits 0, and a stop that had just landed would be lost in
+    # them (lines/proving-the-rule/raced.md, first finding). Refuse before touching anything.
+    mine = set(git("diff", "--name-only", "HEAD")[1].splitlines())
+    theirs = set(git("diff", "--name-only", f"HEAD...origin/{b}")[1].splitlines())
+    if mine & theirs:
+        return False, ("you have uncommitted changes to " + ", ".join(sorted(mine & theirs))
+                       + ", which the medium has changed too. Nothing was changed. "
+                       "Commit them (or set them aside), then run this again")
     ahead = git("rev-list", "--count", f"origin/{b}..HEAD")[1]
     if ahead in ("", "0"):
         rc, _, err = git("merge", "--ff-only", "--quiet", f"origin/{b}")
         return rc == 0, "fast-forwarded" if rc == 0 else f"cannot fast-forward: {err[:200]}"
     rc, _, _ = git("rebase", "--autostash", "--quiet", f"origin/{b}")
     if rc == 0:
+        if git("diff", "--name-only", "--diff-filter=U")[1]:   # never report success into conflict markers
+            return False, "the rebase left conflict markers (see git status, git stash list). Resolve by hand, then sync again"
         return True, "rebased onto the medium"
     git("rebase", "--abort")
     rc, _, err = git("merge", "--no-edit", "--quiet", f"origin/{b}")
