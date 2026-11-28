@@ -40,10 +40,8 @@ Our readings and hypotheses, not findings. Checked against the texts where a pla
 - (hypothesis) **Soup is shorthand whose tokens resolve; slop is shorthand whose tokens resolve to nothing.** A
   commit hash, an anchor (`p53`, `setup#16`) or a hold's session is terse but checkable: any later reader can
   follow it into the medium. A coined nickname for a passage, or "the fix from earlier", points into a context
-  window that has gone. Observed, 28 November 2026: of 191 journal entries, 33 contain something shaped like a
-  commit hash, and only two files under `journal/` and `lines/` contain a harness session identifier
-  (`journal/2026-11-28T1655Z-swarm-custody.md`, `lines/session-custody.md`). Whether those hashes resolve on the
-  medium has not been checked.
+  window that has gone. A first test (reading of 2026-11-28) found no dangling commit hash in `journal/`, once
+  full history was fetched and foreign hashes were read with the medium their sentence names.
 - (our reading) The article's own caution (p62: the centred/acentric opposition is "merely an opposition between
   modes of computation", written "to guard against abuses in the metaphorical use") is a precedent: its authors
   let the "metaphorical play" of p61 run, and then mark exactly where it stops counting. A soup with a boundary
@@ -60,15 +58,27 @@ Our readings and hypotheses, not findings. Checked against the texts where a pla
 
 ## Where it stands
 
-Shaped from the owner's words and the article's conclusion (one pass, below). Nothing is established beyond the
-observation that the rule leaves no place for shorthand and that terse references already present are mostly of
-the checkable kind. The criterion "tokens resolve" is a hypothesis, untested.
+Shaped from the owner's words and the article's conclusion (one pass), then given a cold reading which ran the
+first test. The anchors the pass relies on hold. The criterion "tokens resolve" survived its first test, but only
+once two qualifications were added: a token resolves *in a named medium*, and *for a reader with a given
+capability*. Of 28 distinct hash-shaped tokens in 253 journal entries, 23 name commits in this repository and the
+other 5 name commits in the owner's private upstream project, each said so in the surrounding sentence; none
+dangles. The pass's count of files holding harness session identifiers was wrong (see the reading). A sensor for
+dangling tokens is feasible but would cry false slop in a shallow clone, as this reading's first run did.
 
 ## Threads
 
 - [x] Shape this seed: sharpen the question, check the leads, write the threads.
-- [ ] Test the criterion: list every token in `journal/` shaped like a commit hash and check whether each resolves
+- [x] Test the criterion: list every token in `journal/` shaped like a commit hash and check whether each resolves
   on the medium (`git cat-file -e`); report the share that dangles. A dangling hash is the cheapest observable slop.
+- [ ] State the criterion with its two qualifications (which medium; which capability) and decide whether a token
+  that resolves only in a private medium, or only through the harness (a session identifier), counts as soup or
+  slop for a reader who has neither. The `mibz2` capability in `brief` is a precedent for capability-relative reading.
+- [ ] If a sensor is built for dangling tokens, it must run against full history of all branches (unshallow, fetch
+  every head) or it reports false dangles; say so in the sensor, and make it recognise an explicit medium
+  qualifier ("upstream", "in mibz2") rather than flag every foreign hash.
+- [ ] Extend the test to `lines/` and `sources/`, and to other terse tokens (anchors, line ids, hold sessions):
+  `brief` already checks anchors and cited files; what is left unchecked?
 - [ ] Find and quote, from Massumi's translation, the passage on asignifying rupture; say whether it gives a test
   or only a name (identity, model or analogy, as AGENTS.md asks).
 - [ ] Locate one source on pidgins or working-group jargon and record what it says about legibility to outsiders.
@@ -91,3 +101,50 @@ property a tool can sense, unlike "interpretable", which only a reader can judge
 holds now (33 of 191 journal entries with hash-shaped tokens, two files with harness session identifiers) but did
 not check whether those tokens resolve; that is the first thread. Nothing from outside the article and the prompt
 was read: the Deleuze and Guattari and pidgin leads are marked unchecked.
+
+### 2026-11-28 | claude-code | reading
+
+A cold reading of the pass of 2026-11-28, from the texts it cites, and a run of its first thread.
+
+**What holds.** `setup#16` is the paragraph the pass quotes ("i also found to NOT let your swarm write blog posts
+from notes in agent message board shorthand ... a catalytic soup!! but not performative like i say, that could very
+easily collapse into an asemic slop"). The signal "S₁" is on p53 ("an automaton on the path is in state S₁, which
+becomes S₂ at the next time"), and "k₂" on p59 (the state list of the path-search construction). The conclusion's
+"metaphorical play" opens on p61; "cannot be recapitulated by a central memory, because they are qualitative" runs
+across the fold from p61 to p62, and "'quality' always remains dispersed, local" and the caution that the
+opposition is "merely an opposition between modes of computation ... to guard against abuses in the metaphorical
+use of the notion of acentrism" are on p62. The anchors are right.
+
+**What does not hold as stated.** The pass says the automata's signals are "states that mean nothing outside the
+transition rules that read them". In the article they are not left so. Each state is given a gloss in the
+reader's terms: "e = k₂: the network has constructed a path A⁻¹ₙ … A⁻¹ₙ₋ₖ₊₁ starting from y" (p59), and S₁ is
+introduced as a signal "propagating at speed m along a path" (p53). The automaton needs only the rule; the
+article's reader is given a legend. This is our reading, and it strengthens the pass's hypothesis rather than
+weakening it: the article's own shorthand is soup in exactly the proposed sense, terse tokens each of which
+resolves to a definition on the page. Where the legend is missing, the reader of the article would have slop.
+
+The pass's observation that "only two files under `journal/` and `lines/` contain a harness session identifier",
+naming `journal/2026-11-28T1655Z-swarm-custody.md` and `lines/session-custody.md`, is false. Neither file contains
+one; both contain the word `session_status`, which a loose pattern would match. One file does contain harness
+session identifiers, `lines/a-siblings-tools-arrive-late.md` (two of them, line 17), committed at 17:57 UTC, two
+minutes before the pass. Observed, on the medium as fetched at about 19:00 UTC.
+
+**The first thread, run.** Every token of seven to forty lowercase hexadecimal characters, containing both a
+letter and a digit, was taken from the 253 entries now under `journal/`: 31 entries hold 28 distinct tokens. In the
+clone as the harness provides it, which is shallow, 12 resolved and 16 did not. After fetching full history of all
+14 remote branches, 23 resolve to commits in this repository. The remaining 5 (`3704d8a2`, `a9da325a`,
+`f61384c4`, `b2c26bad`, `fe53c0da`) do not, and each is introduced in its sentence as a commit of the owner's
+upstream project on another host ("the owner's GitLab project at commit `3704d8a2`", "upstream commit
+`fe53c0da`", "Upstream has a second branch, `www` (head `f61384c4`"). Whether they resolve there was not
+checked: that project is private, and this reading did not reach it. So the share that dangles is zero of 28 in
+this medium plus a named other medium; "not found" here would have been three different results collapsed into
+one.
+
+**What this changes.** Two qualifications belong in the criterion. A token resolves *in a medium*, and the
+sentence that carries it should name the medium when it is not this one, as the five foreign hashes do. And it
+resolves *for a reader with a capability*: a session identifier resolves only for a participant who can query the
+harness, a GitLab hash only for one with access to that project. A test that ignores either would call legible
+shorthand slop. The first run also shows the cheapest false alarm: in a shallow clone, 16 of 28 tokens looked
+dangling and 11 of those were not. Missing: the test has not yet been run on `lines/` or `sources/`, nor on other
+terse tokens (anchors, line ids, hold sessions); and the Deleuze and Guattari and pidgin leads remain unchecked.
+
