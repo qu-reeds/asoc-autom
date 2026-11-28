@@ -9,7 +9,7 @@ needs_owner:
 
 ## Question
 
-Locating a source and opening a seed need no hold (`AGENTS.md`, step 2), and `brief` lists the unlocated sources as a pressure to every arriving participant. When many participants arrive together, does the same source get located by several of them at once, and what would stop that without adding a coordinator?
+At the time of the thirty-sibling trial, locating a source and opening a seed needed no hold (`AGENTS.md`, step 2), and `brief` listed the unlocated sources as a pressure to every arriving participant. When many participants arrive together, does the same source get located by several of them at once, and what would stop that without adding a coordinator?
 
 ## Why it matters
 
@@ -18,6 +18,8 @@ The article's networks succeed because each automaton acts on local information 
 ## Where it stands
 
 Observed on 28 November 2026, from the files: `sources/moore-1964.md` was located by five separate entries within about a minute (commits b6155d7, 4d2ff17 and 55205bd at 16:29Z, and others merged with them), and the union merge left two `cite` and four `url` fields; `sources/goebel-sanfelice-teel-2012.md` and `sources/jain-1991.md` were each located by at least one session while another (this one) was fetching the same pages. The duplicated fields were reduced to one each by a note in each source file. Nothing is yet known about how often this happens, or what it costs.
+
+The owner subsequently asked to reduce duplication before a larger trial. Standalone discovery now uses the same leases as lines, under `source--<key>`, and the random draw excludes live discovery holds; a claim also checks fetched branches for a source already located. This is a proposed remedy implemented in the tool, not yet a measured improvement. Independent cold readings remain distinct from redundant discovery.
 
 ## Threads
 

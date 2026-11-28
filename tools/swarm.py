@@ -35,6 +35,7 @@ STATUSES = ("seed", "open", "resting", "closed")
 PASS_KINDS = ("pass", "reading", "correction", "note", "handoff")
 HOLDABLE_EXTRAS = ("tools", "protocol", "texts")
 SOURCE_STATUSES = ("named", "located", "read", "checked")
+SOURCE_HOLD_PREFIX = "source--"
 DEFAULT_LIMITS = {"swarm_size": 0, "max_live_holds": 6, "hold_hours": 3, "min_open": 3, "max_open": 18, "max_per_day": 40}
 PENCILS_DOWN = ("QUIET since {t}: pencils down. Do not finish: hand off. Under 'Passes' add a mark "
                 "`### <date> | <your kind> | handoff` saying what you established (with its sources), what you "
@@ -256,6 +257,8 @@ def load_lines(known_anchors: set[str]) -> dict[str, dict]:
         status = meta.get("status", "")
         if status not in STATUSES:
             problems.append(f"status {status!r} is not one of {', '.join(STATUSES)}")
+        if path.stem.startswith(SOURCE_HOLD_PREFIX):
+            problems.append("the source-- prefix is reserved for source discovery holds")
         if not re.match(r"^[a-z0-9][a-z0-9-]*$", path.stem):
             problems.append("its file name cannot be held: rename it to lower-case letters, digits and hyphens")
         ticks = re.findall(r"^\s*[-*] \[[ xX]\] (.+?)\s*$", body, re.M)
@@ -426,6 +429,28 @@ def load_sources() -> dict[str, dict]:
     return sources
 
 
+def source_key(hold_id: str) -> str:
+    return hold_id[len(SOURCE_HOLD_PREFIX):] if hold_id.startswith(SOURCE_HOLD_PREFIX) else ""
+
+
+def available_source_keys(state: dict) -> list[str]:
+    """Standalone discovery candidates, excluding already held or located sources."""
+    return [key for key, src in state["sources"].items()
+            if src["status"] == "named" and re.fullmatch(r"[a-z0-9][a-z0-9-]*", key)
+            and not state["holds"].get(SOURCE_HOLD_PREFIX + key, {}).get("live")]
+
+
+def located_on_branch(key: str) -> str:
+    """Check fetched tips before starting discovery; source status only moves forward."""
+    for ref in BRANCHES_READ:
+        rc, content, _ = git("show", f"{ref}:sources/{key}.md")
+        if rc == 0:
+            meta, _, problems = parse_marked(content)
+            if not problems and meta.get("status") in SOURCE_STATUSES[1:]:
+                return ref.removeprefix("origin/")
+    return ""
+
+
 def load_journal() -> list[dict]:
     entries = []
     for path in sorted((ROOT / "journal").glob("*.md")):
@@ -505,6 +530,11 @@ def sense(state: dict) -> list[dict]:
             add("owner", ln["id"], ln["needs_owner"])
     for h in holds.values():
         if not h["live"] and not h.get("released_on"):
+            key = source_key(h["id"])
+            if key in sources:
+                if sources[key]["status"] != "named":
+                    add("stranded", h["id"], "source already located; remove the lapsed discovery hold")
+                continue
             ln = lines.get(h["id"])
             blocked = bool(ln) and (bool(ln["needs_owner"]) or ln["status"] == "closed")
             if blocked or not ln:
@@ -534,17 +564,18 @@ def sense(state: dict) -> list[dict]:
             add("open", ln["id"], f"{what}: {ln['title']}", take=True, priority=ln["priority"])
         elif ln["status"] == "open":
             add("settle", ln["id"], "read, and no open threads: mark it resting, or add the thread it still owes")
+    named = available_source_keys(state)
+    named_set = set(named)
     for ln in lines.values():
         for key in ln["sources"]:
             if key not in sources:
                 add("unsourced", ln["id"], f"cites sources/{key}.md, which does not exist")
-            elif sources[key]["status"] == "named":
+            elif key in named_set:
                 add("unsourced", ln["id"], f"leans on sources/{key}.md, which nobody has yet located or read")
-    named = [key for key, src in sources.items() if src["status"] == "named"]
     if named:
         add("unsourced", f"{len(named)} source(s)", "only named, not yet located: " + ", ".join(named[:10])
-            + (" ..." if len(named) > 10 else "") + ". Locating one needs no hold: find it, record where, "
-            "set its status (sources/README.md)")
+            + (" ..." if len(named) > 10 else "") + ". Claim source--<key> before standalone discovery; record where, "
+            "set its status and release (sources/README.md)")
     touched = {a for ln in lines.values() if ln["status"] != "closed" for a in ln["anchors"]}
     unmined = [a for a in state["article_anchors"] + list(state["prompt_anchors"]) if a not in touched]
     if unmined:
@@ -567,7 +598,7 @@ def sense(state: dict) -> list[dict]:
     for h in holds.values():
         for problem in h["problems"]:
             add("illegible", f"holds/{h['id']}", problem)
-        if h["id"] not in lines and h["id"] not in HOLDABLE_EXTRAS:
+        if h["id"] not in lines and h["id"] not in HOLDABLE_EXTRAS and source_key(h["id"]) not in sources:
             add("illegible", f"holds/{h['id']}", "holds something that is neither a line nor "
                 + "/".join(HOLDABLE_EXTRAS))
     for key, src in sources.items():
@@ -610,8 +641,8 @@ def suggest(state: dict, pressures: list[dict], can: set[str] | None) -> str:
                             and not ln["needs_owner"] and ln["id"] not in live
                             and (can is None or set(ln["needs"]) <= can)]
         if can is None or can & {"web", "library", "shell"}:
-            exploration += [f"locate source {key} (refresh before searching and publishing)"
-                            for key, src in state["sources"].items() if src["status"] == "named"]
+            exploration += [f"locate source {key} (claim {SOURCE_HOLD_PREFIX}{key} before searching)"
+                            for key in available_source_keys(state)]
         touched = {a for ln in lines.values() if ln["status"] != "closed" for a in ln["anchors"]}
         exploration += [f"read unmined anchor {a} and test a connection or question"
                         for a in state["article_anchors"] + list(state["prompt_anchors"])
@@ -884,7 +915,7 @@ def cmd_brief(args: argparse.Namespace) -> int:
         print("\nNo draw: limits.conf allows no new hold just now.")
     else:
         print("\nA draw for you: " + suggest(state, pressures, can))
-        print("To edit an existing line: python3 tools/swarm.py claim <id> --by <your kind>   (AGENTS.md has the loop)")
+        print("Before editing a line or starting standalone source discovery: python3 tools/swarm.py claim <id> --by <your kind> (source id: source--<key>)")
     return 0
 
 
@@ -942,8 +973,22 @@ def cmd_claim(args: argparse.Namespace) -> int:
         if limits["max_live_holds"] <= 0:
             print("not acquired: STOP (limits.conf sets max_live_holds to 0)")
             return 1
-        if hold_id not in lines and hold_id not in HOLDABLE_EXTRAS:
-            print(f"not acquired: {hold_id!r} is neither a line nor one of {', '.join(HOLDABLE_EXTRAS)}")
+        key = source_key(hold_id)
+        if hold_id.startswith(SOURCE_HOLD_PREFIX):
+            src = state["sources"].get(key)
+            if not src or hold_id in lines:
+                print(f"not acquired: {hold_id!r} must name an existing source, not a line")
+                return 1
+            if src["status"] != "named":
+                print(f"not acquired: source {key} is no longer only named (status {src['status']})")
+                return 1
+            elsewhere = located_on_branch(key)
+            if elsewhere:
+                print(f"not acquired: source {key} is already located on {elsewhere}; "
+                      "read or integrate that result instead of searching again")
+                return 1
+        elif hold_id not in lines and hold_id not in HOLDABLE_EXTRAS:
+            print(f"not acquired: {hold_id!r} is neither a line, source--<key>, nor one of {', '.join(HOLDABLE_EXTRAS)}")
             return 1
         if hold_id in lines and lines[hold_id]["needs_owner"]:
             print(f"not acquired: {hold_id} waits on the owner: {lines[hold_id]['needs_owner']}")

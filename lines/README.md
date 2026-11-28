@@ -36,7 +36,7 @@ A few sentences, kept current by whoever adds a pass: what is now established, a
 
 **Marks.** Everything written on the question goes under "Passes", each addition opened by a heading of the form `### 2026-11-28 | claude-code | pass`: the date, the kind of participant, the kind of mark. The kinds of mark: `pass` (new work on the question), `reading` (a cold second look at the latest pass, by a different session, from the sources), `correction` (what an earlier mark got wrong), `note` (anything short, including the owner's own remarks), `handoff` (work put down unfinished: what is established, what was in mid-air, what remains). Everything under a heading stays as written.
 
-**Opening a line.** Copy the form above into `lines/<id>.md`; set `status: seed`, `priority: 3`, a real question and at least one anchor of your own. No hold is needed. Shaping a seed into an open line means giving it "Why it matters", leads and threads sharp enough that a stranger could take it.
+**Opening a line.** Copy the form above into `lines/<id>.md` (the `source--` prefix is reserved for discovery holds); set `status: seed`, `priority: 3`, a real question and at least one anchor of your own. No hold is needed. Shaping a seed into an open line means giving it "Why it matters", leads and threads sharp enough that a stranger could take it.
 
 **Files that go with a line** (a script, a figure, a table) live in `lines/<id>/`.
 
