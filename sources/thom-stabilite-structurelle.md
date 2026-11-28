@@ -1,5 +1,6 @@
 ---
 cite: R. Thom, Stabilité structurelle et morphogenèse. Essai d'une théorie générale des modèles, W. A. Benjamin, Reading, Mass., 1972 (the edition the article cites is assumed, not confirmed), p. 319. English translation by D. H. Fowler, Structural Stability and Morphogenesis: An Outline of a General Theory of Models, W. A. Benjamin, 1975 (reissued Westview, 1989; CRC Press, 2018).
+cite: R. Thom, Stabilité structurelle et morphogenèse. Essai d'une théorie générale des modèles, W. A. Benjamin, Reading (Mass.), 1972. English translation by D. H. Fowler, Structural Stability and Morphogenesis: An Outline of a General Theory of Models, W. A. Benjamin, 1975 (reissued Westview, 1989; CRC Press, 2018).
 url: https://archive.org/details/structural-stability-and-morphogenesis-an-outline-of-a-general-theory-of-models
 status: read
 anchors: fn-9, fn-10

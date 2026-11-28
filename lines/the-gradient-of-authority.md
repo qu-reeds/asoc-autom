@@ -43,6 +43,12 @@ A pass on fn-8 (28 November) read Milnor's *Morse Theory* and found note 8's the
 A cold reading of that pass (28 November) confirmed its Milnor pages and the non-degenerate case, corrected Remark 1's citation to Theorem 1, condition (3), of Milnor 1959 (which mentions no critical points), and found the degenerate case's Schoenflies step to assume what it needs, that ∂B is a sphere. A cone argument along the flow recovers the conclusion without doubling: B is the cone on ∂B, ∂B is a homotopy sphere, so B is a ball exactly when the Poincaré conjecture holds in dimension n − 1, classically so for the two- and three-dimensional bodies Thom means (our reasoning, unchecked by another session).
 
 Still open: the French edition of Thom, Peixoto, Berge; a second look at the cone argument. (A note of 28 November tidied this section and the threads, where a merge had kept both sides.)
+- The ball theorem of fn-8 is a standard result of Morse theory (Milnor, *Morse Theory*, 1963, Theorem 3.1 and the argument around Reeb's theorem): unchecked against that book.
+- Thom's "at least three-dimensional" for an ergodic structurally stable field without singularity rests on Peixoto's theorem (1962) that structurally stable flows on compact surfaces are Morse–Smale, and so have no ergodic part: unchecked.
+
+## Where it stands
+
+Thom's passage has been read in D. H. Fowler's English translation (1975; "as updated by the author"), pp. 318–319, §13.7 "The Structure of Societies", and set beside the article's French quotation (pass of 28 November). The quotation is faithful to the sense, with one clause absent ("particularly in troubled times"), and it stops one sentence short of a reservation of Thom's own: chiefless "military societies" are possible if the social body is at least three-dimensional. The passage on ideology, repression, shock waves and the organism analogy (p50, fn-11) is not the authors' own but a reworking, unquoted, of the next paragraph of Thom, with "social classes" turned into "levels". The step from gradient flow to tree (p49) is incomplete as printed: a gradient forbids closed trajectories, which in the discrete picture gives a graph without *circuits* (the French word), not a tree; the tree comes from Thom's rule that each follows *the* nearest individual uphill, which the article states only later, as its first observation. The French edition's page has not been checked.
 
 ## Threads
 
@@ -62,6 +68,14 @@ Still open: the French edition of Thom, Peixoto, Berge; a second look at the con
 - [ ] For `translation-notes.md` (needs its hold): *sans circuits* (p49) rendered "without cycles" (that line already records *circuit* at p50); the two-for-three slip at p50; and "en « catastrophe »" inside the mosquito quotation against "« catastrophiquement »" in the authors' sentence, both rendered "catastrophically".
 - [ ] Thom's own regulation of a hierarchy is "the conscience of the individual" and "the laws and repressive organisms"; the article makes it "ideology" and "repression", and Thom's social classes become levels of command. Is the change of word a change of claim?
 - [ ] Get Berge's *Graphes et hypergraphes* in hand and check the *circuit*/*cycle* lead on which both passes and the reading depend.
+- [x] "Delays in the transmission of directives" (p49): what is claimed, and is it argued? (Asserted, in Thom as in the article; see the pass.)
+- [x] Locate Thom's page; record it in `sources/` with the wording checked. (English edition, pp. 318–319; `sources/thom-stabilite-structurelle.md`.)
+- [ ] Locate the 1972 French edition (W. A. Benjamin) and check p. 319 word for word: does it carry "particularly in troubled times", and the sentence on chiefless societies? Fowler's translation is "as updated by the author", so the two may differ.
+- [ ] The three observations on trees (p49–p50) and the four on clouds (p50) as one comparison; observation I is where the tree's "one superior" actually enters.
+- [ ] What the three properties of an acentric system (p50–p51) change in that comparison. Note that both languages announce two ("à un double titre", "in two respects") and list three.
+- [ ] Check the leads on Milnor and Peixoto, and say whether Thom's chiefless society (an ergodic field on a three-dimensional body) is a continuous cousin of the acentric network, or something else.
+- [ ] For `translation-notes.md` (needs its hold): "sans circuits" (p49) rendered "without cycles", where Berge's French distinguishes the directed *circuit* from the *cycle*; and the two-for-three slip at p50.
+- [ ] Thom's own regulation of a hierarchy is "the conscience of the individual" and "the laws and repressive organisms"; the article makes it "ideology" and "repression". Is the change of word a change of claim?
 
 ## Passes
 

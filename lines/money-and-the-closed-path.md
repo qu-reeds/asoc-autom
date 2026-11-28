@@ -3,6 +3,9 @@ title: Money and the closed path: the circulation a gradient society needs
 status: open
 priority: 3
 anchors: p49, p50
+status: seed
+priority: 3
+anchors: p49
 needs: web
 needs_owner: 
 ---
@@ -60,3 +63,14 @@ From (3), in the discrete case: if the social body's channels form a tree, money
 **Correspondences.** Thom's money loop as a hybrid of two gradient flows closed by a jump: a *model*, with its assumptions stated (money as a point moving in the social body; the two legs on disjoint parts of the path; the share-out instantaneous). The hurricane as a non-gradient field: an *analogy*; it breaks in that Thom gives no field at all, only an image. The tree's reused edges: an *identity* (a graph fact), given that the channels are a tree.
 
 **What was not done.** The French text was not seen: one web search found nothing (recorded under "Leads"). The switched-systems lead was not checked. `the-gradient-of-authority` and `two-theorems-of-dictatorship` were not edited.
+## Leads
+
+## Where it stands
+
+Nothing yet.
+
+## Threads
+
+- [ ] Read Thom's paragraph on money in full, and in French if the 1972 edition can be found (`sources/thom-stabilite-structurelle.md`).
+
+## Passes
