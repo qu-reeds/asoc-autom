@@ -11,4 +11,6 @@ The newspaper article usually named as the start of the French controversy of 19
 
 That tertiary source is the French Wikipedia article « SAFARI (projet informatique) », read the same day. It says, without our having checked any of it against a primary source: that INSEE announced the project in its review in March 1970; that a television report of July 1972 presented it as a « mise en fiches » of the population; that *Le Monde* printed a critical article by Jean-Pierre Clerc in November 1972; that Boucher's article of 21 March 1974 described the Ministry of the Interior's interest in using the identifier to bring together its own files; and that the Prime Minister suspended the project on 29 March 1974. The last date agrees with the Tricot report (`tricot-1975.md`, p. 55), which is the only one of these statements confirmed here.
 
+A witness of 1976 confirms the month and the sense of the headline, not its wording: Vitalis writes that *Le Monde* « en mars 1974, dans un titre particulièrement suggestif, devait associer » SAFARI « à la chasse aux... français » (`vitalis-1976.md`, pp. 1–2). A second attempt on 28 November 2026 met the same refusal of automated traffic, and it was not worked round.
+
 To advance this record: read the article in a library copy or the newspaper's archive, and record what it says about police files in its own words.

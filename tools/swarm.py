@@ -309,7 +309,7 @@ def load_lines(known_anchors: set[str]) -> dict[str, dict]:
     return lines
 
 
-def load_holds() -> dict[str, dict]:
+def load_holds(cross: bool = True) -> dict[str, dict]:
     holds: dict[str, dict] = {}
     hours = load_limits()["hold_hours"]
     for path in sorted((ROOT / "holds").glob("*")):
@@ -338,6 +338,71 @@ def load_holds() -> dict[str, dict]:
             "readable": readable,
             "problems": problems,
         }
+    return across_branches(holds) if cross else holds
+
+
+def across_branches(holds: dict[str, dict]) -> dict[str, dict]:
+    """Read the holds on every branch origin has, not only the medium's (lines/medium-and-authority).
+    A harness that confines a session to its own branch makes each branch a medium of its own, and a
+    hold there is invisible to `brief` elsewhere until it is merged. Each hold file was last written by
+    some commit C. A copy of it is superseded when some branch contains C but no longer carries that
+    session's hold there (it was released, or taken over, after C). What is left, live and not ours,
+    is held elsewhere: it counts as live here, and two sessions left on one line are a contest."""
+    refs = [r for r in git("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin")[1].split()
+            if r not in ("origin", "origin/HEAD")]
+    trees: dict[str, dict[str, dict]] = {"HEAD": {k: h for k, h in holds.items() if h["session"]}}
+    for r in refs:
+        found: dict[str, dict] = {}
+        for row in git("ls-tree", f"{r}:holds")[1].splitlines():
+            parts = row.split(None, 3)
+            if len(parts) == 4 and parts[1] == "blob" and parts[3] != "README.md":
+                meta, _ = parse_fields(git("cat-file", "-p", parts[2])[1])
+                found[parts[3]] = meta
+        trees[r] = found
+    writer: dict[tuple[str, str], str] = {}
+    contains: dict[str, set[str]] = {}
+
+    def superseded(hold_id: str, ref: str, session: str) -> str:
+        c = writer.setdefault((ref, hold_id), git("log", "-1", "--format=%H", ref, "--", f"holds/{hold_id}")[1])
+        if not c:
+            return ""
+        if c not in contains:
+            inside = set(git("branch", "-r", "--format=%(refname:short)", "--contains", c)[1].split())
+            if git("merge-base", "--is-ancestor", c, "HEAD")[0] == 0:
+                inside.add("HEAD")
+            contains[c] = inside
+        for other in contains[c]:
+            there = trees.get(other, {}).get(hold_id)
+            if other in trees and (there is None or there.get("session") != session):
+                return other
+        return ""
+
+    for hold_id, h in holds.items():
+        if h["live"] and h["session"]:
+            gone = superseded(hold_id, "HEAD", h["session"])
+            if gone:
+                h["live"], h["released_on"] = False, gone.replace("origin/", "")
+    t = now()
+    for r in refs:
+        for hold_id, meta in trees[r].items():
+            session, until = meta.get("session", ""), unstamp(meta.get("until", ""))
+            mine = holds.get(hold_id)
+            if not session or until is None or until <= t or (mine and mine["session"] == session):
+                continue
+            if superseded(hold_id, r, session):
+                continue
+            on = r.replace("origin/", "")
+            if mine and mine["live"]:
+                if mine.get("on") != on and session not in mine.setdefault("rivals", []):
+                    mine["rivals"].append(session)
+                    mine["problems"].append(
+                        f"CONTESTED: also held by {meta.get('by', 'unknown')} (session {session}) on {on}, "
+                        f"{meta.get('since', '?')} to {meta.get('until')}. Two holders at once: the later "
+                        "should release and say so in the journal")
+                continue
+            holds[hold_id] = {"id": hold_id, "by": meta.get("by", "unknown"), "session": session,
+                              "since": meta.get("since", ""), "until": meta.get("until", ""), "live": True,
+                              "readable": True, "problems": [], "on": on}
     return holds
 
 
@@ -431,7 +496,7 @@ def sense(state: dict) -> list[dict]:
         if ln["needs_owner"]:
             add("owner", ln["id"], ln["needs_owner"])
     for h in holds.values():
-        if not h["live"]:
+        if not h["live"] and not h.get("released_on"):
             ln = lines.get(h["id"])
             blocked = bool(ln) and (bool(ln["needs_owner"]) or ln["status"] == "closed")
             if blocked or not ln:
@@ -553,7 +618,11 @@ def fetch() -> bool:
     """True when origin was reached. A branch origin does not have yet counts as reached: a stale
     tracking ref for it (a harness can leave one in a fresh clone) is dropped, and the next push creates it."""
     b = branch()
-    rc, _, err = git("fetch", "--quiet", "origin", b)
+    # Every branch, not only ours: holds on other branches are read too (across_branches). A fresh clone
+    # in some harnesses has no other tracking refs, and reading only what is there would look like success.
+    rc, _, err = git("fetch", "--quiet", "--prune", "origin", "+refs/heads/*:refs/remotes/origin/*")
+    if rc != 0:
+        rc, _, err = git("fetch", "--quiet", "origin", b)
     if rc != 0 and "couldn't find remote ref" in err.lower():
         git("update-ref", "-d", f"refs/remotes/origin/{b}")
         return True
@@ -733,6 +802,8 @@ def checkpoint(state: dict) -> list[str]:
         elif hold["session"] != session:
             out.append(f"YOUR HOLD on {hold_id} was taken over by {hold['by']}. Stop working on it: what you "
                        "pushed is theirs to continue, and anything unpushed should wait for a hold of your own.")
+        elif hold.get("released_on"):
+            out.append(f"YOUR HOLD on {hold_id} was released on {hold['released_on']}: release it here too.")
         elif not hold["live"]:
             out.append(f"YOUR HOLD on {hold_id} lapsed at {hold['until']}: renew it before pushing more, or release it.")
     for path, why in manifest_mismatches():
@@ -778,7 +849,7 @@ def cmd_brief(args: argparse.Namespace) -> int:
     if live:
         print("\nHeld now:")
         for h in live:
-            print(f"  {h['id']} by {h['by']} until {h['until']}")
+            print(f"  {h['id']} by {h['by']} until {h['until']}" + (f" (on {h['on']})" if h.get("on") else ""))
     limits = state["limits"]
     if limits["max_live_holds"] <= 0 or len(live) >= limits["max_live_holds"] or tempo(limits)[0] == "quiet" \
             or today_count(state["journal"]) >= limits["max_per_day"]:
@@ -854,7 +925,8 @@ def cmd_claim(args: argparse.Namespace) -> int:
             return 1
         current = holds.get(hold_id)
         if current and current["live"]:
-            print(f"not acquired: {hold_id} is held by {current['by']} until {current['until']}")
+            print(f"not acquired: {hold_id} is held by {current['by']} until {current['until']}"
+                  + (f", on {current['on']}" if current.get("on") else ""))
             return 1
         if (ROOT / "holds" / hold_id).is_dir():
             print(f"not acquired: holds/{hold_id} is a folder. Remove it (git rm -r holds/{hold_id}), sync, claim again")
@@ -865,7 +937,7 @@ def cmd_claim(args: argparse.Namespace) -> int:
         if today_count(state["journal"]) >= limits["max_per_day"]:
             print(f"not acquired: the day's allowance of {limits['max_per_day']} contributions is spent (limits.conf)")
             return 1
-        existed = current is not None
+        existed = (ROOT / "holds" / hold_id).exists()
         hours = args.hours or limits["hold_hours"]
         write_hold(hold_id, args.by, session, hours)
         git("add", "--", f"holds/{hold_id}")
@@ -878,7 +950,10 @@ def cmd_claim(args: argparse.Namespace) -> int:
         if push():
             remember(hold_id, session)
             print(f"acquired {hold_id} | session {session} | until {load_holds()[hold_id]['until']}")
-            if existed:
+            if current and current.get("released_on"):
+                print(f"its previous holder released it on {current['released_on']}, not yet merged here: "
+                      "their marks may be there, so read that branch before you start")
+            elif existed:
                 print(f"this was a lapsed hold by {current['by']}: read what they pushed before you start, "
                       "and repeat nothing consequential that already landed")
             return 0
@@ -1072,7 +1147,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     #      identity or attribution into git metadata.
     broken += unpushed_problems()
     # 5. A hold says who holds it.
-    for h in load_holds().values():
+    for h in load_holds(cross=False).values():
         if not h["by"] or h["by"] == "unknown" or not h["session"]:
             broken.append(f"holds/{h['id']} does not say who holds it (by, session)")
     for line in dict.fromkeys(broken):

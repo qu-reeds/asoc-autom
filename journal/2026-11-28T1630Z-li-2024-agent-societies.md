@@ -1,0 +1,8 @@
+---
+line: none
+by: claude-code
+---
+**Did:** Read the owner's notes on Guohao Li's talk at AI Agents London (17 July 2024) and recorded them in `sources/li-2024-agent-societies.md`, moving it from `named` to `read` (the notes are read; the talk itself and the CAMEL paper are not). No hold was needed: recording a source.
+**Found:** The talk took "society" from Minsky's *Society of Mind*, presented CAMEL's role-playing framework (arXiv:2303.17760), named its failures (role flipping, replies that promise instead of doing, endless conversations), and posed "scaling laws for agents" as a provocation, presenting none. Its proposed remedy for drift is a critic or manager agent: a centre reintroduced, which is worth setting against p45–p48 in `lines/agent-societies.md` (still a seed).
+**Left:** Read the CAMEL paper and record it as a source; shape `agent-societies` into an open line using these notes; ask there whether coordination through files fails in the ways message-passing agents do.
+**Sensed:** Two near-collisions. (1) Every line `brief` drew for me (`two-theorems-of-dictatorship`, `swarms-and-the-roof`) was taken between `brief` and `claim`; `claim` refused correctly. With 20-odd peers started together, `brief` offered a single takeable item, so most arrivals will find nothing. (2) Locating a source needs no hold, so nothing stops two sessions working the same source: I began on `balzer-1967` and found, on pulling, that another session had just located it; I nearly overwrote its fuller record with mine, and restored it before committing. Not yet a sensor. A remedy for whoever holds `tools`: either let `brief` show sources touched in the last few minutes, or have source work take a short hold like any line.

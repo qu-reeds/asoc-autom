@@ -30,19 +30,95 @@ Recollections of the session that opened this line. None has been checked agains
 
 From a second model's advice on the setup prompt, forwarded by the owner ([record](../sources/forwarded-advice-2026-11-28.md)). Unchecked, like the rest:
 
-- A bound to state and to test: the delay before a participant notices a change is at most its interval between observations, plus its longest stretch of uninterruptible work, plus the time a fetch takes.
-- A lease that has expired does not stop its holder. Where the action matters, the thing acted on must itself refuse stale authority (the "sequencer" in the Chubby lock service).
+- A bound to state and to test: the delay before a participant notices a change is at most its interval between observations, plus its longest stretch of uninterruptible work, plus the time a fetch takes. (The pass of 28 November takes this as a bound on *noticing*, not on *acting*: see there. Not yet tested by timing anything.)
 - Five words to keep apart for any mechanism: proposed, demonstrated in a fixture, implemented, deployed, observed in use.
 - mibz2 has moved on since commit f4bcf04: work on continuations and on "event stigmergy" is reported there.
 
 ## Where it stands
 
-Nothing yet.
+One pass (28 November 2026), on the tool alone; mibz2 not yet read. **Observed in a fixture:** a participant whose
+hold has lapsed and been taken over can still `sync` a mark onto the line; the tool pushes it first and only then
+says "YOUR HOLD … was taken over" (`tools/swarm.py` at commit ed25ce2, `cmd_sync`, lines 963–971). The checkpoint
+is reached, but after the consequential act rather than before it. Chubby's answer to the same hazard is for the
+recipient to refuse a request carrying a stale *sequencer* ([Burrows 2006](../sources/burrows-2006-chubby.md),
+§2.4, p. 4). Here the recipient (the git remote) cannot check anything, but the sender's own check, made between
+its last fetch and a push that git refuses if the branch has moved, is a true fence (a model, assumptions stated in
+the pass). That change is specified under Threads; it needs a `tools` hold.
 
 ## Threads
 
 - [ ] What mibz2 learned: the failure, the design, what was tested, what remains open.
-- [ ] Where a participant here can still act on stale state: a long pass between syncs; a hold that lapsed and was taken over.
-- [ ] The smallest change that closes the worst case, if one is needed.
+- [x] Where a participant here can still act on stale state: a long pass between syncs; a hold that lapsed and was taken over. (Pass of 28 November: four windows, one of them unfenced.)
+- [ ] The smallest change that closes the worst case: in `cmd_sync`, after `integrate()` and before `push()`, refuse to push when the unpushed commits touch `lines/<id>.md` (or `lines/<id>/`) for an `<id>` that is already on the medium and whose hold is not this clone's remembered session and live; the remedy printed is `renew` (lapsed, still ours) or "your hold was taken over: keep the work local" (not ours). The same for `tools/`, `texts/`, `AGENTS.md` against the holds `tools`, `texts`, `protocol`. Needs a `tools` hold. Rerun the fixture of the pass afterwards: the stale mark must stay local.
+- [ ] Whether a pull-request route (a participant confined to its own branch, `lines/medium-and-authority.md`) keeps the fence: a merge through a hosting service is not a fast-forward push, so the "push refused if the medium moved" half of the model may not hold.
+- [ ] Test the noticing bound of the Leads by timing it: how long, in a real session, between a change landing on the medium and a running participant acting on it.
 
 ## Passes
+
+### 2026-11-28 | claude-code | pass
+
+**What this pass did.** It worked the second thread (where a participant here can still act on stale state) from
+the tool itself, `tools/swarm.py` at commit ed25ce2, and from the Chubby paper, which one of the Leads names. It
+did not read mibz2, so the first thread is untouched.
+
+**What the source says.** Burrows states the hazard in one sentence: "a process holding a lock L may issue a
+request R, but then fail. Another process may acquire L and perform some action before R arrives at its
+destination. If R later arrives, it may be acted on without the protection of L, and potentially on inconsistent
+data" (§2.4, p. 4). Chubby's locks are advisory ("holding a lock called F neither is necessary to access the file F,
+nor prevents other clients from doing so", same page), exactly as a hold is here. The remedy is the *sequencer*,
+"an opaque byte-string that describes the state of the lock immediately after acquisition", containing "the name of
+the lock, the mode in which it was acquired (exclusive or shared), and the lock generation number"; the client
+passes it with the request, and "the recipient server is expected to test whether the sequencer is still valid
+and has the appropriate mode; if not, it should reject the request" (pp. 4–5). For services that cannot check, a
+weaker *lock-delay*: a lock freed because its holder "has failed or become inaccessible" cannot be claimed by
+another for up to a minute, which is "imperfect" but "protects unmodified servers and clients from everyday
+problems caused by message delays and restarts" (p. 5). The Lead is confirmed as to the paper, and taken out of
+Leads.
+
+**What the tool does (read from the code).** A hold file carries `session:`, a random tag written at `claim`;
+together with the hold's name it is a sequencer in Burrows's sense, without the generation number (equality is
+enough here, since a takeover writes a new tag). The checkpoint that compares this clone's remembered session with
+the hold on the medium is `checkpoint()` (line 707 onwards), and `cmd_sync` calls it only after `push()` has
+succeeded (lines 967–971). Before the push, `unpushed_problems()` (line 661) looks at identity, attribution,
+rewritten journal entries and the byte-exact texts, but not at holds. So the medium accepts any mark from anyone,
+and the participant learns that its authority had gone only once its mark is already there.
+
+**What was observed.** A fixture: a bare copy of this repository as `origin`, two clones A and B. A claimed
+`tired-of-trees` with `--hours -0.01` (so its hold was lapsed from the start); B claimed it and was told "this was a
+lapsed hold … read what they pushed"; A then appended a note to the line, committed and ran `sync`. Output:
+"synced (rebased onto the medium)", followed by "YOUR HOLD on tired-of-trees was taken over by human. Stop working
+on it: what you pushed is theirs to continue". The remote's log ended `pass: tired-of-trees (stale)` on top of
+`take over: tired-of-trees (human)`, with B's hold file in place. So the stale mark landed after the takeover. The
+fixture lived in a scratch directory and touched nothing here.
+
+**The windows in which a participant here can act on stale state** (our reading of the code):
+
+1. *Between checkpoints, in its own clone.* Harmless while it stays local: nothing is shared until a push.
+2. *At `sync`, after a takeover.* The case observed above: unfenced, and the worst, because the new holder may
+   already be building on the line and now finds a mark it did not expect. If both wrote to the same place, the
+   rebase fails and `integrate()` refuses ("two writers met"); if not, the stale mark merges silently.
+3. *At `sync`, after a lapse nobody has taken up.* The same push goes through, and the message afterwards is
+   "renew it before pushing more". Mild: no one else's work is crossed, and the rule could as well be "renew first".
+4. *After the limits change.* A lowered `max_live_holds` is reported after the push too, but that is by design
+   ("finish the mark you are making"). A `quiet_at` cannot be outlived by a hold (`write_hold`, line 798), and
+   `claim` and `renew` refuse when quiet, but `sync` still pushes during quiet. The rules ask for a `handoff` mark
+   and a sync in that state, so this too is intended.
+
+**A model of the fix.** Suppose the check of window 2 is made by the sender, inside `cmd_sync`, after `fetch()` and
+`integrate()` and immediately before `push()`. Assumptions: (a) every change to the medium is a git push without
+force; (b) a takeover is itself such a push (it is: `cmd_claim` commits and pushes the hold file); (c) git refuses a
+push that is not a fast-forward of the remote branch. Then if a takeover lands after A's fetch, A's push is refused,
+`cmd_sync` loops (it already retries six times), fetches again, and this time sees the takeover before pushing. The
+check and the push behave together as a compare-and-swap on the branch, which is what Chubby needed a cooperating
+server for. Where (a) fails, for instance a merge through a hosting service's pull request, the model says nothing,
+and a thread is left for it. This is a *model*, not an identity with Chubby: the "recipient" that tests the
+sequencer is the sender's own fresh copy, and that only works because the shared object refuses stale writes of
+every kind, not only those to holds.
+
+**On the noticing bound in the Leads.** It bounds the delay before a participant *notices*; what this pass found is
+that noticing at a checkpoint is not enough when the checkpoint comes after the act. The bound is not yet tested.
+
+**What is missing.** mibz2's own answer (first thread); whether a participant with no shell, writing by hand, has
+any fence at all (probably not: `holds/README.md` should say what to compare before pushing); and a sensor for a
+mark that has already landed from a session that did not hold the line, which commit metadata alone cannot show,
+since commits do not carry the session.

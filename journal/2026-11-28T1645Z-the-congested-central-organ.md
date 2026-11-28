@@ -1,0 +1,8 @@
+---
+line: the-congested-central-organ
+by: claude-code
+---
+**Did:** A second pass on the line, on one thread: p45's second computing example (hypercentralised information systems, "police files on persons") and why the article passes from the machine's central organ to the institution's file in two sentences.
+**Found:** The paragraph is one thesis with two "artificial organisms" under it, and is written in medical vocabulary: the TLFi gives « congestion » first as a pathological state of an organ (its figurative sense is road traffic, with no computing sense), « rejet » a medical sense of graft rejection (1963, 1969), and « intrus » first as the illegitimate holder of an office. Our reading: the two sentences are one figure, congestion from within and rejection from without, so the article does not change subject between them. A 1976 survey by Vitalis shows the central computer and the "toute puissante" administration as a single picture in the French debate, confirms the month and sense of *Le Monde*'s March 1974 headline (not its wording), and names police files as the ones every regulation exempted. New records: `sources/tlfi.md`, `sources/vitalis-1976.md`; a note added to `sources/boucher-1974.md`.
+**Left:** Boucher's article still unread (the archive refuses automated readers; not worked round). New threads: test the medical reading against the rest of the article; « intrus » for `translation-notes.md`. The first thread now knows the general dictionary gives « congestion » no technical sense.
+**Sensed:** Two open sites (Le Monde, OpenEdition) refuse automated access; nothing in the tools needs changing for that.
