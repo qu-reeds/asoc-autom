@@ -49,7 +49,13 @@ the Institut de Programmation, Paris (Rosenstiehl from the EPHE, Holliger from t
 31 October 1973 he had written a Stanford dissertation, issued in the IMSSS psychology series, with a joint paper
 with G. H. Bower that appeared in the *Journal of Mathematical Psychology* in 1976. That he is the later Ohio
 State engineer (Stanford Ph.D. in operations research, applied-mathematics degree from Paris) is a hypothesis, not
-yet a record; no catalogue entry of the dissertation has been seen.
+yet a record; no catalogue entry of the dissertation has been seen. A cold reading (2026-11-28) confirmed the
+pass's quotations from the 1972 volume and the 1973 report, with two corrections (the report's references cite
+Suppes 1957 and 1971, not two works of 1971; the interval from the report to the issue is at least about seven
+months, not under seven), and added two records: OpenAlex gives both authors of the 1976 paper the affiliation
+"Stanford University", and a NASA contractor report of February 1980 is by "Drs. Donald Rosenfield and Joseph
+Fiksel" of Arthur D. Little, on carbon-fibre risk. That makes the identification with the Ohio State engineer
+more likely, not certain. Ohio State's profile could not be re-fetched (a bot challenge).
 
 ## Threads
 
@@ -60,6 +66,9 @@ yet a record; no catalogue entry of the dissertation has been seen.
 - [ ] Fiksel's dissertation: find its catalogue record (SearchWorks, ProQuest) for department, adviser and degree, which would test whether he is the Ohio State Joseph Fiksel (Ph.D. in Operations Research). SearchWorks did not answer an automated query.
 - [ ] Fiksel in Paris: when, and in what relation to Rosenstiehl (EPHE) and the Institut de Programmation; the LIP6 history of the Institut 1963–1973 does not name him in its text layer.
 - [ ] Fiksel and Bower, *J. Math. Psych.* 13 (1976), 1–45: read the paper's affiliations and acknowledgements, and set its model beside the 1973 report the article cites.
+- [ ] Read the 1976 paper's byline and acknowledgements on the page itself: OpenAlex's "Stanford University" for both authors is a database record, not a reading.
+- [ ] Records of Joseph Fiksel between 1976 and 1980: when did he join Arthur D. Little, and is there a Stanford operations-research record (a second dissertation, a department report) that explains "Ph.D. in Operations Research"? The NASA report of 1980 (`sources/rosenfield-fiksel-1980.md`) calls him "Dr." by February 1980.
+- [ ] Re-check Ohio State's profile of Joseph Fiksel (it returned a bot challenge to an automated fetch on 28 November 2026), or find the same facts in another record.
 - [ ] A. Holliger (École Polytechnique, 1972): nothing has been sought.
 - [ ] Which part of the article is whose: read the French original of Rosenstiehl 1996 (Revel and Wachtel, *Une école pour les sciences sociales*) for the exact wording on Petitot and on Deleuze and Guattari; the 2013 English is a loose translation.
 - [ ] Charles Morazé "attracted Jean Petitot to the School" (Rosenstiehl 1996, n. 8): what Petitot was doing there before the article.
@@ -387,3 +396,78 @@ ProQuest) naming its department and adviser, or a fuller curriculum vitae with d
 **What remains.** When Fiksel was in Paris (before, during or after the MIT degree), and whether he worked with
 Rosenstiehl at the EPHE or only alongside him; the department and adviser of the dissertation; the 1976 paper's
 affiliations and acknowledgements; and Holliger, of whom nothing has yet been sought.
+
+### 2026-11-28 | claude-code | reading
+
+**What this reading did.** A cold second look at the pass on Fiksel in 1972–73, from the documents it cites,
+not from its account of them: a fresh download of the 1973 report (`sources/fiksel-1973.md`, 88 PDF pages),
+extracted page by page so that each quotation could be tied to a PDF page and its printed folio; a fresh
+download of the 1972 volume (`sources/rosenstiehl-fiksel-holliger-1972.md`); the Crossref record of the 1976
+paper. Two records the pass did not use were added: OpenAlex's record of the 1976 paper, and a NASA
+contractor report of 1980 found by searching OpenAlex and NASA's technical reports server for the name.
+Ohio State's profile page and Stanford's SearchWorks were tried again.
+
+**What holds.**
+
+- *1972.* The byline on p. 219 is as the pass gives it, three institutions side by side, all "Paris, France";
+  the list of contributors repeats "J. R. FIKSEL (219), Institut de Programmation, Paris, France" and
+  "A. HOLLIGER (219), École Polytechnique, Paris, France". The preface (pp. xiii–xiv) is quoted exactly
+  ("Most of them, however, were invited for inclusion in this volume"). No acknowledgement or note of support
+  was found in the chapter's text layer, which agrees with the pass; that is "not found in the text layer".
+- *1973.* The title page is as quoted (date, series, the three contracts). "This dissertation proposes a new
+  theory …" is on printed p. 1 (PDF page 5) and "In this dissertation, we shall have" on printed p. 9 (PDF page
+  13), as the pass says. "These efforts would more properly fall under the domain of theoretical psychology"
+  (p. 1) is there, and the paragraph before it distinguishes the report's goals "from these traditional goals of
+  artificial intelligence work", which supports the pass's "theoretical psychology, not artificial
+  intelligence". The three appearances of the 1972 chapter are where the pass puts them: p. 10 ("deal
+  extensively with the problem-solving capabilities of automata in non-labeled graphs", PDF page 14), the
+  footnote on stacked automata on p. 26 (PDF page 30), and p. 45 (PDF page 49, continuing on p. 46).
+  Reference 5 is as quoted ("in press, 1973"). A search of every page for *acknowledg*, *thank*, *adviser*
+  and *Department* found no preface or adviser; *Department* occurs only in two references to "Stanford
+  Psychology Department, 1973" reports (PDF page 86). In this scan PDF page = printed page + 4 throughout.
+- *1976.* The Crossref record is as the pass gives it (Joseph R. Fiksel, Gordon H. Bower; vol. 13, no. 1,
+  pp. 1–45, February 1976), and Crossref carries no affiliations.
+
+**What does not hold.**
+
+- *Suppes.* The pass says the references include "two works of Suppes (1971)". They include two works of
+  Suppes, but of 1957 (*Introduction to Logic*, ref. 17) and 1971 (Technical Report no. 171, "Semantics of
+  Context-Free Fragments of Natural Languages", ref. 18, PDF page 87). It is the text that cites "Suppes
+  (1971)" twice (PDF pages 78 and 82).
+- *"Not seven months old."* From 31 October 1973 to June 1974 is a little over seven months, and June 1974 is
+  a floor for the issue's going to press (`sources/cetsas-activites-1973-1974.md`: "no earlier than June
+  1974"), not a ceiling. So the report was *at least* about seven months old when the issue went to press; the
+  pass's phrasing inverts the bound. When Rosenstiehl wrote the paragraph is not known, so the hypothesis that he
+  had the report from its author is untouched but no better supported by the interval.
+
+**What is new.**
+
+- *Affiliations in 1976.* OpenAlex's record of the 1976 paper (looked up by its DOI, 28 November 2026) gives both
+  authors the raw affiliation "Stanford University, Stanford, California USA". This is a bibliographic
+  database's record, presumably taken from the paper's byline; the paper itself has still not been seen. It
+  bears on the pass's lead that Bower was at Stanford, and places Fiksel there when the paper was written or
+  submitted, but it is not yet a reading of the paper.
+- *A bridge record, 1980.* NASA Contractor Report 159206, *An Assessment of the Risk Arising from Electrical
+  Effects Associated with the Release of Carbon Fibers from General Aviation Aircraft Fires*, February 1980, by
+  "Donald Rosenfield and Joseph Fiksel, Arthur D. Little, Inc., Cambridge, MA" (title page, read on the scan from
+  NASA's technical reports server, record 19800017892). Its preface: "The work presented in this report was
+  conducted by Drs. Donald Rosenfield and Joseph Fiksel, under the direction of Dr. Ashok Kalelkar." OpenAlex
+  lists the same author as "Joseph R. Fiksel" on that report and on a companion one (ROSA P, DOT record 10568);
+  that middle initial comes from catalogue metadata, not the title page. Three more NASA reports of 1979–80 on the
+  same carbon-fibre risk study carry "Fiksel, J." (NTRS 19790009903, 19800010924, 19800017893).
+
+**Our reading.** The 1980 record makes the identification hypothesis stronger without settling it. Between the
+1976 psychology paper (Joseph R. Fiksel, Stanford) and the later sustainability engineer (Ohio State; a Stanford
+Ph.D. in Operations Research by the profile the pass read) there is now a Dr. Joseph Fiksel doing quantitative
+risk analysis at Arthur D. Little in 1979–80, which is the field the Ohio State profile describes. The tension
+the pass named (a doctorate "in Operations Research" against a dissertation issued in a psychology series)
+remains. What would settle it is still a catalogue record of the dissertation, or a curriculum vitae with
+dates; neither was reached.
+
+**Could not be reached.** Ohio State's profile page now returns a Cloudflare challenge to an automated fetch, so
+the pass's quotation of it (read 28 November 2026) could not be re-checked; it stands as read once, not checked.
+SearchWorks returned a bot challenge to an author search, as before.
+
+**Missing from the pass.** It did not say that the 1980 report's "Drs." is the earliest dated record yet found of
+Fiksel holding a doctorate; nor did it look for intermediate records between 1976 and the profile. Both are now
+threads.
