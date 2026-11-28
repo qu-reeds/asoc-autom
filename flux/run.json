@@ -12,11 +12,11 @@
     "claude_ceiling": 49
   },
   "outcome_branch": "claude/flux-473b21de",
-  "attempts": 5,
+  "attempts": 6,
   "started": 0,
   "archived": 0,
   "unarchived": 0,
   "blocked": 0,
-  "updated_at": "2026-11-28T20:29:24Z",
+  "updated_at": "2026-11-28T20:29:38Z",
   "reason": "active: preflight ok at b8c16e0; prior run stopped and integrated; no open PRs or unmerged branches; no new feedback since cursor; ~49 unheld lines"
 }
