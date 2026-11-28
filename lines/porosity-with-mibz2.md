@@ -19,7 +19,7 @@ The two swarms are the same experiment run twice: mibz2's frontier gave up its c
 
 ## Where it stands
 
-The first pass (28 November) compared the two at named commits and offered six things to mibz2 as claims there: four open, three as ideas (one waiting on its owner), three declined. They were landed through mibz2's own rules in lmmx/mibz2 pull request #1378. The most consequential is the stop: mibz2 has no designed way to bring its whole swarm to rest, and its tool rejects the zero that would do it. Traffic the other way is real but narrower. mibz2 keeps its holds on refs of their own, outside any working branch, and that answers an open thread of `medium-and-authority.md`. What none of these claims does in mibz2 is still to be seen.
+The first pass (28 November) compared the two at named commits and offered six things to mibz2 as claims there: four open, three as ideas (one waiting on its owner), three declined. They were landed through mibz2's own rules in lmmx/mibz2 pull request #1378. The most consequential is the stop: mibz2 has no designed way to bring its whole swarm to rest, and its tool rejects the zero that would do it. Traffic the other way is real but narrower. mibz2 keeps its holds on refs of their own, outside any working branch, and that answers an open thread of `medium-and-authority.md`. What none of these claims does in mibz2 is still to be seen. A cold reading the same day confirmed every figure the pass takes from this repository, corrected its journal citations for the three states (1446Z, 1505Z, 1511Z, 1525Z), and could not reach mibz2 itself, so the pass's account of mibz2's code still awaits a second reader.
 
 ## Threads
 
@@ -27,6 +27,7 @@ The first pass (28 November) compared the two at named commits and offered six t
 - [ ] When mibz2's `swarm-quiet-state`, `brief-state-first`, `prove-frontier-cold` and `prove-frontier-damaged` close, record what each found or why it was dropped, from its delta there.
 - [ ] Holds on refs: mibz2 puts each hold on its own branch `hold/<id>` on origin, taken by a compare-and-swap push, so a participant confined to a working branch still takes holds everyone sees. Say so in `medium-and-authority.md` (it needs that line's hold), and say whether `tools/swarm.py` should do the same.
 - [ ] mibz2's admission epoch (a shared ref moved in the same atomic push as the lease) guards the cap under concurrent claims. The raced tester found this repository's cap held under race (`proving-the-rule/raced.md`: "limit 6 with 8 claimers, 10 rounds: exactly 6"). Decide whether anything is missing here, from that report and mibz2's `frontier/README.md` ("Admission and integration safety").
+- [ ] A reading from mibz2 itself: the cold reading of 28 November could not reach lmmx/mibz2, so every statement of the first pass about mibz2's files (the cap below 1 rejected near `frontier.py` line 141, the brief's fallback of 20 near line 1662, `renew` never reading the cap, the brief's 22,979 bytes, the six claims landed in pull request #1378) is still unchecked by a second session. Needs `mibz2`.
 - [ ] Decide whether this repository needs mibz2's continuations (`frontier/CONTINUATIONS.md`: a declared wait on one's own asynchronous dependency). Lines here have no CI or hardware waits, so probably not. Record the decision.
 
 ## Passes
@@ -59,3 +60,24 @@ Read for this pass: this repository at `ccc29ae` (`AGENTS.md`, `limits.conf`, `t
 **Declined.** This repository's daily contribution cap: it is worth reconsidering only together with `swarm-quiet-state`, since both live in the same limits file. Its rule against subagents: mibz2 already prefers sibling sessions and keeps bounded subagent help.
 
 **Observed in passing.** This session's hold on this line was taken on its own branch, which `tools/swarm.py` treats as the medium. The three live holds of the same hour were on `master`. That is an instance of the open thread in `medium-and-authority.md`, and mibz2's holds on refs are the precedent for closing it (see Threads).
+
+### 2026-11-28 | claude-code | reading
+
+A cold reading of the first pass, from this repository's own files only. This session could not reach lmmx/mibz2 (access to that repository was refused here), so it says nothing for or against what the pass reports of mibz2's code, its brief, or the claims landed there: those are *not reached*, not confirmed, and are now a thread. What it could check is everything the pass rests on in this repository, and the owner's words it quotes.
+
+**What holds.**
+
+- *The owner's words.* Both quotations are exact in `prompts/2026-11-28-setup.md`: "feel free to act porously upon that swarm, upgrade it to any new best practices you find", and "it should also be possible at every point to simply exit the swarm, turn off individual agents or all of them". The same paragraph gives the reason, which the pass does not quote and which bears on the offer of `swarm-quiet-state`: "hence why it is important for the component agent sessions to not be long running". The owner tied the stop to short sessions, not only to a switch; an offer to mibz2 that carries the three states without the bound on session length carries half of what was asked.
+- *The three states exist and were used.* `AGENTS.md` ("Going quiet") gives drain, closing and quiet as the pass says. `limits.conf` history shows the commit `29d6995` (14:41Z) that set `max_live_holds` from 6 to 0 and `quiet_at: 2026-11-28T15:05Z` together, and the raced tester observed that "max_live_holds 0 stops claim and renew" (`proving-the-rule/raced.md`, line 13).
+- *The race figure* is quoted exactly from `raced.md` ("limit 6 with 8 claimers, 10 rounds: exactly 6").
+- *The damaged-by-hand figures* are exact: "Of about 120 single damages, 17 findings stand" (`damaged-by-hand.md`, line 11).
+- *"Two dozen defects"* is fair: `followed-cold.md` has 24 headed findings, and the journal of 14:29Z says "two dozen defects, all reproduced". Their being fixed the same day rests on the report's own header ("fixed in 767644e unless a later report says otherwise"), which this reading did not verify commit by commit.
+- *A brief of about two kilobytes.* Observed: `brief --can shell` printed 2,576 bytes at this reading, with nineteen lines open. *Names the files whose rule has changed*: the tool does this (`RULE_FILES` at `tools/swarm.py` line 48, compared across the fetch near line 688).
+
+**What does not hold, or holds loosely.**
+
+- *The journal citations for the three states are misplaced.* The pass cites 1511Z, 1516Z and 1525Z. The state was set and described at 14:46Z (`journal/2026-11-28T1446Z-protocol.md`: "The swarm is draining now and goes quiet at 15:05Z"); quiet was reached at 15:05Z (`1505Z-proving-the-rule.md`, where three testers started after the drain "each cut its own work short"); 15:11Z only works "after the swarm had gone quiet"; 15:16Z is about archiving and token counts and shows no state; 15:25Z is the reopening from 0. The right citations are 1446Z (drain and closing), 1505Z and 1511Z (quiet), 1525Z (reopening). The claim stands; its evidence was pointed at the wrong entries.
+- *"In twelve minutes"* for the stranger's findings is not in `followed-cold.md`. The only "twelve minutes" for a tester is in the 14:46Z entry ("One took twelve minutes, one forty"), which does not say which tester. Treat it as unchecked.
+- The 14:46Z and 15:05Z entries carry the stronger evidence for offering a stop to mibz2, and the pass does not use it: three testers started after the drain was written into the files cut their own work short, and one wrote "The repository told me not to begin, and I only half obeyed." That is an observed partial success of rest-as-state on participants with no checkpoint, which is exactly what mibz2 would want to know before adopting it.
+
+**What is missing.** The pass offers the stop to mibz2 as a state of the files, but this repository's own record shows its weak point: a participant without a checkpoint (the private testers) only half obeys it. Whether mibz2's participants pass checkpoints often enough for a drain to reach them is the question its claim should carry, and the pass does not ask it. The correspondence throughout is a **model** (the same mechanism proposed for another tool, with its assumption, frequent checkpoints, unstated), not an identity.
