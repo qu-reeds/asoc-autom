@@ -248,6 +248,15 @@ def expand_anchor(token: str) -> list[str]:
     return [f"{m.group(1)}{n}" for n in range(lo, hi + 1)]
 
 
+def open_threads(body: str) -> list[str]:
+    section = re.search(r"^## Threads[ \t]*\n(.*?)(?=^## |\Z)", body, re.M | re.S)
+    return re.findall(r"^[ \t]*[-*] \[ \][ \t]+(.+?)[ \t]*$", section[1], re.M) if section else []
+
+
+def thread_signature(threads: list[str]) -> str:
+    return hashlib.sha256("\n".join(sorted(threads)).encode("utf-8")).hexdigest()[:12]
+
+
 def load_lines(known_anchors: set[str]) -> dict[str, dict]:
     lines: dict[str, dict] = {}
     for path in sorted((ROOT / "lines").glob("*.md")):
@@ -305,9 +314,8 @@ def load_lines(known_anchors: set[str]) -> dict[str, dict]:
             "needs_owner": meta.get("needs_owner", "").strip(),
             "anchors": anchors,
             "passes": passes,
-            "threads": len(re.findall(r"^\s*[-*] \[ \]", 
-                                      re.split(r"^## ", body.split("## Threads", 1)[-1], maxsplit=1, flags=re.M)[0]
-                                      if "## Threads" in body else "", re.M)),
+            "threads": len(open_threads(body)),
+            "thread_signature": thread_signature(open_threads(body)),
             "sources": sorted(set(re.findall(r"sources/([\w.-]+?)\.md", body))),
             "problems": problems,
         }
@@ -500,7 +508,7 @@ def utility_feedback(state: dict) -> tuple[dict, dict]:
                  for name in e.get("addresses", [])}
     for e in state["journal"]:
         target = e["line"]
-        if target in lines and e.get("utility") is not None:
+        if (target in lines or target in HOLDABLE_EXTRAS or target.startswith(SOURCE_HOLD_PREFIX)) and e.get("utility") is not None:
             scores.setdefault(target, []).append(e)
         flag = e.get("flag")
         if not flag:
@@ -529,6 +537,22 @@ def utility_overview(state: dict) -> list[str]:
            + (", ".join(f"{i}: {sum(e['utility'] == i for e in reports)}" for i in range(4))
               if reports else "no reports yet")
            + f"; {len(reports)} reports across {len(scores)} lines; {len(flags)} lines with unresolved flags."]
+    originals = {e["name"]: e for e in reports}
+    comparisons = []
+    for e in state["journal"]:
+        if e.get("calibration"):
+            name, value, reason = e["calibration"]
+            prior = originals.get(name)
+            if prior and name != e["name"] and prior["line"] == e["line"]:
+                comparisons.append((prior["utility"], value, reason, e["name"]))
+    if comparisons:
+        out.append(f"Independent utility comparisons: {len(comparisons)}; "
+                   f"{sum(old == new for old, new, _, _ in comparisons)} agree. "
+                   "Comparisons are assessments, not ground truth.")
+        differences = [(old, new, reason, name) for old, new, reason, name in comparisons if old != new]
+        if differences:
+            old, new, reason, name = differences[-1]
+            out.append(f"Calibration example: {old} → {new}/3 — {reason[:110]} [journal/{name}]")
     for label, group in (("Higher reported utility", [e for e in reports if e["utility"] == 3]),
                          ("Lower reported utility", [e for e in reports if e["utility"] <= 1])):
         for e in sorted(group, key=lambda x: x["name"], reverse=True)[:2]:
@@ -550,7 +574,12 @@ def load_journal() -> list[dict]:
                             journal_field(body, "Flag"))
         addresses = [x.strip() for x in journal_field(body, "Addresses").split(",")
                      if re.fullmatch(r"[a-zA-Z0-9_.-]+\.md", x.strip())]
+        retain = re.fullmatch(r"([a-f0-9]{12})\s*\|\s*(\S.*)", journal_field(body, "Retain obligations"))
+        calibration = re.fullmatch(r"([a-zA-Z0-9_.-]+\.md)\s*\|\s*([0-3])\s*\|\s*(\S.*)",
+                                   journal_field(body, "Calibration"))
         entries.append({
+            "retain": retain[1] if retain else None,
+            "calibration": (calibration[1], int(calibration[2]), calibration[3]) if calibration else None,
             "utility": int(rating[1]) if rating else None,
             "utility_reason": rating[2] if rating else "",
             "flag": flag.groups() if flag else None, "addresses": addresses,
@@ -651,8 +680,11 @@ def sense(state: dict) -> list[dict]:
 
     scores, flags = utility_feedback(state)
     threads, target, over = growth_state(state)
+    retained = {(e["line"], e["retain"]) for e in state["journal"] if e.get("retain")}
+    active_count = sum(ln["status"] == "open" for ln in lines.values())
     if over:
-        add("sprawl", "active obligations", f"{threads} open threads (target {target}); "
+        add("sprawl", "active obligations", f"{threads} open threads (target {target}), "
+            f"{active_count} open lines (ceiling {state['limits']['max_open']}); "
             "reduce or consolidate obligations before expanding the frontier. No automatic deletion.")
     # Observations are evidence, not tasks. Group by class so repeated failures are visible.
     incidents: dict[str, list[dict]] = {}
@@ -692,13 +724,19 @@ def sense(state: dict) -> list[dict]:
         if ln["id"] in live or ln["needs_owner"] or ln["status"] == "closed":
             continue
         marked = flags.get(ln["id"], [])
+        signature = ln.get("thread_signature")
         burden = ln["status"] == "open" and (ln["threads"] >= max(1, state["limits"].get("threads_per_line", 8))
-                                             or (over and ln["threads"] >= 3))
+                                             or (over and ln["threads"] >= 3)
+                                             or active_count > state["limits"]["max_open"])
+        if signature and (ln["id"], signature) in retained:
+            burden = False
         if marked or burden:
             why = f"{ln['threads']} open thread(s); assess significance, consolidate or rest where justified"
             if marked:
                 why += "; " + "; ".join(f"{x['action']}: {x['reason'][:100]} (journal/{x['name']})"
                                          for x in marked[:2])
+            if signature:
+                why += f"; obligation fingerprint {signature}"
             add("consolidate", ln["id"], why + ". Keep evidence; answer flags explicitly.", take=True,
                 priority=ln["priority"])
         if ln["status"] != "open":
@@ -745,9 +783,10 @@ def sense(state: dict) -> list[dict]:
     unmined = [a for a in state["article_anchors"] + list(state["prompt_anchors"]) if a not in touched]
     if unmined:
         add("unmined", f"{len(unmined)} place(s)", "no line is anchored at: " + ", ".join(unmined[:18])
-            + (" ..." if len(unmined) > 18 else "") + " (see `anchors`): attach them to a line or open one")
+            + (" ..." if len(unmined) > 18 else "") + ("; coverage is not an obligation under sprawl pressure"
+                if over else " (see `anchors`): explore only if consequential"))
     ready = {p["subject"] for p in out if p["take"]}
-    seeds = [ln["id"] for ln in lines.values() if ln["status"] == "seed" and not ln["needs_owner"]]
+    seeds = [ln["id"] for ln in lines.values() if ln["status"] == "seed" and not ln["needs_owner"] and ln["id"] not in live]
     if not over and len(ready) < state["limits"]["min_open"] and seeds:
         add("thin", "the queue", f"only {len(ready)} takeable item(s): shape a seed into an open line "
             f"(e.g. {', '.join(seeds[:4])})")
@@ -779,6 +818,8 @@ def sense(state: dict) -> list[dict]:
         if p["take"] and reports:
             p["why"] += f" | reported utility: {len(reports)} assessment(s), range " + (
                 f"{min(e['utility'] for e in reports)}–{max(e['utility'] for e in reports)}/3")
+            example = sorted(reports, key=lambda e: e["name"])[-1]
+            p["why"] += f"; example {example['utility']}/3: {example['utility_reason'][:90]} (journal/{example['name']})"
     return out
 
 
@@ -802,7 +843,8 @@ def suggest(state: dict, pressures: list[dict], can: set[str] | None) -> str:
     takeable = [p for p in pressures if p["take"] and able(p)]
     _, _, over = growth_state(state)
     urgent = [p for p in takeable if p["kind"] in ("stranded", "resume")]
-    reducing = [p for p in takeable if p["kind"] in ("consolidate", "settle")]
+    reducing = list({p["subject"]: p for p in reversed(takeable)
+                     if p["kind"] in ("consolidate", "settle")}.values())
     if not urgent and reducing and (not over and random.random() < 0.33 or over and random.random() < 0.65):
         pick = random.choice(reducing)
         return f"{pick['subject']} ({pick['kind']}): {pick['why']}"

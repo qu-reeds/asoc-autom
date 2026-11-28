@@ -63,6 +63,31 @@ class PressureTests(unittest.TestCase):
         self.assertTrue(any(x["kind"] == "consolidate" and x["take"] for x in p))
         self.assertNotIn("(consolidate)", swarm.suggest(s, p, {"web"}))
 
+    def test_retained_obligations_and_new_flag(self):
+        ln = line("one", 12)
+        ln["thread_signature"] = "0123456789ab"
+        receipt = entry("a.md", "one")
+        receipt["retain"] = ln["thread_signature"]
+        s = state(ln, journal=[receipt])
+        self.assertFalse(any(p["kind"] == "consolidate" for p in swarm.sense(s)))
+        ln["thread_signature"] = "123456789abc"
+        self.assertTrue(any(p["kind"] == "consolidate" for p in swarm.sense(s)))
+        ln["thread_signature"] = receipt["retain"]
+        s["journal"].append(entry("b.md", "other", ("one", "focus", "new evidence")))
+        self.assertTrue(any(p["kind"] == "consolidate" for p in swarm.sense(s)))
+
+    def test_only_live_thread_section_counts(self):
+        body = "## Question\ntext\n## Threads\n- [ ] live\n- [x] done\n## Passes\n- [ ] historical\n"
+        self.assertEqual(swarm.open_threads(body), ["live"])
+        self.assertNotEqual(swarm.thread_signature(["a"]), swarm.thread_signature(["b"]))
+
+    def test_independent_calibration(self):
+        first = entry("a.md", "one", utility=3)
+        second = entry("b.md", "one", utility=2)
+        second["calibration"] = ("a.md", 1, "only peripheral")
+        s = state(line("one"), journal=[first, second])
+        self.assertTrue(any("3 → 1/3" in x for x in swarm.utility_overview(s)))
+
     def test_settle_is_work_and_rest_is_not_default_reading(self):
         s = state(line("one", 0), line("rest", 10, "resting"))
         s["lines"]["rest"]["passes"] = [("2026-11-28", "human", "pass")]
