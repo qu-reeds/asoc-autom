@@ -40,8 +40,9 @@ PENCILS_DOWN = ("QUIET since {t}: pencils down. Do not finish: hand off. Under '
                 "`### <date> | <your kind> | handoff` saying what you established (with its sources), what you "
                 "were in the middle of, and what remains; put what remains under 'Threads'; write your journal "
                 "entry; sync; release; stop. Take nothing new. The next participant resumes from your handoff.")
-HEADING = re.compile(r"^###\s+(\d{4}-\d{2}-\d{2})\s*[|·]\s*([\w.+-]+)\s*[|·]\s*([a-z]+)\b")
-ATTRIBUTION = re.compile(r"co-authored-by|claude-session|claude\.ai/code|generated (with|by)", re.I)
+HEADING = re.compile(r"^\s{0,3}#{2,4}\s*(\d{4}-\d{2}-\d{2})\s*[|·]\s*([\w.+-]+)\s*[|·]\s*([a-z]+)\b", re.I)
+ATTRIBUTION = re.compile(r"^\s*co-authored-by:|^\s*claude-session:|claude\.ai/code|generated (with|by) \[?"
+                         r"(claude|chatgpt|codex|copilot|gemini|cursor|antigravity|an? (ai|llm)\b)", re.I | re.M)
 AGENT_EMAIL = re.compile(r"noreply@anthropic\.com|@openai\.com|\[bot\]|copilot|cursoragent|gemini-cli|antigravity", re.I)
 AGENT_NAMES = {"claude", "claude code", "codex", "chatgpt", "gemini", "antigravity", "cursor agent", "copilot"}
 RULE_FILES = ("AGENTS.md", "CLAUDE.md", "GEMINI.md", "limits.conf", "tools/swarm.py")
@@ -82,8 +83,8 @@ def unstamp(s: str) -> dt.datetime | None:
 
 def read(path: Path) -> str:
     try:
-        return path.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError):
+        return path.read_text(encoding="utf-8-sig", errors="replace")
+    except OSError:
         return ""
 
 
@@ -99,19 +100,23 @@ def items(value: str) -> list[str]:
     return [v for v in re.split(r"[,\s]+", value or "") if v]
 
 
-def parse_fields(text: str) -> tuple[dict[str, str], list[str]]:
+def parse_fields(text: str, comments: bool = True) -> tuple[dict[str, str], list[str]]:
     """'key: value' lines. Tolerant: a bad line is reported, never fatal."""
     meta: dict[str, str] = {}
     problems: list[str] = []
+    if "\ufffd" in text:
+        problems.append("has bytes that are not UTF-8 (shown as \ufffd): save the file again as UTF-8")
     for raw in text.splitlines():
-        line = raw.split(" #", 1)[0].rstrip() if not raw.lstrip().startswith("#") else ""
-        if not line.strip():
+        line = raw.strip()
+        if comments and not line.startswith("#"):
+            line = line.split(" #", 1)[0].rstrip()
+        if not line or line.startswith("#"):
             continue
-        m = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", line)
+        m = re.match(r"^([A-Za-z_][\w-]*)\s*:\s*(.*)$", line)
         if not m:
             problems.append(f"unreadable line: {raw.strip()[:60]!r}")
             continue
-        key, value = m.group(1), m.group(2).strip()
+        key, value = m.group(1).lower(), m.group(2).strip()
         if key in meta and meta[key] != value:
             problems.append(f"'{key}' given twice (a merge kept both sides?); using the last")
         meta[key] = value
@@ -120,12 +125,17 @@ def parse_fields(text: str) -> tuple[dict[str, str], list[str]]:
 
 def parse_marked(text: str) -> tuple[dict[str, str], str, list[str]]:
     """A Markdown file with a '---' fenced block of fields at the top."""
+    text = text.lstrip()
     if not text.startswith("---"):
         return {}, text, ["no '---' block of fields at the top"]
     parts = text.split("\n---", 1)
     if len(parts) < 2:
         return {}, text, ["the '---' block of fields is not closed"]
-    meta, problems = parse_fields(parts[0][3:])
+    meta, problems = parse_fields(parts[0][3:], comments=False)
+    if "\ufffd" in parts[1]:
+        problems.append("has bytes that are not UTF-8 (shown as \ufffd): save the file again as UTF-8")
+    if re.search(r"^(<{7}|>{7})( |$)", text, re.M):
+        problems.append("merge conflict markers (<<<<<<< / >>>>>>>) were left in the file")
     body = parts[1].split("\n", 1)[1] if "\n" in parts[1] else ""
     return meta, body, problems
 
@@ -172,13 +182,18 @@ def load_limits() -> dict:
     for raw in read(ROOT / "limits.conf").splitlines():
         m = re.match(r"^\s*([A-Za-z_]+)\s*[:=]\s*(-?\d+)", raw)
         if m:
-            limits[m.group(1)] = int(m.group(2))
-            seen.add(m.group(1))
+            key, value = m.group(1).lower(), int(m.group(2))
+            if key != "quiet_at":
+                limits[key] = min(value, limits[key]) if key in seen else value  # given twice: the lower holds
+                seen.add(key)
         q = re.match(r"^\s*quiet_at\s*[:=]\s*(\S.*?)\s*$", raw)
         if q:
-            limits["quiet_at"] = unstamp(q.group(1))
-            limits["quiet_unreadable"] = limits["quiet_at"] is None
-    limits["unreadable"] = "max_live_holds" not in seen
+            when = unstamp(q.group(1))
+            earlier = limits.get("quiet_at")
+            limits["quiet_unreadable"] = limits.get("quiet_unreadable", False) or when is None
+            limits["quiet_at"] = min(when, earlier) if when and earlier else (when or earlier)  # given twice: the earlier
+    limits["missing"] = [k for k in DEFAULT_LIMITS if k not in seen]
+    limits["unreadable"] = "max_live_holds" in limits["missing"] or "max_per_day" in limits["missing"]
     if limits["unreadable"]:
         limits["max_live_holds"] = 0
     return limits
@@ -241,14 +256,26 @@ def load_lines(known_anchors: set[str]) -> dict[str, dict]:
         status = meta.get("status", "")
         if status not in STATUSES:
             problems.append(f"status {status!r} is not one of {', '.join(STATUSES)}")
+        if not re.match(r"^[a-z0-9][a-z0-9-]*$", path.stem):
+            problems.append("its file name cannot be held: rename it to lower-case letters, digits and hyphens")
+        ticks = re.findall(r"^\s*[-*] \[[ xX]\] (.+?)\s*$", body, re.M)
+        for tick in sorted({t for t in ticks if ticks.count(t) > 1}):
+            problems.append(f"a thread appears {ticks.count(tick)} times (a merge kept both sides?): keep one: {tick[:40]!r}")
         passes = []
+        under_passes = bare = False
         for raw in body.splitlines():
-            if raw.startswith("### "):
-                h = HEADING.match(raw)
-                if h and h.group(3) in PASS_KINDS:
-                    passes.append((h.group(1), h.group(2), h.group(3)))
-                elif re.match(r"^###\s+\d{4}-", raw):
-                    problems.append(f"pass heading not in the form 'date | who | kind': {raw[:60]!r}")
+            h = HEADING.match(raw)
+            if h and h.group(3).lower() in PASS_KINDS:
+                passes.append((h.group(1), h.group(2), h.group(3).lower()))
+                bare = False
+            elif re.match(r"^##\s+Passes\b", raw):
+                under_passes = bare = True
+            elif re.match(r"^\s{0,3}#{1,3}(\s|\d)", raw) and (under_passes or re.match(r"^\s{0,3}#+\s*\d", raw)):
+                problems.append(f"heading not in the form '### date | who | kind', so what is under it is not seen: {raw[:60]!r}")
+                bare = False
+            elif bare and raw.strip():
+                problems.append(f"writing under '## Passes' with no '### date | who | kind' heading above it: {raw[:40]!r}")
+                bare = False
         anchors: list[str] = []
         for token in items(meta.get("anchors", "")):
             for a in expand_anchor(token):
@@ -284,22 +311,31 @@ def load_lines(known_anchors: set[str]) -> dict[str, dict]:
 
 def load_holds() -> dict[str, dict]:
     holds: dict[str, dict] = {}
+    hours = load_limits()["hold_hours"]
     for path in sorted((ROOT / "holds").glob("*")):
-        if path.name == "README.md" or not path.is_file():
+        if path.name == "README.md" or path.name.startswith("."):
             continue
-        meta, problems = parse_fields(read(path))
+        if path.is_file():
+            meta, problems = parse_fields(read(path))
+        else:
+            meta, problems = {}, ["is a folder; a hold is one plain file named after the line (holds/README.md)"]
         until = unstamp(meta.get("until", ""))
-        if until is None:
-            problems.append("no readable 'until' (write it as 2026-11-28T17:05Z): treated as held until a "
-                            "person fixes or deletes the file")
+        readable = until is not None
+        if not readable:
+            ts = git("log", "-1", "--format=%ct", "--", f"holds/{path.name}")[1]
+            until = (dt.datetime.fromtimestamp(int(ts), dt.timezone.utc) if ts.isdigit() else now()) + dt.timedelta(hours=hours)
+            problems.append(f"no readable 'until' (write it as 2026-11-28T17:05Z): it stands for {hours}h from its "
+                            f"last commit, to {stamp(until)}, and can be taken over after that")
+        elif until > now() + dt.timedelta(hours=max(24, 4 * hours)):
+            problems.append(f"'until' is {meta['until']}, more than a day away: a slip in the date?")
         holds[path.name] = {
             "id": path.name,
             "by": meta.get("by", "unknown"),
             "session": meta.get("session", ""),
             "since": meta.get("since", ""),
-            "until": meta.get("until", ""),
-            "live": until is None or until > now(),
-            "readable": until is not None,
+            "until": meta.get("until", "") if readable else stamp(until),
+            "live": until > now(),
+            "readable": readable,
             "problems": problems,
         }
     return holds
@@ -333,6 +369,33 @@ def load_journal() -> list[dict]:
     return entries
 
 
+def strays() -> list[tuple[str, str]]:
+    out: list[tuple[str, str]] = []
+    for path in sorted((ROOT / "lines").glob("*")):
+        if path.name.startswith("."):
+            continue
+        if path.is_file() and path.suffix != ".md":
+            out.append((f"lines/{path.name}", "is not read as a line: a line is lines/<id>.md"))
+        elif path.is_dir() and not (ROOT / "lines" / f"{path.name}.md").is_file():
+            out.append((f"lines/{path.name}/", f"is a folder with no line beside it (lines/{path.name}.md)"))
+    for path in sorted((ROOT / "journal").glob("*")):
+        if path.name != "README.md" and not re.match(r"^\d{4}-\d{2}-\d{2}.*\.md$", path.name):
+            out.append((f"journal/{path.name}", "is not named YYYY-MM-DDTHHMMZ-<line>.md: it is unread, or sorts out of order"))
+    names = [re.sub(r"^\d{4}-\d{2}-\d{2}-", "", q.stem) for q in (ROOT / "prompts").glob("*.md") if q.name != "README.md"]
+    for name in sorted({n for n in names if names.count(n) > 1}):
+        out.append((f"prompts/*-{name}.md", f"{names.count(name)} prompts share the name '{name}', so their anchors "
+                    f"{name}#N collide: give the later one another name"))
+    if git("ls-files", "--", "STATUS.md")[1]:
+        out.append(("STATUS.md", "is committed, and it is generated: git rm --cached STATUS.md, commit, sync"))
+    # the journal is append-only on the medium too: an entry changed there is answered by a later entry that names it
+    said = "\n".join(read(q) for q in (ROOT / "journal").glob("*.md") if q.name != "README.md")
+    for name in sorted(set(git("log", "--diff-filter=MD", "--name-only", "--format=", "--", "journal/")[1].splitlines())):
+        base = name.rsplit("/", 1)[-1]
+        if base and base != "README.md" and base not in said:
+            out.append((name, f"was changed or deleted after it was written: add an entry that names {base} and says what changed"))
+    return out
+
+
 def load_state() -> dict:
     prompts = prompt_paragraphs()
     article = article_anchors()
@@ -345,6 +408,7 @@ def load_state() -> dict:
         "holds": load_holds(),
         "sources": load_sources(),
         "journal": load_journal(),
+        "strays": strays(),
     }
 
 
@@ -381,11 +445,14 @@ def sense(state: dict) -> list[dict]:
     for ln in lines.values():
         if ln["id"] in live or ln["needs_owner"] or ln["status"] in ("closed", "seed"):
             continue
-        last = ln["passes"][-1] if ln["passes"] else None
-        if last and last[2] == "handoff":
-            add("resume", ln["id"], f"put down mid-work on {last[0]} by {last[1]}: pick it up from the handoff, "
+        kinds = [k for _, _, k in ln["passes"]]
+        at = len(kinds) - 1 - kinds[::-1].index("pass") if "pass" in kinds else -1
+        last = ln["passes"][at] if at >= 0 and "reading" not in kinds[at:] else None
+        if kinds and kinds[-1] == "handoff":
+            put = ln["passes"][-1]
+            add("resume", ln["id"], f"put down mid-work on {put[0]} by {put[1]}: pick it up from the handoff, "
                 "not from the beginning", take=True, priority=ln["priority"])
-        elif last and last[2] == "pass":
+        elif last:
             add("reading", ln["id"], f"the pass of {last[0]} by {last[1]} has had no cold reading "
                 "(by a different session, from the sources, not from the pass)", take=True,
                 priority=ln["priority"])
@@ -419,6 +486,8 @@ def sense(state: dict) -> list[dict]:
     if len(opened) > state["limits"]["max_open"]:
         add("crowded", "the open lines", f"{len(opened)} lines are open and limits.conf allows "
             f"{state['limits']['max_open']}: let some rest (or close them, with the reason) before opening more")
+    for where, problem in state["strays"]:
+        add("illegible", where, problem)
     for ln in lines.values():
         for problem in ln["problems"]:
             add("illegible", ln["path"], problem)
@@ -473,7 +542,11 @@ def suggest(state: dict, pressures: list[dict], can: set[str] | None) -> str:
 # ---------------------------------------------------------------- the medium
 
 def branch() -> str:
-    return git("rev-parse", "--abbrev-ref", "HEAD")[1]
+    name = git("rev-parse", "--abbrev-ref", "HEAD")[1]
+    if name in ("", "HEAD"):
+        sys.exit("this checkout is on no branch (detached HEAD), so it has no medium to read or push to: "
+                 "`git switch <the branch you were started on>`, then run this again")
+    return name
 
 
 def fetch() -> bool:
@@ -547,16 +620,27 @@ def ensure_identity() -> None:
 
 def manifest_mismatches() -> list[tuple[str, str]]:
     out: list[tuple[str, str]] = []
-    for manifest in sorted(ROOT.glob("*/manifest.tsv")):
+    for folder in ("texts", "prompts", "sources"):
+        manifest, listed = ROOT / folder / "manifest.tsv", set()
         for row in read(manifest).splitlines():
-            cells = row.split("\t")
-            if len(cells) < 2 or row.startswith("#") or cells[0] == "path":
+            cells = [c.strip() for c in row.split("\t")]
+            if not row.strip() or row.startswith("#") or cells[0] == "path":
                 continue
-            target = manifest.parent / cells[0]
-            if blob_id(target) != cells[1]:
-                rel = target.relative_to(ROOT).as_posix()
-                out.append((rel, f"no longer matches {manifest.relative_to(ROOT).as_posix()} (a text kept as received "
+            if len(cells) < 2 or not re.match(r"^[0-9a-f]{40}$", cells[1]):
+                out.append((f"{folder}/manifest.tsv", f"has a row that cannot be read (path, TAB, blob id): {row[:50]!r}"))
+                continue
+            listed.add(cells[0])
+            rel = f"{folder}/{cells[0]}"
+            if git("hash-object", "--", rel)[1] != cells[1]:  # git's own id for the file: line-ending conversion does not count
+                out.append((rel, f"no longer matches {folder}/manifest.tsv (a text kept as received "
                                  "was changed: restore it, or record the new version in the manifest and say why)"))
+        if not listed:
+            out.append((f"{folder}/manifest.tsv", f"is missing or lists nothing, so {folder}/ is unchecked: restore it from git"))
+        if folder != "sources":
+            for path in sorted((ROOT / folder).rglob("*")):
+                rel = path.relative_to(ROOT / folder).as_posix()
+                if path.is_file() and rel not in listed and path.name not in ("README.md", "manifest.tsv", "images.md"):
+                    out.append((f"{folder}/{rel}", f"is not listed in {folder}/manifest.tsv: add its row, or remove the file"))
     return out
 
 
@@ -571,8 +655,9 @@ def unpushed_problems() -> list[str]:
         if len(cells) < 6:
             continue
         h, an, ae, cn, ce, body = cells[:6]
-        if ATTRIBUTION.search(body):
-            out.append(f"commit {h} carries AI attribution in its message: reword it")
+        found = ATTRIBUTION.search(body)
+        if found:
+            out.append(f"commit {h} carries AI attribution in its message ({found.group(0).strip()!r}): reword it")
         if is_agent(an, ae) or is_agent(cn, ce):
             out.append(f"commit {h} is by {an} <{ae}>, an agent's identity: run `python3 tools/swarm.py identity`, "
                        f"then `git rebase origin/{b} --exec 'git commit --amend --no-edit --reset-author'`")
@@ -615,9 +700,9 @@ def checkpoint(state: dict) -> list[str]:
     out = [f"medium: origin/{branch()} | live holds: {len(live)} of {limits['max_live_holds']} ({who})"]
     done = today_count(state["journal"])
     out[0] += f" | contributions today: {done} of {limits['max_per_day']}"
-    if limits.get("unreadable"):
-        out.append("limits.conf is missing, or max_live_holds in it is not a plain number: read as 0 (stop). "
-                   "Write e.g. 'max_live_holds: 6'.")
+    if limits.get("missing"):
+        out.append("limits.conf does not give " + ", ".join(limits["missing"]) + " as a plain number (e.g. 'max_live_holds: 6'): "
+                   + ("read as a stop until it does." if limits["unreadable"] else "the default is used."))
     if limits["max_live_holds"] <= 0:
         out.append("STOP: limits.conf sets max_live_holds to 0. Finish the mark you are making, "
                    "write your journal entry, release, and leave. Take nothing new.")
@@ -629,7 +714,8 @@ def checkpoint(state: dict) -> list[str]:
     for hold_id, session in remembered().items():
         hold = holds.get(hold_id)
         if hold is None:
-            out.append(f"YOUR HOLD on {hold_id} is gone: someone removed it. Read the line again before adding to it.")
+            out.append(f"YOUR HOLD on {hold_id} is gone: it was removed. Read the line again before adding to it.")
+            remember(hold_id, None)  # said once
         elif hold["session"] != session:
             out.append(f"YOUR HOLD on {hold_id} was taken over by {hold['by']}. Stop working on it: what you "
                        "pushed is theirs to continue, and anything unpushed should wait for a hold of your own.")
@@ -691,6 +777,7 @@ def cmd_brief(args: argparse.Namespace) -> int:
 
 def write_hold(hold_id: str, by: str, session: str, hours: float, since: str | None = None) -> Path:
     path = ROOT / "holds" / hold_id
+    path.parent.mkdir(exist_ok=True)  # git keeps no empty folder: holds/ goes when its last file does
     t = now()
     until = t + dt.timedelta(hours=hours)
     quiet_at = load_limits().get("quiet_at")
@@ -752,12 +839,11 @@ def cmd_claim(args: argparse.Namespace) -> int:
             print(f"not acquired: {hold_id} is closed (reopen it with a reason first)")
             return 1
         current = holds.get(hold_id)
-        if current and not current["readable"]:
-            print(f"not acquired: holds/{hold_id} exists and its 'until' cannot be read, so it stands. "
-                  "Its holder, or a person, must fix or delete it")
-            return 1
         if current and current["live"]:
             print(f"not acquired: {hold_id} is held by {current['by']} until {current['until']}")
+            return 1
+        if (ROOT / "holds" / hold_id).is_dir():
+            print(f"not acquired: holds/{hold_id} is a folder. Remove it (git rm -r holds/{hold_id}), sync, claim again")
             return 1
         if len(live) >= limits["max_live_holds"]:
             print(f"not acquired: {len(live)} live holds, and limits.conf allows {limits['max_live_holds']}")

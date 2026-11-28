@@ -9,6 +9,7 @@ Messages from the repository's owner that set work going here, kept verbatim: no
 |---|---|
 | [`2026-11-28-setup.md`](2026-11-28-setup.md) | the message that opened the setup session, 28 November 2026, exactly as typed |
 | [`2026-11-28-setup/`](2026-11-28-setup/images.md) | the two images attached to it, with a transcription of each |
+| [`2026-11-28-going-quiet.md`](2026-11-28-going-quiet.md) | five messages sent during the setup session, in order and run together: on agents sent off on missions of their own, on bringing a swarm to rest without commanding it, and on a halt as a property of the system. Anchors `going-quiet#1` … |
 
 **Anchors.** Paragraphs are numbered from 1, a paragraph being a block of text between blank lines: `setup#1` is the first paragraph of `2026-11-28-setup.md`. (The name is the file's, without its date.) `python3 tools/swarm.py anchors` prints each anchor with its first words.
 

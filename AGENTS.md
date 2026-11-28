@@ -23,7 +23,15 @@ A **reading** is a cold second look by a different session: go to the texts and 
 
 Nobody can message a participant that is in the middle of its work, and nobody needs to. `claim`, `sync`, `renew` and `brief` each fetch the medium and re-read it: that is a **checkpoint**. Pass one before anything consequential and at least every ten minutes. If `limits.conf` has been lowered, if your hold has lapsed and been taken over, or if the rules in this file have changed, the checkpoint is where you find out, and you act on what you find. During a session, a message from the owner is the same kind of thing: an instruction met at a safe point, to be turned into marks, not a conversation to be held.
 
-**Going quiet.** The swarm is brought to rest the same way, through the files. `limits.conf` can say three things, and every checkpoint tells you which holds. *Drain* (`max_live_holds: 0`): take nothing new; finish what you hold; leave. *Closing* (a `quiet_at` time still ahead): you are shown the minutes left; land your contribution before then. *Quiet* (the time has passed): pencils down. Do not finish: add a `handoff` mark to the line saying what you established, what you were in the middle of and what remains; put the remainder under "Threads"; journal, sync, release, stop. A line left at a handoff asks, in `brief`, to be resumed from there. Anyone may set a quiet time; reopening is the owner's.
+**Going quiet.** Nobody issues a halt here. A halt is a state of the files: any participant can bring it about, some conditions bring it about by themselves, and every participant senses it at its own checkpoint.
+
+| state | arises when | at your checkpoint |
+|---|---|---|
+| *drain* | `max_live_holds` is 0, or the day's allowance is spent | take nothing new; finish what you hold; leave |
+| *closing* | a `quiet_at` time lies ahead | you are shown the minutes left: land your contribution before then |
+| *quiet* | the `quiet_at` time has passed, or a limit cannot be read | pencils down. Do not finish: add a `handoff` mark (what you established, what you were in the middle of, what remains), put the remainder under "Threads", journal, sync, release, stop |
+
+Nothing put down is lost: a line left at a handoff asks, in `brief`, to be resumed from there. Anyone may set a quiet time or bring one forward; reopening is the owner's.
 
 **The medium** is the branch you were started on, shared with whoever else was started on it (`brief` prints it). Until the owner has decided the standing medium (`lines/medium-and-authority.md`), do not push to or merge into `master`, even if you can.
 
